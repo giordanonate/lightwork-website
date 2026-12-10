@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moodboard Flexer — Light Work</title>
+<meta name="description" content="A free moodboard tool by Light Work. Drop images, sort by color, shuffle layouts, and build beautiful boards instantly.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Light Work">
+<meta property="og:title" content="Moodboard Flexer — Light Work">
+<meta property="og:description" content="A free moodboard tool by Light Work. Drop images, sort by color, shuffle layouts, and build beautiful boards instantly.">
+<meta property="og:image" content="https://lightwork.art/open-graph-logo.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://lightwork.art/moodboardflexer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moodboard Flexer — Light Work">
+<meta name="twitter:description" content="A free moodboard tool by Light Work. Drop images, sort by color, shuffle layouts, and build beautiful boards instantly.">
+<meta name="twitter:image" content="https://lightwork.art/open-graph-logo.png">
+<link rel="icon" type="image/png" href="https://lightwork.art/favicon4.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #181818;
+    --bg-mid: #363636;
+    --bg-light: #616161;
+    --accent: #EE1122;
+    --white: #FFFFFF;
+    --muted: #616161;
+    --gap: 10px;
+    --pad: 64px;
+    --pad-v: 120px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.4s;
+  }
+
+  /* DROP SCREEN */
+  #drop-screen {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; background: var(--bg);
+    transition: opacity 0.5s;
+  }
+  #drop-screen.hidden { opacity: 0; pointer-events: none; }
+
+  /* ── Drop screen nav ── */
+  #drop-nav {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.8rem 1.6rem;
+    background-color: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    z-index: 101;
+  }
+  #drop-nav .dn-logo img {
+    height: 38px; width: auto;
+    filter: brightness(0) invert(1);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  #drop-nav .dn-logo:hover img { opacity: 0.75; transform: scale(1.04); }
+  #drop-nav .dn-divider { width: 1px; height: 44px; background: rgba(255,255,255,0.3); }
+  #drop-nav .dn-icons { display: flex; gap: 2rem; }
+  #drop-nav .dn-icon {
+    background: none; border: none; cursor: pointer;
+    width: 38px; height: 38px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.6rem; text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  #drop-nav .dn-icon svg {
+    width: 19px; height: 19px; color: #fff;
+    transition: all 0.3s ease;
+  }
+  #drop-nav .dn-icon:hover svg { transform: scale(1.04); opacity: 0.5; }
+
+  /* Mobile hamburger for drop nav */
+  #drop-nav .dn-hamburger {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    padding: 0.5rem; flex-direction: column; gap: 5px;
+  }
+  #drop-nav .dn-hamburger span {
+    width: 25px; height: 2px; background: #fff; transition: all 0.3s ease; display: block;
+  }
+  #drop-nav .dn-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(7px, 7px); }
+  #drop-nav .dn-hamburger.active span:nth-child(2) { opacity: 0; }
+  #drop-nav .dn-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(7px, -7px); }
+
+  #drop-mobile-menu {
+    position: fixed;
+    top: 6rem;
+    left: 50%; transform: translateX(-50%);
+    width: max-content;
+    background-color: rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    z-index: 102;
+  }
+  #drop-mobile-menu.open { display: flex; }
+  #drop-mobile-menu a, #drop-mobile-menu button {
+    background: none; border: none;
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem; color: #fff;
+    cursor: pointer; text-align: left;
+    padding: 1rem; border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+  #drop-mobile-menu a:hover, #drop-mobile-menu button:hover {
+    background-color: rgba(255,255,255,0.1);
+  }
+
+  @media (max-width: 768px) {
+    #drop-nav .dn-icons { display: none; }
+    #drop-nav .dn-hamburger { display: flex; }
+  }
+
+  .drop-box {
+    border: 1px solid var(--bg-mid);
+    padding: 48px 56px;
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 0px;
+    position: relative; cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .drop-box:hover { border-color: #616161; }
+  .drop-box::before { content:''; position:absolute; top:-1px; left:-1px; width:12px; height:12px; border-top:1px solid #616161; border-left:1px solid #616161; }
+  .drop-box::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:12px; height:12px; border-bottom:1px solid #616161; border-right:1px solid #616161; }
+
+  .drop-logo { display:block; width: 180px; height: auto; filter: brightness(0) invert(1); }
+  .drop-title { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; letter-spacing:-2px; color: var(--white); }
+  .drop-hint  { font-size:10px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; margin-top: 12px; }
+  #file-input { display:none; }
+
+  /* HEADER */
+  #header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 24px;
+    background: rgba(24,24,24,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bg-mid);
+    opacity: 0; pointer-events: none; transition: opacity 0.4s, background 0.4s;
+  }
+  #header.on { opacity: 1; pointer-events: all; }
+
+  .logo { display:flex; align-items:center; gap: 12px; }
+  .logo svg { height: 22px; width: auto; max-width: none; flex-shrink: 0; display: block; filter: brightness(0) invert(1); }
+  .logo-sep { width:1px; height:18px; background: var(--bg-mid); }
+  .logo-text { font-family:'Playfair Display',serif; font-size:16px; font-weight:900; letter-spacing:-0.5px; color: var(--white); white-space:nowrap; }
+  .controls { display:flex; align-items:center; gap:6px; }
+
+  .pill { 
+    background: none;
+    border: 1px solid #616161;
+    color: #616161;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 13px; cursor: pointer; transition: all 0.15s;
+    border-radius: 0;
+  }
+  .pill:hover { border-color: #FFFFFF; color: #FFFFFF; }
+  .pill.active { border-color: #FFFFFF; color: #FFFFFF; background: none; }
+  .pill.add-btn { background: #EE1122; border-color: #EE1122; color: #FFFFFF; }
+  .pill.add-btn:hover { background: #c50e1a; border-color: #c50e1a; }
+
+  /* Light mode overrides — applied via body.light-mode */
+  body.light-mode .pill { border-color: #616161; color: #616161; }
+  body.light-mode .pill:hover { border-color: #181818; color: #181818; }
+  body.light-mode .pill.active { border-color: #181818; color: #181818; background: none; }
+  body.light-mode .pill.add-btn { background: #EE1122; border-color: #EE1122; color: #FFFFFF; }
+  body.light-mode .pill.add-btn:hover { background: #c50e1a; border-color: #c50e1a; }
+  body.light-mode .info { color: #616161; }
+  body.light-mode .logo-text { color: #181818; }
+  body.light-mode .logo-sep { background: #616161; }
+  .info { font-size: 10px; color: #363636; letter-spacing: 0.08em; }
+
+  /* COLOR STRIP */
+  #color-strip {
+    display: flex; height: 2px; width: 100%;
+    position: fixed; top: 0; left: 0; z-index: 51;
+    opacity: 0; transition: opacity 0.4s;
+    transform: translateY(0);
+  }
+  #color-strip.on { opacity: 1; }
+  .strip-seg { flex: 1; }
+
+  /* STAGE — full viewport with padding on all sides */
+  #stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: calc(52px + var(--pad-v)) var(--pad) var(--pad-v);
+    min-height: 100vh;
+    opacity: 0; transition: opacity 0.6s 0.1s;
+  }
+  #stage.on { opacity: 1; }
+
+  /* MOSAIC — the defined rectangle, floats in center with space around it */
+  #mosaic {
+    background: #181818;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease;
+  }
+  #mosaic.shuffling { opacity: 0; }
+
+  .m-row {
+    display: flex;
+    position: absolute;
+    left: 0; right: 0;
+  }
+
+  .cell {
+    overflow: hidden;
+    background: #181818;
+    cursor: grab;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .cell:active { cursor: grabbing; }
+  .cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.055);
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+  body.lines-on .cell::after { opacity: 1; }
+  body.light-mode.lines-on .cell::after { box-shadow: inset 0 0 0 1px rgba(24,24,24,0.15); }
+  .cell img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.45s ease, filter 0.3s;
+  }
+  .cell:hover img { transform: scale(1.04); filter: brightness(1.05); }
+  .cell-remove {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    color: #616161;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+  }
+  .cell:hover .cell-remove { opacity: 1; }
+  .cell-remove:hover { color: #FFFFFF; }
+  body.light-mode .cell-remove:hover { color: #181818; }
+
+  /* LIGHTBOX */
+  #lb {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.97);
+    z-index: 200; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; cursor: zoom-out;
+  }
+  #lb.on { opacity: 1; pointer-events: all; }
+  #lb img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+  #lb-close {
+    position: absolute; top: 20px; right: 28px;
+    font-size: 10px; color: var(--muted); cursor: pointer;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+  }
+  #lb-close:hover { color: #FFFFFF; }
+
+  /* drag veil */
+  #drag-veil {
+    position: fixed; inset: 0; z-index: 150;
+    border: 2px solid #363636;
+    background: rgba(255,255,255,0.03);
+    display: none; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 28px; color: #FFFFFF;
+    pointer-events: none;
+  }
+  #drag-veil.show { display: flex; }
+
+  /* PAGE GRID OVERLAY — lines extend from mosaic edges to viewport */
+  #page-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.4s;
+  }
+  .grid-line {
+    position: absolute;
+    background: var(--line-color, rgba(255,255,255,0.055));
+    transition: background 0.3s, opacity 0.3s;
+  }
+  .grid-line.h { height: 1px; left: 0; right: 0; }
+  .grid-line.v { width: 1px;  top: 0; bottom: 0; }
+  #loading {
+    position: fixed; inset: 0; z-index: 80;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(13,13,13,0.75);
+    font-size: 10px; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  #loading.show { display: flex; }
+</style>
+</head>
+<body>
+
+<div id="page-grid"></div>
+
+<div id="drop-screen">
+
+  <nav id="drop-nav">
+    <a class="dn-logo" href="../index.html" style="display:flex;align-items:center;">
+      <img src="../Light-Work-Logo-Vector.svg" alt="Light Work">
+    </a>
+    <div class="dn-divider"></div>
+    <div class="dn-icons">
+      <a class="dn-icon" href="../index.html" title="Home" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </a>
+      <a class="dn-icon" href="../about.html" title="About" aria-label="About">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"></circle><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+      </a>
+      <button class="dn-icon" id="drop-contact-btn" title="Contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+      </button>
+    </div>
+    <button class="dn-hamburger" id="drop-hamburger"><span></span><span></span><span></span></button>
+  </nav>
+
+  <div id="drop-mobile-menu">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <button id="drop-mobile-contact-btn">Contact</button>
+  </div>
+
+  <div class="drop-box" onclick="document.getElementById('file-input').click()">
+    <svg class="drop-logo" width="956" height="186" viewBox="0 0 956 186" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M104.012 92.014C104.012 93.714 100.512 111.614 99.8119 118.214C99.4119 123.014 97.9119 125.014 93.3119 125.014L3.21187 125.714C0.811871 125.714 -0.188129 122.614 2.21187 120.614C10.6119 114.214 12.0119 108.914 12.0119 99.914L11.5119 27.714C11.5119 19.014 9.91187 13.414 1.41187 7.21399C-0.988128 5.31399 -0.0881302 2.414 2.31187 2.314L52.7119 1.91397C57.8119 1.91397 57.8119 5.71399 55.2119 7.71399C46.3119 14.814 45.6119 46.514 45.7119 63.514C45.8119 79.714 47.0119 110.014 55.1119 118.414H63.1119C78.1119 118.214 92.7119 99.514 99.0119 90.914C100.912 88.514 104.112 89.214 104.112 91.814L104.012 92.014Z" fill="#EE1122"/><path d="M111.312 124.914C108.912 124.914 107.912 121.814 110.312 119.814C118.712 113.414 120.112 108.114 120.112 99.114L119.912 78.814C119.912 69.814 118.312 64.514 109.812 58.014C107.412 56.114 108.312 53.214 110.712 53.114C133.912 52.914 143.512 37.114 152.712 35.114C157.812 34.114 155.412 38.014 154.912 41.114C148.712 84.314 151.812 111.614 160.812 118.314C163.512 120.214 163.512 124.314 158.412 124.414L111.212 124.814L111.312 124.914ZM112.512 19.314C114.612 9.414 124.212 1.51398 134.212 1.51398C143.912 1.51398 150.212 9.11398 148.112 19.114C146.012 28.814 136.412 36.914 126.412 36.914C116.712 36.914 110.412 29.014 112.512 19.314Z" fill="#EE1122"/><path d="M216.912 185.414C186.112 185.614 162.812 169.314 156.112 151.514C147.212 127.814 199.012 122.814 194.812 142.514C189.912 166.014 220.012 183.514 238.612 176.114C259.112 168.214 246.712 126.614 207.412 122.114C193.612 120.514 181.312 123.714 178.012 113.814C176.512 109.914 181.312 104.114 186.412 99.914C172.812 93.514 164.012 82.914 163.912 70.814C163.812 51.214 187.412 34.814 216.712 34.614C221.312 34.614 225.912 35.014 230.312 35.714C232.612 25.014 244.212 15.714 257.812 16.114C273.812 16.714 272.712 39.214 259.712 37.414C250.712 36.014 241.312 34.114 236.712 37.114C256.112 42.314 270.012 55.014 270.112 70.014C270.212 89.914 246.612 106.314 217.312 106.514C209.112 106.514 201.312 105.214 194.512 103.014C191.112 105.714 188.212 108.414 190.712 111.314C197.312 119.714 233.712 100.314 253.912 110.814C292.312 130.914 260.712 185.114 216.912 185.414ZM202.912 70.414C203.012 86.614 209.412 99.714 217.212 99.614C224.912 99.614 231.112 86.414 231.012 70.214C230.912 54.214 224.512 41.214 216.712 41.314C209.012 41.314 202.812 54.514 202.912 70.514V70.414Z" fill="#EE1122"/><path d="M393.412 122.814L345.212 123.214C340.112 123.214 340.312 119.414 342.512 117.214C358.112 103.014 350.412 43.814 333.712 43.914C329.312 43.914 323.112 49.314 318.612 58.814C318.812 88.114 322.912 113.014 328.712 117.314C331.112 119.214 331.412 123.314 326.112 123.414L278.212 123.814C275.812 123.814 274.812 120.714 277.212 118.714C285.612 112.314 287.012 107.014 287.012 98.014L286.612 43.514C286.612 34.514 285.012 29.214 276.512 23.014C274.112 21.114 275.012 18.214 277.412 18.214C300.612 18.014 311.212 2.01398 320.112 0.213984C325.212 -0.986016 323.012 3.11398 322.612 6.21398C320.312 19.114 319.212 32.614 318.812 45.914C324.112 39.114 331.312 33.714 340.712 33.614C367.112 33.414 383.712 54.614 383.912 81.214V97.214C384.112 106.214 385.812 111.514 394.112 117.714C396.812 119.614 395.812 122.814 393.412 122.814Z" fill="#EE1122"/><path d="M464.612 49.114C464.612 52.214 463.712 54.914 460.512 54.914H448.612C447.412 86.214 451.912 111.114 458.512 116.214C460.912 118.114 461.212 122.214 455.912 122.314L407.012 122.714C403.912 122.714 403.812 118.914 406.212 116.714C414.112 109.114 413.812 91.014 413.712 80.614C413.712 74.314 413.812 63.414 410.412 55.414H405.112C402.012 55.414 401.012 52.814 400.912 49.714C400.912 46.514 401.812 43.914 405.012 43.914H406.512C429.712 43.714 434.612 18.014 446.012 13.814C450.812 11.814 453.012 15.714 452.612 18.814C451.212 27.314 450.112 35.514 449.412 43.514H460.512C463.612 43.414 464.612 46.014 464.712 49.214L464.612 49.114Z" fill="#EE1122"/><path d="M666.312 10.514C655.412 16.714 653.912 16.214 650.512 25.214L611.312 120.814C607.812 130.714 596.712 131.414 592.212 120.714C586.512 107.114 575.112 78.214 566.712 56.814L540.612 120.314C537.112 130.214 526.012 130.914 521.512 120.214C511.712 97.1139 486.012 30.814 485.812 29.914C482.212 21.214 480.312 15.614 469.512 9.21397C466.112 7.21397 467.612 4.31396 470.012 4.41396L524.712 4.81398C527.112 4.81398 527.612 7.71397 525.912 9.71397C519.812 16.014 520.512 21.514 523.812 30.314C524.012 31.314 538.512 68.914 546.612 89.514L563.112 48.214L556.212 30.514C552.912 21.814 550.712 16.214 539.912 9.81398C536.812 7.81398 538.212 4.91396 540.712 5.01396L595.212 5.41396C596.212 5.41396 596.912 5.91396 597.412 6.41396C597.612 7.11396 597.612 7.91397 597.412 8.61397C597.412 9.11397 596.912 9.81398 596.412 10.314C590.512 16.614 591.012 22.114 594.612 30.914C594.812 31.914 609.312 69.514 617.212 90.114L643.312 25.414C646.712 16.514 645.112 16.914 639.312 10.614C637.412 8.71397 637.912 5.71398 640.312 5.81398L665.712 6.01396C668.112 6.01396 669.612 8.91398 666.412 10.814L666.312 10.514Z" fill="#EE1122"/><path d="M734.612 84.614C734.412 109.314 712.712 129.214 686.112 129.114C659.212 128.914 637.812 108.714 638.012 84.014C638.212 59.314 659.912 39.414 686.712 39.514C713.312 39.714 734.712 59.914 734.612 84.614ZM700.312 84.414C700.412 63.314 694.312 46.314 686.812 46.314C679.012 46.314 672.612 63.214 672.512 84.214C672.412 105.014 678.512 122.314 686.312 122.314C693.812 122.314 700.212 105.214 700.412 84.414H700.312Z" fill="#EE1122"/><path d="M838.012 55.814C842.412 78.814 801.712 86.114 804.512 67.214C805.512 61.914 807.712 57.114 803.412 57.014C797.612 57.014 789.312 65.914 784.612 74.614C782.712 101.514 786.012 118.714 792.712 123.814C795.412 125.814 795.312 129.914 790.212 129.814L743.012 129.514C740.612 129.514 739.612 126.314 742.112 124.414C750.612 118.214 752.112 112.814 752.212 103.914V83.614C752.412 74.614 751.012 69.314 742.612 62.714C740.212 60.714 741.212 57.814 743.612 57.914C766.812 58.114 776.612 42.414 785.912 40.514C791.012 39.614 788.512 43.414 788.012 46.614L786.012 62.314C791.612 54.114 802.912 40.414 815.012 40.514C824.412 40.514 836.312 45.714 838.112 55.914L838.012 55.814Z" fill="#EE1122"/><path d="M952.012 130.914L901.112 130.614C898.412 130.614 896.512 127.414 898.512 125.514C904.812 119.214 904.212 113.914 902.012 104.914C898.712 91.814 894.012 69.214 881.412 72.314C881.712 98.714 885.412 120.514 890.712 124.414C893.112 126.414 893.312 130.514 888.012 130.414L840.112 130.114C837.712 130.114 836.712 126.914 839.212 125.014C847.712 118.814 849.212 113.414 849.312 104.514L849.712 50.014C849.712 41.014 848.312 35.714 839.912 29.314C837.512 27.314 838.512 24.414 840.912 24.514C864.112 24.714 874.912 8.81398 883.912 7.11398C889.012 5.91398 886.812 10.014 886.312 13.214C883.012 29.914 881.712 48.314 881.612 65.214C894.012 61.914 914.812 31.514 934.812 44.314C951.212 54.614 933.912 73.814 916.312 62.614C910.812 58.914 905.912 60.314 901.012 63.014C922.812 69.014 927.312 108.514 952.912 124.914C956.012 126.914 957.212 131.014 952.112 130.914H952.012Z" fill="#EE1122"/></svg>
+    <div class="drop-title">MOODBOARD FLEXER</div>
+    <div class="drop-hint">Drop images or click to browse</div>
+  </div>
+</div>
+
+<input type="file" id="file-input" multiple accept="image/*">
+<div id="drag-veil">Drop to add</div>
+<div id="loading">Sorting by color…</div>
+
+<div id="header">
+  <div class="logo">
+    <a href="https://lightwork.art" target="_blank" rel="noopener" style="display:flex;align-items:center;line-height:0;"><svg viewBox="0 0 936 515" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M26.7434 226.492C22.1146 230.201 23.9688 236.217 28.5975 236.217H200.93C209.72 236.217 212.508 232.508 213.442 223.251C214.829 210.738 221.779 176.456 221.779 173.215C221.779 168.119 215.75 166.732 212.055 171.36C200.009 187.581 171.743 223.251 143.023 223.251H127.736C112.449 207.03 110.595 149.124 110.595 118.083C110.595 87.0419 112.449 24.9603 129.59 11.5275C134.686 7.81912 134.686 0.402405 124.962 0.402405H28.5975C23.9688 0.402405 22.1146 5.96494 26.7434 9.6733C42.9641 21.7188 45.7387 32.377 45.7387 49.0513V187.101C45.7387 204.242 42.9641 214.433 26.7434 226.479V226.492Z" fill="#EE1122"/><path d="M233.344 226.492C228.716 230.201 230.57 236.217 235.198 236.217H325.533C335.257 236.217 335.257 228.346 330.162 224.638C313.021 211.659 307.471 159.315 319.97 76.8506C320.891 70.8346 325.533 63.4178 315.795 65.272C298.187 68.9804 279.659 99.0874 235.185 99.0874C230.556 99.0874 228.689 104.65 233.331 108.358C249.552 120.871 252.326 131.062 252.326 148.203V187.114C252.326 204.255 249.552 214.447 233.331 226.492H233.344Z" fill="#EE1122"/><path d="M265.306 68.0599C284.301 68.0599 302.829 52.773 307.005 34.2445C311.18 15.2492 299.121 0.429077 280.606 0.429077C262.091 0.429077 243.082 15.2492 238.907 34.2445C234.732 52.773 246.79 68.0599 265.306 68.0599Z" fill="#EE1122"/><path d="M508.056 211.205C469.599 190.823 399.647 227.426 387.134 211.205C382.506 205.643 388.068 200.547 394.551 195.451C407.53 199.627 422.35 202.401 438.091 202.401C494.143 202.401 539.551 171.36 539.551 133.37C539.551 104.65 513.152 80.0921 476.082 69.9008C484.886 64.3383 502.947 68.0466 520.088 70.8346C545.1 74.5429 547.421 31.4566 516.847 30.0693C490.902 29.1489 468.665 46.7436 464.036 67.1262C455.699 65.7389 446.895 64.8051 438.091 64.8051C382.039 64.8051 336.631 95.846 336.631 133.37C336.631 156.527 353.306 176.91 379.251 189.422C369.526 197.292 360.255 208.417 363.03 215.821C369.059 234.816 392.684 228.8 419.096 232.041C494.143 241.312 517.3 320.989 477.922 335.809C442.253 349.709 384.8 315.893 394.538 270.953C402.875 233.429 303.736 242.233 320.411 287.627C323.786 296.858 329.481 305.875 337.138 314.146C336.912 314.759 336.685 315.386 336.431 316.053L287.329 440.203C272.042 400.825 243.776 329.019 243.322 327.165C236.372 310.491 235.439 299.832 246.564 287.787C247.497 286.867 248.418 285.479 248.418 284.545C248.885 283.158 248.885 281.771 248.418 280.37C247.497 279.436 246.11 278.516 244.243 278.516H140.008C135.38 278.516 132.592 284.079 138.621 287.787C159.471 299.832 163.632 310.491 170.129 327.165L183.562 360.98L152.521 440.203C136.767 400.825 108.514 329.019 108.047 327.165C101.551 310.491 100.163 299.832 111.755 287.787C114.997 284.079 114.063 278.516 109.448 278.516H4.74661C0.117832 278.516 -2.67011 284.079 3.81285 287.787C24.6624 299.832 28.3707 310.491 35.3206 327.165C35.7874 329.019 85.8103 455.49 104.819 499.497C113.623 519.879 134.939 518.492 141.422 499.497L190.525 377.655C206.745 418.42 228.982 473.552 240.094 499.497C248.898 519.879 270.214 518.492 276.697 499.497L347.29 323.67C359.228 333.501 374.275 341.665 391.67 346.934C354.146 357.952 327.16 390.407 327.16 428.625C327.16 475.873 368.393 514.33 419.816 514.33C471.239 514.33 512.005 475.886 512.005 428.625C512.005 394.262 490.181 364.569 458.687 350.909C530.2 334.968 574.54 246.515 508.07 211.179L508.056 211.205ZM438.104 77.7844C452.938 77.7844 464.97 102.796 464.97 133.37C464.97 163.944 452.924 189.422 438.104 189.422C423.284 189.422 411.239 164.411 411.239 133.37C411.239 102.329 423.284 77.7844 438.104 77.7844ZM419.803 501.378C404.983 501.378 392.937 468.483 392.937 428.638C392.937 388.793 404.983 355.898 419.803 355.898C434.623 355.898 446.215 388.326 446.215 428.638C446.215 468.95 434.169 501.378 419.803 501.378Z" fill="#EE1122"/><path d="M552.503 226.492C547.875 230.201 549.729 236.217 554.357 236.217H646.079C656.271 236.217 655.804 228.346 651.175 224.638C640.063 216.301 632.646 168.586 632.646 112.534C641.451 94.4587 653.496 84.2674 661.833 84.2674C693.794 84.2674 707.694 197.772 677.574 224.638C673.398 228.813 672.945 236.217 682.669 236.217H774.858C779.487 236.217 781.341 230.201 776.245 226.492C760.492 214.447 757.25 204.255 757.25 187.114V156.54C757.25 105.584 725.742 64.8185 675.253 64.8185C657.191 64.8185 643.291 75.0098 633.1 87.9757C634.02 62.4974 636.342 36.5523 640.97 11.9944C641.904 5.97832 646.066 -1.90528 636.342 0.415781C619.2 3.65726 598.818 34.2312 554.344 34.2312C549.715 34.2312 547.861 39.7938 552.49 43.4888C568.711 55.5343 571.485 65.7256 571.485 82.8667V187.101C571.485 204.242 568.711 214.433 552.49 226.479L552.503 226.492Z" fill="#EE1122"/><path d="M798.002 107.438H808.193C814.676 122.725 814.223 143.574 814.223 155.62C814.223 175.536 814.69 210.285 799.389 224.651C794.761 228.827 794.761 236.23 800.777 236.23H894.353C904.544 236.23 904.077 228.36 899.448 224.651C886.936 214.927 878.599 167.199 881.373 107.438H904.077C910.107 107.438 911.961 102.342 911.961 96.3262C911.961 90.3101 910.107 85.2011 904.077 85.2011H882.761C884.148 69.9141 886.469 54.1603 889.257 37.9529C890.177 31.9368 886.016 24.5201 876.745 28.2284C854.975 36.0987 845.237 85.2144 800.763 85.2144H797.989C791.973 85.2144 790.118 90.3101 790.118 96.3395C790.118 102.369 791.973 107.451 797.989 107.451L798.002 107.438Z" fill="#EE1122"/><path d="M709.321 372.132C705.613 352.67 682.909 342.945 664.848 342.945C641.691 342.945 620.374 369.357 609.716 385.111L613.424 354.991C614.345 348.975 618.987 341.558 609.249 343.412C591.641 347.121 573.113 377.228 528.639 377.228C524.01 377.228 522.143 382.79 526.785 386.499C543.006 399.011 545.78 409.202 545.78 426.343V465.255C545.78 482.396 543.006 492.587 526.785 504.633C522.156 508.341 524.01 514.357 528.639 514.357H618.974C628.698 514.357 628.698 506.487 623.602 502.778C610.636 493.054 604.14 460.159 607.395 408.735C616.199 392.061 631.953 374.92 643.065 374.92C651.402 374.92 647.24 384.191 645.372 394.382C640.277 430.519 718.112 416.166 709.308 372.145L709.321 372.132Z" fill="#EE1122"/><path d="M929.822 502.778C880.72 471.738 871.449 396.223 829.763 385.111C839.021 380.016 848.292 377.241 858.95 384.178C892.765 405.494 925.66 368.424 894.153 348.975C855.708 324.884 816.33 383.257 792.693 389.74C792.693 357.312 795.014 322.109 801.03 290.135C801.964 284.119 806.126 276.235 796.401 278.556C779.26 281.798 758.877 312.371 714.404 312.371C709.775 312.371 707.908 317.934 712.55 321.629C728.77 333.675 731.545 343.866 731.545 361.007V465.241C731.545 482.382 728.77 492.574 712.55 504.619C707.921 508.328 709.775 514.344 714.404 514.344H806.126C816.317 514.344 815.85 506.473 811.221 502.765C801.03 495.348 793.627 453.663 792.693 403.16C816.784 397.13 826.055 440.216 832.538 465.241C836.713 482.382 838.1 492.574 826.055 504.619C822.346 508.328 826.055 514.344 831.15 514.344H928.435C938.159 514.344 935.852 506.473 929.822 502.765V502.778Z" fill="#EE1122"/></svg></a>
+    <span class="logo-sep"></span>
+    <span class="logo-text">Moodboard Flexer</span>
+  </div>
+  <div class="controls">
+    <span class="info" id="count-label"></span>
+    <button class="pill active" id="btn-color" onclick="setSortMode('color')">Color sort</button>
+    <button class="pill"        id="btn-orig"  onclick="setSortMode('original')">Original order</button>
+    <button class="pill"                       onclick="shuffleLayout()">Shuffle</button>
+    <button class="pill active" id="btn-lines" onclick="cycleLines()">Lines</button>
+    <button class="pill"        id="btn-theme" onclick="toggleTheme()">Light</button>
+    <button class="pill add-btn"               onclick="document.getElementById('file-input').click()">+ Add</button>
+    <button class="pill"                       onclick="clearAll()">Clear</button>
+  </div>
+</div>
+
+<div id="color-strip"></div>
+
+<div id="stage">
+  <div id="mosaic"></div>
+</div>
+
+<div id="lb" onclick="closeLb()">
+  <span id="lb-close">close ✕</span>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<script>
+  const GAP = 10;
+  const PAD = 64;
+  const PAD_V = 120;
+
+  let srcs = [];
+  let dims = [];
+  let hues = [];
+  let sortMode = 'color';
+  const panPositions = new Map(); // src → 'x% y%'
+
+  // ── LAYOUT PRESETS — simple row counts + aspect ratios ───
+  const PRESETS = [
+    { rows: 2, ar: 0.36 },
+    { rows: 3, ar: 0.52 },
+    { rows: 3, ar: 0.44 },
+    { rows: 4, ar: 0.62 },
+    { rows: 4, ar: 0.72 },
+    { rows: 5, ar: 0.80 },
+    { rows: 2, ar: 0.45 },
+    { rows: 5, ar: 0.68 },
+  ];
+
+  let currentPreset = PRESETS[1];
+  let lastPresetIdx = -1;
+
+  function shuffleLayout() {
+    if (!srcs.length) return;
+    let idx;
+    do { idx = Math.floor(Math.random() * PRESETS.length); }
+    while (idx === lastPresetIdx);
+    lastPresetIdx = idx;
+    currentPreset = PRESETS[idx];
+    shuffleOffset = Math.floor(Math.random() * srcs.length);
+    mosaic.classList.add('shuffling');
+    setTimeout(() => { render(); mosaic.classList.remove('shuffling'); }, 150);
+  }
+
+  let shuffleOffset = 0;
+
+  // ── LAYOUT ───────────────────────────────────────────────
+  // Shape buckets: portrait < 0.85, square 0.85-1.4, landscape > 1.4
+  // We interleave shapes evenly across rows while respecting color sort order.
+  // Each cell width = ar × rowH so containers naturally match image shape.
+  function layoutRows(dims, W, H, g, numRows) {
+    const n = dims.length;
+    const nr = Math.max(1, Math.min(numRows, Math.floor(n / 2)));
+
+    // Classify each image by shape
+    const classify = ar => ar < 0.85 ? 'P' : ar > 1.4 ? 'L' : 'S';
+
+    // Build per-row image count — equal distribution
+    const base  = Math.floor(n / nr);
+    const extra = n % nr;
+    const rowSizes = Array.from({ length: nr }, (_, i) => base + (i < extra ? 1 : 0));
+
+    // For each row, pick images from the color-sorted pool
+    // using a shape-aware selection: track how many P/L/S each row has
+    // and prefer images that balance the row's shape composition
+    const pool = dims.map((d, i) => ({ ar: d.ar, shape: classify(d.ar), origIdx: i }));
+    const used = new Array(n).fill(false);
+
+    // Target shape ratio across all images
+    const shapeCounts = { P: 0, L: 0, S: 0 };
+    pool.forEach(p => shapeCounts[p.shape]++);
+
+    const rows = [];
+    let poolIdx = 0; // cursor through color-sorted pool
+
+    rowSizes.forEach((count, ri) => {
+      // For this row, pick `count` images. 
+      // Strategy: take images sequentially from color-sorted order,
+      // but if the row is becoming shape-imbalanced, skip ahead to find
+      // a better fit (within a lookahead window of 3)
+      const rowImgs = [];
+      const rowShapes = { P: 0, L: 0, S: 0 };
+      const LOOKAHEAD = 4;
+
+      while (rowImgs.length < count && poolIdx < n) {
+        // Find next unused image — try lookahead for shape balance
+        let picked = -1;
+        const dominated = Object.entries(rowShapes).sort((a,b) => b[1]-a[1])[0][0];
+        const rowFull = rowImgs.length >= count - 1;
+
+        for (let look = 0; look < LOOKAHEAD && poolIdx + look < n; look++) {
+          const ci = poolIdx + look;
+          if (used[ci]) continue;
+          const candidate = pool[ci];
+          // Accept immediately if: first pick, row not dominated, or lookahead 0
+          if (rowImgs.length === 0 || look === 0 || rowFull) {
+            picked = ci;
+            break;
+          }
+          // Prefer shapes that aren't already dominant in this row
+          if (candidate.shape !== dominated || look === LOOKAHEAD - 1) {
+            picked = ci;
+            break;
+          }
+        }
+
+        if (picked === -1) {
+          // Fallback: just take next unused
+          while (poolIdx < n && used[poolIdx]) poolIdx++;
+          picked = poolIdx;
+        }
+
+        if (picked >= n) break;
+        used[picked] = true;
+        rowImgs.push(pool[picked]);
+        rowShapes[pool[picked].shape]++;
+        // Advance cursor past any used entries
+        while (poolIdx < n && used[poolIdx]) poolIdx++;
+      }
+
+      if (!rowImgs.length) return;
+
+      // Row height: weighted toward dominant shape in this row
+      // Portrait-heavy → taller row, landscape-heavy → shorter row
+      const avgAr = rowImgs.reduce((s, img) => s + img.ar, 0) / rowImgs.length;
+      const sliceDims = rowImgs.map(img => ({ ar: img.ar }));
+      const naturalH  = rowH(sliceDims, W, g);
+
+      const cells = rowImgs.map((img, i) => {
+        const w = Math.floor(img.ar * naturalH);
+        return { idx: img.origIdx, w };
+      });
+      const usedW = cells.reduce((s, c) => s + c.w, 0) + g * (cells.length - 1);
+      cells[cells.length - 1].w += W - usedW;
+
+      rows.push({ cells, h: Math.round(naturalH) });
+    });
+
+    return stretchToH(rows, H, g);
+  }
+
+  const dropScreen = document.getElementById('drop-screen');
+  const fileInput  = document.getElementById('file-input');
+  const header     = document.getElementById('header');
+  const stage      = document.getElementById('stage');
+  const mosaic     = document.getElementById('mosaic');
+  const countLabel = document.getElementById('count-label');
+  const lb         = document.getElementById('lb');
+  const lbImg      = document.getElementById('lb-img');
+  const dragVeil   = document.getElementById('drag-veil');
+  const loadingEl  = document.getElementById('loading');
+  const colorStrip = document.getElementById('color-strip');
+
+  fileInput.addEventListener('change', e => loadFiles(e.target.files));
+
+  let dragN = 0;
+  document.addEventListener('dragenter', e => { e.preventDefault(); if (++dragN === 1) dragVeil.classList.add('show'); });
+  document.addEventListener('dragleave', () => { if (--dragN === 0) dragVeil.classList.remove('show'); });
+  document.addEventListener('dragover',  e => e.preventDefault());
+  document.addEventListener('drop', e => {
+    e.preventDefault(); dragN = 0; dragVeil.classList.remove('show');
+    loadFiles(e.dataTransfer.files);
+  });
+
+  function loadFiles(files) {
+    const imgs = Array.from(files).filter(f => f.type.startsWith('image/'));
+    if (!imgs.length) return;
+    loadingEl.classList.add('show');
+    let done = 0;
+    imgs.forEach(f => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        srcs.push(ev.target.result);
+        if (++done === imgs.length) analyzeAndRender();
+      };
+      reader.readAsDataURL(f);
+    });
+  }
+
+  function analyzeAndRender() {
+    const newCount = srcs.length - hues.length;
+    const toAnalyze = srcs.slice(hues.length);
+    Promise.all(toAnalyze.map(src => analyzeColor(src))).then(newHues => {
+      hues = hues.concat(newHues);
+      Promise.all(srcs.map(src => loadDim(src))).then(d => {
+        dims = d;
+        loadingEl.classList.remove('show');
+        render();
+      });
+    });
+  }
+
+  function analyzeColor(src) {
+    return new Promise(res => {
+      const img = new Image();
+      img.onload = () => {
+        const size = 64;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, size, size);
+        const data = ctx.getImageData(0, 0, size, size).data;
+
+        const hist = new Array(36).fill(0);
+        let neutralCount = 0, totalPixels = 0;
+
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i]/255, g = data[i+1]/255, b = data[i+2]/255;
+          const { h, s, l } = rgbToHsl(r, g, b);
+          totalPixels++;
+          if (s < 0.15 || l < 0.08 || l > 0.92) { neutralCount++; continue; }
+          hist[Math.floor(h / 10) % 36]++;
+        }
+
+        const colorRatio = 1 - (neutralCount / totalPixels);
+        if (colorRatio < 0.12) {
+          let lsum = 0;
+          for (let i = 0; i < data.length; i += 4)
+            lsum += (data[i]/255 + data[i+1]/255 + data[i+2]/255) / 3;
+          res(370 + (lsum / totalPixels) * 20);
+          return;
+        }
+
+        let maxBucket = 0, maxVal = 0;
+        hist.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxBucket = i; } });
+        res(maxBucket * 10);
+      };
+      img.onerror = () => res(360);
+      img.src = src;
+    });
+  }
+
+  function rgbToHsl(r, g, b) {
+    const max = Math.max(r, g, b), min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    if (max === min) return { h: 0, s: 0, l };
+    const d = max - min;
+    const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    let h;
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+    return { h: h * 360, s, l };
+  }
+
+  function getSortedIndices() {
+    if (sortMode === 'original') return srcs.map((_, i) => i);
+    return srcs.map((_, i) => i).sort((a, b) => hues[a] - hues[b]);
+  }
+
+  function updateColorStrip(indices) {
+    colorStrip.innerHTML = '';
+    indices.forEach(i => {
+      const seg = document.createElement('div');
+      seg.className = 'strip-seg';
+      const hue = hues[i];
+      seg.style.background = hue >= 370
+        ? `hsl(0,0%,${40 + (hue - 370) * 3}%)`
+        : `hsl(${hue},70%,50%)`;
+      colorStrip.appendChild(seg);
+    });
+    colorStrip.classList.add('on');
+  }
+
+  function render() {
+    mosaic.innerHTML = '';
+    if (!srcs.length) return;
+
+    const indices = getSortedIndices();
+    updateColorStrip(indices);
+
+    // Apply shuffle offset — rotate the sorted order so different images land in different rows
+    const rotated = [
+      ...indices.slice(shuffleOffset),
+      ...indices.slice(0, shuffleOffset)
+    ];
+
+    const sortedDims = rotated.map(i => dims[i]);
+    const sortedSrcs = rotated.map(i => srcs[i]);
+
+    const headerH = 52;
+    const availW = window.innerWidth  - PAD * 2;
+    const availH = window.innerHeight - headerH - PAD_V * 2;
+
+    const mosaicW = Math.min(availW, 1400);
+    const mosaicH = Math.min(Math.round(mosaicW * currentPreset.ar), availH);
+
+    mosaic.style.width  = mosaicW + 'px';
+    mosaic.style.height = mosaicH + 'px';
+
+    const rows = layoutRows(sortedDims, mosaicW, mosaicH, GAP, currentPreset.rows);
+
+    let y = 0;
+    rows.forEach((row, ri) => {
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'm-row';
+      rowDiv.style.top    = y + 'px';
+      rowDiv.style.height = row.h + 'px';
+      rowDiv.style.gap    = GAP + 'px';
+
+      row.cells.forEach(cell => {
+        const src = sortedSrcs[cell.idx];
+        const div = document.createElement('div');
+        div.className = 'cell';
+        div.style.width  = cell.w + 'px';
+        div.style.height = row.h + 'px';
+
+        const img = document.createElement('img');
+        img.src = src;
+
+        // Restore saved pan position
+        const savedPos = panPositions.get(src);
+        if (savedPos) img.style.objectPosition = savedPos;
+
+        let dragging = false, startX, startY, startOffsetX, startOffsetY, didDrag = false;
+
+        const getPixelOffset = () => {
+          const pos = img.style.objectPosition || '50% 50%';
+          const parts = pos.split(' ');
+          const px = parseFloat(parts[0]);
+          const py = parseFloat(parts[1]);
+          const cellW = div.offsetWidth;
+          const cellH = div.offsetHeight;
+          const natW = img.naturalWidth || cellW;
+          const natH = img.naturalHeight || cellH;
+          const scale = Math.max(cellW / natW, cellH / natH);
+          const ovX = Math.max(0, natW * scale - cellW);
+          const ovY = Math.max(0, natH * scale - cellH);
+          return {
+            x: ((px - 50) / 50) * (ovX / 2),
+            y: ((py - 50) / 50) * (ovY / 2)
+          };
+        };
+
+        img.addEventListener('mousedown', e => {
+          e.preventDefault();
+          dragging = true;
+          didDrag = false;
+          startX = e.clientX;
+          startY = e.clientY;
+          const off = getPixelOffset();
+          startOffsetX = off.x;
+          startOffsetY = off.y;
+          img.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mousemove', e => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (Math.abs(dx) > 2 || Math.abs(dy) > 2) didDrag = true;
+          if (!didDrag) return;
+          const cellW = div.offsetWidth;
+          const cellH = div.offsetHeight;
+          const natW = img.naturalWidth || cellW;
+          const natH = img.naturalHeight || cellH;
+          const scale = Math.max(cellW / natW, cellH / natH);
+          const ovX = Math.max(0, natW * scale - cellW);
+          const ovY = Math.max(0, natH * scale - cellH);
+          const maxX = ovX / 2;
+          const maxY = ovY / 2;
+          const newOffX = Math.max(-maxX, Math.min(maxX, startOffsetX + dx));
+          const newOffY = Math.max(-maxY, Math.min(maxY, startOffsetY + dy));
+          const posX = ovX > 0 ? 50 + (newOffX / maxX) * 50 : 50;
+          const posY = ovY > 0 ? 50 + (newOffY / maxY) * 50 : 50;
+          const pos = `${posX}% ${posY}%`;
+          img.style.objectPosition = pos;
+          panPositions.set(src, pos);
+        });
+
+        window.addEventListener('mouseup', () => {
+          if (!dragging) return;
+          dragging = false;
+          img.style.cursor = 'grab';
+        });
+
+        div.appendChild(img);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'cell-remove';
+        removeBtn.textContent = '✕';
+        removeBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          const idx = srcs.indexOf(src);
+          if (idx !== -1) {
+            srcs.splice(idx, 1);
+            dims.splice(idx, 1);
+            hues.splice(idx, 1);
+          }
+          if (srcs.length) render();
+          else clearAll();
+        });
+        div.appendChild(removeBtn);
+        div.addEventListener('click', () => { if (!didDrag) openLb(src); });
+        rowDiv.appendChild(div);
+      });
+
+      mosaic.appendChild(rowDiv);
+      y += row.h + (ri < rows.length - 1 ? GAP : 0);
+    });
+
+    dropScreen.classList.add('hidden');
+    header.classList.add('on');
+    stage.classList.add('on');
+    countLabel.textContent = srcs.length + ' image' + (srcs.length !== 1 ? 's' : '');
+    // Draw grid lines from mosaic edges after paint
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      drawPageGrid();
+      const hBottom = document.getElementById('header').getBoundingClientRect().bottom;
+      colorStrip.style.transform = `translateY(${hBottom}px)`;
+    }));
+  }
+
+  // ── SHARED HELPERS ────────────────────────────────────────
+  function rowH(slice, W, g) {
+    const sumAr = slice.reduce((s, d) => s + d.ar, 0);
+    return (W - g * (slice.length - 1)) / sumAr;
+  }
+
+  function buildCells(slice, startIdx, W, g, h) {
+    const cells = slice.map((d, i) => ({ idx: startIdx + i, w: Math.floor(d.ar * h) }));
+    const usedW = cells.reduce((s, c) => s + c.w, 0) + g * (cells.length - 1);
+    cells[cells.length - 1].w += W - usedW;
+    return cells;
+  }
+
+  function stretchToH(rows, H, g) {
+    if (!rows.length) return rows;
+    const targetH = (H - g * (rows.length - 1)) / rows.length;
+    const minH = Math.round(targetH * 0.75);
+    const maxH = Math.round(targetH * 1.30);
+
+    // Clamp each row to ±30% of target before stretching
+    rows.forEach(row => { row.h = Math.max(minH, Math.min(row.h, maxH)); });
+
+    // Now stretch to fill H exactly, proportionally
+    const usedH = rows.reduce((s, r) => s + r.h, 0) + g * (rows.length - 1);
+    const diff = H - usedH;
+    const totalH = rows.reduce((s, r) => s + r.h, 0);
+    rows.forEach(row => {
+      row.h = Math.max(minH, Math.round(row.h + diff * (row.h / totalH)));
+    });
+
+    // Fix rounding residual on last row
+    const newUsed = rows.reduce((s, r) => s + r.h, 0) + g * (rows.length - 1);
+    rows[rows.length - 1].h += H - newUsed;
+    rows[rows.length - 1].h = Math.max(20, rows[rows.length - 1].h);
+    return rows;
+  }
+
+  function loadDim(src) {
+    return new Promise(res => {
+      const img = new Image();
+      img.onload = () => res({ ar: img.naturalWidth / img.naturalHeight });
+      img.onerror = () => res({ ar: 1 });
+      img.src = src;
+    });
+  }
+
+  function setSortMode(mode) {
+    sortMode = mode;
+    document.getElementById('btn-color').classList.toggle('active', mode === 'color');
+    document.getElementById('btn-orig').classList.toggle('active',  mode === 'original');
+    if (srcs.length) render();
+  }
+
+  function clearAll() {
+    srcs = []; dims = []; hues = []; panPositions.clear();
+    mosaic.innerHTML = '';
+    colorStrip.innerHTML = '';
+    colorStrip.classList.remove('on');
+    dropScreen.classList.remove('hidden');
+    header.classList.remove('on');
+    stage.classList.remove('on');
+    fileInput.value = '';
+  }
+
+  function drawPageGrid() {
+    const pg = document.getElementById('page-grid');
+    pg.innerHTML = '';
+    const rect = mosaic.getBoundingClientRect();
+
+    const addH = (y, isBottom) => {
+      const line = document.createElement('div');
+      line.className = 'grid-line h';
+      line.style.top = (Math.round(y) + (isBottom ? -1 : 0)) + 'px';
+      pg.appendChild(line);
+    };
+
+    const addV = (x, top, bottom, isRight) => {
+      const line = document.createElement('div');
+      line.className = 'grid-line v';
+      line.style.left = (Math.round(x) + (isRight ? -1 : 0)) + 'px';
+      line.style.top = top + 'px';
+      line.style.bottom = 'auto';
+      line.style.height = (bottom - top) + 'px';
+      pg.appendChild(line);
+    };
+
+    // Outer vertical edges full height
+    addV(rect.left,  0, window.innerHeight, false);
+    addV(rect.right, 0, window.innerHeight, true);
+
+    // Horizontal lines — top and bottom of every row
+    const rows = mosaic.querySelectorAll('.m-row');
+    rows.forEach(row => {
+      const r = row.getBoundingClientRect();
+      addH(r.top,    false);
+      addH(r.bottom, true);
+    });
+
+    const rowList = Array.from(rows);
+    if (!rowList.length) return;
+
+    // ABOVE mosaic — vertical lines from top row cell boundaries, from top of viewport to mosaic top
+    const topRowCells = rowList[0].querySelectorAll('.cell');
+    let x = rect.left;
+    topRowCells.forEach((cell, i) => {
+      const cw = cell.getBoundingClientRect().width;
+      addV(x,      0, rect.top, false);  // left edge
+      addV(x + cw, 0, rect.top, true);   // right edge
+      x += cw + GAP;
+    });
+
+    // BELOW mosaic — vertical lines from bottom row cell boundaries, from mosaic bottom to viewport bottom
+    const botRowCells = rowList[rowList.length - 1].querySelectorAll('.cell');
+    x = rect.left;
+    botRowCells.forEach((cell, i) => {
+      const cw = cell.getBoundingClientRect().width;
+      addV(x,      rect.bottom, window.innerHeight, false);  // left edge
+      addV(x + cw, rect.bottom, window.innerHeight, true);   // right edge
+      x += cw + GAP;
+    });
+  }
+
+  // Lines: cycles dark → off → dark
+  let linesMode = 'dark';
+  document.body.classList.add('lines-on');
+  function cycleLines() {
+    linesMode = linesMode === 'dark' ? 'off' : 'dark';
+    const pg = document.getElementById('page-grid');
+    const btn = document.getElementById('btn-lines');
+    if (linesMode === 'dark') {
+      pg.style.opacity = '1';
+      pg.style.setProperty('--line-color', isLight ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.055)');
+      document.body.classList.add('lines-on');
+      btn.classList.add('active');
+    } else {
+      pg.style.opacity = '0';
+      document.body.classList.remove('lines-on');
+      btn.classList.remove('active');
+    }
+  }
+
+  let isLight = false;
+  function toggleTheme() {
+    isLight = !isLight;
+    const btn = document.getElementById('btn-theme');
+    const pg  = document.getElementById('page-grid');
+    const header = document.getElementById('header');
+    const mosaicEl = document.getElementById('mosaic');
+
+    if (isLight) {
+      document.body.style.background = '#FFFFFF';
+      header.style.background = 'rgba(255,255,255,0.96)';
+      header.style.borderBottomColor = '#616161';
+      mosaicEl.style.background = '#FFFFFF';
+      pg.style.setProperty('--line-color', 'rgba(24,24,24,0.15)');
+      document.body.classList.add('light-mode');
+      document.body.style.color = '#181818';
+      document.querySelector('.logo svg').style.filter = 'brightness(0)';
+      document.querySelector('.logo-text').style.color = '#181818';
+      document.querySelector('.logo-sep').style.background = '#616161';
+      document.querySelectorAll('.info').forEach(el => el.style.color = '#616161');
+      btn.textContent = 'Dark';
+      btn.classList.add('active');
+    } else {
+      document.body.style.background = '#181818';
+      header.style.background = 'rgba(24,24,24,0.96)';
+      header.style.borderBottomColor = '#363636';
+      mosaicEl.style.background = '#181818';
+      pg.style.setProperty('--line-color', 'rgba(255,255,255,0.055)');
+      document.body.classList.remove('light-mode');
+      document.body.style.color = '#FFFFFF';
+      document.querySelector('.logo svg').style.filter = 'brightness(0) invert(1)';
+      document.querySelector('.logo-text').style.color = '#FFFFFF';
+      document.querySelector('.logo-sep').style.background = '#363636';
+      document.querySelectorAll('.info').forEach(el => el.style.color = '#363636');
+      btn.textContent = 'Light';
+      btn.classList.remove('active');
+    }
+  }
+
+  function openLb(src) { lbImg.src = src; lb.classList.add('on'); }
+  function closeLb()   { lb.classList.remove('on'); }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeLb(); return; }
+    if (e.key === ' ' && !lb.classList.contains('on')) {
+      e.preventDefault();
+      shuffleLayout();
+    }
+  });
+  window.addEventListener('resize', () => { if (srcs.length) render(); });
+
+  document.addEventListener('paste', e => {
+    const files = [];
+    for (const item of e.clipboardData.items) {
+      if (item.type.startsWith('image/')) {
+        const file = item.getAsFile();
+        if (file) files.push(file);
+      }
+    }
+    if (files.length) loadFiles(files);
+  });
+
+  document.getElementById('drop-contact-btn').addEventListener('click', () => {
+    document.getElementById('drop-contact-overlay').classList.toggle('hidden');
+  });
+
+  // Drop nav — sync dropdown width to nav pill
+  function syncDropMenuWidth() {
+    const nav = document.getElementById('drop-nav');
+    const menu = document.getElementById('drop-mobile-menu');
+    if (nav && menu) menu.style.width = nav.offsetWidth + 'px';
+  }
+  window.addEventListener('load', syncDropMenuWidth);
+  window.addEventListener('resize', syncDropMenuWidth);
+
+  // Drop nav mobile hamburger
+  const dropHamburger = document.getElementById('drop-hamburger');
+  const dropMobileMenu = document.getElementById('drop-mobile-menu');
+  dropHamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    syncDropMenuWidth();
+    dropHamburger.classList.toggle('active');
+    dropMobileMenu.classList.toggle('open');
+  });
+  document.getElementById('drop-mobile-contact-btn').addEventListener('click', () => {
+    dropMobileMenu.classList.remove('open');
+    dropHamburger.classList.remove('active');
+    document.getElementById('drop-contact-overlay').classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (dropMobileMenu.classList.contains('open') &&
+        !dropMobileMenu.contains(e.target) &&
+        !dropHamburger.contains(e.target)) {
+      dropMobileMenu.classList.remove('open');
+      dropHamburger.classList.remove('active');
+    }
+  });
+  document.getElementById('drop-contact-overlay').addEventListener('click', () => {
+    document.getElementById('drop-contact-overlay').classList.add('hidden');
+  });
+</script>
+
+<div id="drop-contact-overlay" class="hidden" style="
+  position:fixed;inset:0;
+  background:transparent;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  display:flex;justify-content:center;align-items:center;
+  z-index:9999;transition:opacity 0.3s ease;cursor:pointer;
+">
+  <a href="mailto:nate@lightwork.art" style="font-family:'DM Mono',monospace;font-size:2.5rem;font-weight:400;color:#fff;text-decoration:none;">nate@lightwork.art</a>
+</div>
+<style>
+  #drop-contact-overlay.hidden { opacity:0; pointer-events:none; }
+</style>
+
+</body>
+</html>

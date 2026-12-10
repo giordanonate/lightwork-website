@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181818">
+<meta name="color-scheme" content="dark">
+<title>Case Studies | Light Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  @font-face{
+    font-family:"Bright";
+    src:url("https://www.lightwork.art/bright_ds_otf.otf") format("opentype");
+    font-weight:normal; font-display:swap;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#181818;
+    --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --display:"Bright",Georgia,"Times New Roman",serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:#fff;font-family:var(--mono);-webkit-font-smoothing:antialiased}
+
+  .page-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    padding:40px 48px 24px;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .lockup{font-size:13px;line-height:1.15;letter-spacing:.01em}
+  .page-head .meta{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+
+  .slide{
+    position:relative;height:50vh;min-height:360px;overflow:hidden;
+    display:block;text-decoration:none;color:inherit;
+  }
+  .slide video,.slide img.plate{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+  .slide img.plate{z-index:0}
+  .slide video{z-index:1}
+
+  /* the live hero scrim, re-weighted for a half-height slide.
+     the 62% clear point of the full-height version leaves copy
+     sitting on bright frames when the panel is only 50vh tall. */
+  .hero-scrim{
+    position:absolute;inset:0;z-index:2;pointer-events:none;
+    background-image:linear-gradient(to top,
+      rgba(24,24,24,.95) 0%,
+      rgba(24,24,24,.88) 20%,
+      rgba(24,24,24,.6)  42%,
+      rgba(24,24,24,.2)  66%,
+      rgba(24,24,24,0)   88%);
+  }
+
+  .copy{
+    position:absolute;z-index:3;left:48px;right:48px;bottom:34px;
+  }
+  .client-logo{
+    display:block;height:20px;width:auto;margin-bottom:14px;
+    filter:brightness(0) invert(1);
+    opacity:.92;
+  }
+  .client-logo.stacked{height:42px}
+  .slide h2{
+    font-family:var(--display);font-weight:400;
+    font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.01em;
+    margin-bottom:14px;
+  }
+  .slide p{
+    font-size:13px;line-height:1.65;color:rgba(255,255,255,.76);
+    max-width:600px;font-weight:300;
+  }
+  .rule{
+    position:absolute;z-index:3;left:48px;right:48px;bottom:0;
+    display:flex;justify-content:space-between;align-items:center;
+    padding-bottom:12px;
+    font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.42);
+  }
+
+  .page-foot{padding:48px;border-top:1px solid rgba(255,255,255,.08);
+    font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.4)}
+
+  @media (max-width:720px){
+    .page-head,.copy,.rule,.page-foot{padding-left:24px;padding-right:24px}
+    .copy,.rule{left:24px;right:24px}
+    .slide{height:56vh}
+  }
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <div class="lockup">light<br>work</div>
+  <div class="meta">case studies &nbsp;/&nbsp; four</div>
+</header>
+
+<main id="deck"></main>
+
+<footer class="page-foot">light work &nbsp;&middot;&nbsp; chattanooga, tn</footer>
+
+<script>
+const R2 = "https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev";
+
+const SLIDES = [
+  {
+    slug: "metaplex", label: "metaplex", title: "Machine Readable",
+    line: "a brand system their team and their agents are trained on. six launch films, 1.44m views.",
+    poster: R2 + "/Hero/Metaplex/Metaplex-Poster.jpg",
+    video:  R2 + "/Hero/Metaplex/Metaplex-Hero-web.mp4",
+    logo:   R2 + "/logos/metaplex.svg"
+  },
+  {
+    slug: "liberate", label: "liberate", title: "Hand Off",
+    line: "illustration, icon and motion systems their team still ships with, without us.",
+    poster: R2 + "/Hero/Liberate/Liberate-Poster.png",
+    video:  R2 + "/Hero/Liberate/Liberate-Hero.mp4",
+    logo:   R2 + "/logos/liberate.svg"
+  },
+  {
+    slug: "magic-eden", label: "magic eden", title: "World Building",
+    line: "three years as the visual language, through the month they became number one worldwide.",
+    poster: R2 + "/Hero/Magic%20Eden/Hero-Poster.jpg",
+    video:  R2 + "/Hero/Magic%20Eden/Magic-Eden-Runes-Launch-web.mp4",
+    logo:   R2 + "/logos/magic-eden.svg"
+  },
+  {
+    slug: "the-mossy-kingdom", label: "the mossy kingdom", title: "Six Months",
+    line: "a weekly animated show made by two people. monetized in six months.",
+    poster: R2 + "/Hero/Mossy-Kingdom/MK-Poster.png",
+    video:  R2 + "/Hero/Mossy-Kingdom/MK-Hero.mp4",
+    logo:   R2 + "/logos/the-mossy-kingdom.svg",
+    stacked: true
+  }
+];
+
+const deck = document.getElementById("deck");
+
+SLIDES.forEach((s, i) => {
+  const a = document.createElement("a");
+  a.className = "slide";
+  a.href = "/case-studies/" + s.slug;
+  a.setAttribute("aria-label", s.title + " / " + s.label);
+
+  a.innerHTML =
+    '<img class="plate" src="' + s.poster + '" alt="" aria-hidden="true">' +
+    '<video muted loop playsinline preload="none" poster="' + s.poster + '">' +
+      '<source src="' + s.video + '" type="video/mp4">' +
+    '</video>' +
+    '<div class="hero-scrim"></div>' +
+    '<div class="copy">' +
+      '<img class="client-logo' + (s.stacked ? " stacked" : "") + '" src="' + s.logo + '" alt="' + s.label + '">' +
+      '<h2>' + s.title + '</h2>' +
+      '<p>' + s.line + '</p>' +
+    '</div>' +
+    '<div class="rule"><span>' + String(i + 1).padStart(2, "0") + ' / 04</span><span>' + s.label + '</span></div>';
+
+  deck.appendChild(a);
+});
+
+// play only what is on screen, the way the live hero behaves
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    const v = e.target.querySelector("video");
+    if (!v) return;
+    if (e.isIntersecting) { v.play().catch(() => {}); }
+    else { v.pause(); }
+  });
+}, { threshold: 0.35 });
+
+document.querySelectorAll(".slide").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

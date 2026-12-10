@@ -1,117 +1,273 @@
 <!DOCTYPE html>
-<!-- v2 -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LightWork</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Light Work | Independent Design Studio</title>
+    <meta name="description" content="Independent design studio led by Nathan Giordano in Chattanooga, TN. Brand worlds built end to end: identities, films, websites, and the systems that tie them together.">
+
+    <!-- Canonical -->
+    <link rel="canonical" href="https://lightwork.art/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Light Work">
+    <meta property="og:title" content="Light Work | Independent Design Studio">
+    <meta property="og:description" content="Independent design studio led by Nathan Giordano in Chattanooga, TN. Brand worlds built end to end: identities, films, websites, and the systems that tie them together.">
+    <meta property="og:image" content="https://lightwork.art/open-graph-logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:secure_url" content="https://lightwork.art/open-graph-logo.png">
+    <meta property="og:url" content="https://lightwork.art/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Light Work | Independent Design Studio">
+    <meta name="twitter:description" content="Independent design studio led by Nathan Giordano in Chattanooga, TN. Brand worlds built end to end: identities, films, websites, and the systems that tie them together.">
+    <meta name="twitter:image" content="https://lightwork.art/open-graph-logo.png">
+
+    <!-- Schema: LocalBusiness + CreativeWork -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Light Work",
+      "url": "https://lightwork.art",
+      "email": "nate@lightwork.art",
+      "description": "Independent design studio led by Nathan Giordano in Chattanooga, TN. Brand worlds built end to end: identities, films, websites, and the systems that tie them together.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chattanooga",
+        "addressRegion": "TN",
+        "addressCountry": "US"
+      },
+      "areaServed": "Worldwide",
+      "founder": {
+        "@type": "Person",
+        "name": "Nathan Giordano",
+        "url": "https://nathangiordano.com"
+      },
+      "knowsAbout": ["visual design", "2D design", "3D design", "motion graphics", "animation", "brand identity", "interactive experiences"]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Light Work Portfolio",
+      "url": "https://lightwork.art",
+      "description": "A portfolio of brand worlds: identities, films, websites, and the systems that tie them together.",
+      "locationCreated": {
+        "@type": "Place",
+        "name": "Chattanooga, Tennessee",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chattanooga",
+          "addressRegion": "TN",
+          "addressCountry": "US"
+        }
+      },
+      "keywords": "visual design, 2D design, 3D design, animation, motion graphics, brand identity, interactive experiences, visual language, Chattanooga",
+      "creator": {
+        "@type": "Person",
+        "name": "Nathan Giordano",
+        "url": "https://nathangiordano.com"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://lightwork.art/#organization",
+      "name": "Light Work",
+      "alternateName": "Light Work Design Studio",
+      "url": "https://lightwork.art",
+      "description": "Light Work is an independent design studio founded and led by Nathan Giordano. Brand worlds built end to end: identities, films, websites, and the systems that tie them together. Work spans technology, crypto, luxury and culture brands.",
+      "foundingDate": "2015",
+      "founder": {
+        "@type": "Person",
+        "name": "Nathan Giordano",
+        "url": "https://nathangiordano.com",
+        "email": "nate@lightwork.art"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Chattanooga",
+        "addressRegion": "TN",
+        "addressCountry": "US"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "nate@lightwork.art",
+        "contactType": "business inquiries"
+      },
+      "sameAs": [
+        "https://nathangiordano.com",
+        "https://instagram.com/nategiordano",
+        "https://twitter.com/nategio"
+      ],
+      "knowsAbout": [
+        "Motion Design", "3D Animation", "Brand Film", "Visual Identity",
+        "Cinema 4D", "After Effects", "Corona Renderer", "GLSL Shaders",
+        "AI Video Generation", "Visual Language"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://lightwork.art/#website",
+      "url": "https://lightwork.art",
+      "name": "Light Work | Independent Design Studio",
+      "description": "Portfolio and studio site for Light Work, the independent design studio of Nathan Giordano, Chattanooga TN.",
+      "publisher": { "@id": "https://lightwork.art/#organization" }
+    }
+  ]
+}
+    </script>
+
     <link rel="icon" type="image/png" href="favicon4.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=33">
+    <link rel="stylesheet" href="styles.css?v=128">
 </head>
 <body>
-    <!-- Transition Overlay -->
-    <div class="transition-overlay"></div>
+    <div class="transition-overlay">
+        <img class="loading-gif" alt="">
+    </div>
+    <script>
+        const gifs = ['four-circle-circle.gif','optical-circle.gif','super-circles.gif','two-circle-circle.gif'];
+        document.querySelector('.loading-gif').src = gifs[Math.floor(Math.random() * gifs.length)];
+    </script>
+    <script>window.NAV_CONFIG = { variant: 'home', overlay: 'blur' };</script>
+    <!-- nav: server rendered; nav.js binds to this instead of injecting -->
+    <nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="index.html" style="display:flex;align-items:center;"><img src="Light-Work-Logo-Vector.svg" alt="Light Work design studio, Nathan Giordano" style="height:38px;width:auto;transition:opacity 0.3s ease;"></a></div><div class="nav-divider"></div><div class="nav-desktop"><button class="nav-icon nav-word" data-page="gallery" aria-label="Grid">grid</button><a class="nav-icon nav-word" href="films.html" aria-label="Films">films</a><a class="nav-icon nav-word" href="case-studies.html" aria-label="Case studies">case studies</a><a class="nav-icon nav-word" href="about.html" aria-label="About">about</a><button class="nav-icon nav-word" id="nav-contact-btn" aria-label="Contact">contact</button></div><div class="nav-mobile"><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav><div class="mobile-menu hidden" id="mobile-menu"><button class="mobile-menu-item" data-page="gallery">grid</button><a class="mobile-menu-item" href="films.html">films</a><a class="mobile-menu-item" href="case-studies.html">case studies</a><a class="mobile-menu-item" href="about.html">about</a><button class="mobile-menu-item" id="nav-mobile-contact-btn">contact</button></div><div class="contact-overlay hidden" id="contact-overlay"><div class="contact-columns"><div class="contact-col"><a href="call.html" class="contact-book-btn">Book a Call</a></div><div class="contact-col-divider"></div><div class="contact-col"><a href="mailto:nate@lightwork.art" class="contact-email">nate@lightwork.art</a></div></div></div>
+    <script src="nav.js"></script>
 
-    <!-- Home Page -->
+
     <div class="page" id="home-page">
-        <!-- Navigation -->
-        <nav class="nav">
-            <div class="nav-container">
-                <div class="nav-logo">
-                    <img src="Logo-Alpha-White.png" alt="LightWork Logo">
-                </div>
-                <div class="nav-divider"></div>
-                <div class="nav-desktop">
-                    <button class="nav-icon" data-page="home" title="Home">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                        </svg>
-                    </button>
-                    <button class="nav-icon" data-page="gallery" title="Gallery">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="3" width="7" height="7"></rect>
-                            <rect x="14" y="14" width="7" height="7"></rect>
-                            <rect x="3" y="14" width="7" height="7"></rect>
-                        </svg>
-                    </button>
-                    <button class="nav-icon" data-page="contact" title="Contact">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg>
-                    </button>
-                </div>
-                <div class="nav-mobile">
-                    <button class="hamburger" id="hamburger">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                    <div class="mobile-menu hidden" id="mobile-menu">
-                        <button class="mobile-menu-item" data-page="home">Home</button>
-                        <button class="mobile-menu-item" data-page="gallery">Gallery</button>
-                        <button class="mobile-menu-item" data-page="contact">Contact</button>
-                    </div>
-                </div>
-            </div>
-        </nav>
 
-        <!-- Home Section -->
         <section class="section" id="home-section">
-            <div class="video-container">
-                <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="hero-video-thumbnail.png">
-                    <source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/hero-video-2.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-            </div>
-            <div class="copy-section">
-                <div class="copy-content">
-                    <h1 class="main-title fade-in">Visual Language</h1>
 
-                    <div class="copy-text fade-in">
-                        <p>Light Work is a service based company focused on creating the ultimate visual experience for any context. Ranging from two dimensional to three dimensional, stills to animated, interactive to passive, objective to subjective, all our work serves the purpose of excellent visual language.</p>
+            <div class="hero-deck" id="hero-deck">
+                <div class="hero-track" id="hero-track">
+
+                    <!-- Panel 01 — Intro -->
+                    <div class="hero-panel" id="panel-work" data-label="Intro" data-filter="all">
+                        <div class="video-container">
+                            <video class="hero-video" autoplay muted loop playsinline preload="none" aria-label="Light Work hero reel - visual language design work by Nathan Giordano, Chattanooga TN"
+                                data-desktop-src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-hero.mp4"
+                                data-mobile-src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-hero.mp4"
+                                data-desktop-poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-poster.png"
+                                data-mobile-poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-poster.png"
+                                poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-poster.png">
+                                <source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/lightwork-reel-hero.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <!-- Read by the deck and faded in once this card settles -->
+                        <template class="panel-copy">
+                            <h1 class="main-title">We build worlds</h1>
+                            <div class="copy-text">
+                                <p>Light Work is an independent design studio founded and led by Nathan Giordano. We shape brand worlds through identities, films, websites, and the systems that tie them together. We build our own worlds too.</p>
+                            </div>
+                        </template>
                     </div>
+
+                    <!-- The pulled second panel is parked in _parked/panel-how.html;
+                         its .how-* styles remain in styles.css. -->
+
                 </div>
+
+                <!-- The gradient lives here, not on the cards: it stays put while the
+                     videos slide underneath it, so it never re-renders per card. -->
+                <div class="hero-scrim hero-scrim-fixed"></div>
+
+                <!-- One copy layer, above the gradient, filled from the settled
+                     card's <template class="panel-copy"> -->
+                <div class="copy-section" id="hero-copy">
+                    <div class="copy-content" id="hero-copy-content"></div>
+                </div>
+
+                <button class="hero-arrow hero-arrow-left" id="hero-prev" type="button" aria-label="Previous panel">
+                    <span class="hero-arrow-glyph">&larr;</span>
+                </button>
+                <button class="hero-arrow hero-arrow-right" id="hero-next" type="button" aria-label="Next panel">
+                    <span class="hero-arrow-glyph">&rarr;</span>
+                </button>
             </div>
 
-            <!-- Filter Section -->
+            <!-- Direction bar -->
+            <div class="direction-bar">
+                <div class="direction-status">
+                    <span class="direction-index" id="dir-index">01 / 17</span>
+                    <span class="direction-current" id="dir-current">Intro</span>
+                </div>
+                <button class="direction-hint" id="dir-grid" type="button">
+                    Scroll down to view grid &middot; select logo to filter
+                </button>
+                <button class="direction-next" id="dir-next" type="button" aria-label="Next project">
+                    <span class="dir-label" id="dir-next-label">Magic Eden</span>
+                    <span class="dir-arrow" id="dir-next-arrow">&rarr;</span>
+                </button>
+            </div>
+
             <div class="filter-section">
                 <div class="filter-buttons" id="filter-buttons">
-                    <!-- Filter buttons will be dynamically inserted here -->
+                    <!-- Server rendered so the client names are in the HTML.
+                         createFilterButtons() replaces this with the logo marquee. -->
+                    <div class="filter-fallback">
+                        <a class="filter-fallback-item" href="#masonry-grid">Magic Eden</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Zo Computer</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Metaplex</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Liberate</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Slingshot</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Outpace</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Silicon Mania</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Windfal</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Mango Markets</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Degen Legends</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Bothead</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Riddle</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Thunk</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">G Money</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">Light Work</a>
+                        <a class="filter-fallback-item" href="#masonry-grid">The Mossy Kingdom</a>
+                    </div>
                 </div>
             </div>
 
-            <!-- Portfolio Grid -->
             <div class="portfolio-grid-container">
-                <div class="masonry-grid" id="masonry-grid">
-                    <!-- Gallery items will be dynamically inserted here -->
-                </div>
+                <div class="masonry-grid" id="masonry-grid"></div>
             </div>
 
-            <!-- Bottom Buffer Section -->
+            <!-- Server rendered. The grid above is built from R2 at runtime, so
+                 without this the page ships with no client names and no route
+                 to the case studies. -->
+            <nav class="client-index" aria-label="Clients and case studies">
+                <div class="client-index-row">
+                    <span class="client-index-label">case studies</span>
+                    <a class="client-index-study" href="/case-studies/magic-eden">Magic Eden</a>
+                    <a class="client-index-study" href="/case-studies/metaplex">Metaplex</a>
+                    <a class="client-index-study" href="/case-studies/liberate">Liberate</a>
+                    <a class="client-index-study" href="/case-studies/the-mossy-kingdom">The Mossy Kingdom</a>
+                </div>
+                <div class="client-index-row">
+                    <span class="client-index-label">clients</span>
+                    <span class="client-index-list">Magic Eden, Zo Computer, Metaplex, Liberate, Slingshot, Outpace, Silicon Mania, Windfal, Mango Markets, Degen Legends, Bothead, Riddle, Thunk, G Money, Light Work, The Mossy Kingdom</span>
+                </div>
+            </nav>
+
             <div class="bottom-buffer"></div>
         </section>
-
-        <!-- Gallery Section -->
-        <section class="section hidden" id="gallery-section">
-            <div class="section-container">
-                <p style="color: #ccc; text-align: center;">Gallery view - same content as home page</p>
-            </div>
-        </section>
-
-
     </div>
 
-    <!-- Contact Overlay -->
-    <div class="contact-overlay hidden" id="contact-overlay">
-        <a href="mailto:nate@lightwork.art" class="contact-email">nate@lightwork.art</a>
-    </div>
-
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=128"></script>
 </body>
 </html>

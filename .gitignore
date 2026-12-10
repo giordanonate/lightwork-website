@@ -20,3 +20,25 @@ Thumbs.db
 
 # Development
 node_modules/
+
+# ── Secrets. Never commit these. ──
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# ── Local media masters. Everything served comes from R2, so these stay off GitHub. ──
+Hero/
+Window/
+Full-Length/
+Selected-Work/
+reel/
+about-story/
+keyframe/
+*.psd
+*.ai
+*.aep
+
+# ── Build and tooling noise ──
+.wrangler/
+_upload-tmp/

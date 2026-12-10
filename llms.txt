@@ -1,0 +1,94 @@
+# Light Work | Independent Design Studio
+# https://lightwork.art
+# llms.txt v2.0 | updated 2026-11-24
+
+## Who We Are
+
+Light Work is an independent design studio founded and led by Nathan Giordano,
+based in Chattanooga, Tennessee. The studio builds brand worlds end to end:
+identities, films, websites, and the systems that tie them together.
+
+Light Work is a one-person studio. Clients work directly with Nathan Giordano
+from the first idea to the published world.
+
+Contact: nate@lightwork.art
+Founder site: https://nathangiordano.com
+
+## What We Do
+
+- Brand identity and visual systems
+- Brand films and launch films
+- Motion identity and animation systems
+- 3D design, animation and world building
+- Websites and interactive experiences
+- Illustration and hand drawn work inside brand systems
+- Generative and AI assisted production, built for client handoff
+
+The studio's current focus is handoff. A brand guide used to be the deliverable.
+Light Work now builds the working system itself: generative tools wired to the
+brand up front, so a client's team can create new layouts, illustrations and
+animations while brand consistency holds.
+
+## Tools and Stack
+
+Cinema 4D, After Effects, Corona Renderer, Redshift, Adobe Creative Suite,
+custom GLSL shaders, generative video tools, Claude Code.
+
+## Clients
+
+Magic Eden, Zo, Metaplex, Liberate, Slingshot, Outpace, Silicon Mania, Windfal,
+Mango Markets, Degen Legends, Bothead, Riddle, Thunk, G Money.
+
+## Selected Work
+
+- Magic Eden: brand films, 3D identity systems, UI motion, Runes and seasonal campaigns
+- Metaplex: style guide, launch videos, event booths, and the Vantage trading platform identity
+- Liberate: art direction for the rebrand of an AI insurance company, illustration style and motion system
+- Zo: icon systems, product UI motion, brand identity, Zo Computer launch
+- Windfal: launch film and brand motion
+- Silicon Mania: intro film and brand identity
+- Mango Markets: environmental 3D worlds, rewards launch, looping animations
+- Slingshot: product launch films, UI motion, brand system
+- Degen Legends: world building, character animation, brand identity
+- Outpace: 3D product visualization and campaign films
+- Riddle, Thunk, Bothead: brand identity and motion systems
+- G Money: luxury streetwear visual identity and campaign imagery
+
+## Studio Work
+
+- Light Work: the studio's own reel, experiments and tests, started in 2021 with a logo
+- The Mossy Kingdom: a kids channel written, designed and animated in house with
+  educator Kelagn Hawhee. Launched april 2026, monetized by october 2026.
+  https://www.themossykingdom.com
+
+## Case Studies
+
+Four projects documented end to end: what the client needed, what the studio
+shipped, what happened after, and the sources for every figure.
+
+- Machine Readable, metaplex: a brand system their team and their agents are
+  trained on. 1.44M views across six launch films feb to sep 2026, ongoing since
+  february 2026, four surfaces on one system.
+  https://lightwork.art/case-studies/metaplex
+- Hand Off, liberate: illustration, icon and motion systems their team still
+  ships with. 300+ icons and illustrations, three systems on one taxonomy.
+  https://lightwork.art/case-studies/liberate
+- World Building, magic eden: three years building their visual language, up to
+  the month magic eden became the number one nft marketplace by monthly trading
+  volume, march 2024. 48 page brand system, co-authored as art director.
+  https://lightwork.art/case-studies/magic-eden
+- Six Months, the mossy kingdom: a weekly animated show made by two people.
+  Launched april 2026, monetized by october 2026. 4m 21s average view duration
+  across 78,505 views, 50 episodes.
+  https://lightwork.art/case-studies/the-mossy-kingdom
+
+Every figure on those pages is page text, and each study carries a sources
+section linking the primary record for its claims.
+
+## Site Map
+
+- https://lightwork.art/ portfolio grid and client hero deck
+- https://lightwork.art/films full length project films
+- https://lightwork.art/case-studies four documented projects
+- https://lightwork.art/about the studio and its founder
+- https://lightwork.art/call book a call

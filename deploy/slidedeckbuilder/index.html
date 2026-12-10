@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Deck Builder — Light Work</title>
+<link rel="icon" type="image/png" href="https://lightwork.art/favicon4.png">
+<link rel="stylesheet" href="../styles.css?v=43">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Playfair+Display:wght@400;900&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #181818;
+    --bg-mid: #363636;
+    --bg-light: #616161;
+    --accent: #EE1122;
+    --white: #FFFFFF;
+    --muted: #616161;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── DROP SCREEN ─────────────────────────────────── */
+  #drop-screen {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 100; background: var(--bg);
+    transition: opacity 0.5s;
+  }
+  #drop-screen.hidden { opacity: 0; pointer-events: none; }
+
+  .drop-box {
+    border: 1px solid var(--bg-mid);
+    padding: 48px 56px;
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 0;
+    position: relative; cursor: pointer;
+    transition: border-color 0.2s;
+    user-select: none;
+  }
+  .drop-box:hover, .drop-box.drag-active { border-color: var(--bg-light); }
+  .drop-box::before { content:''; position:absolute; top:-1px; left:-1px; width:12px; height:12px; border-top:1px solid var(--bg-light); border-left:1px solid var(--bg-light); }
+  .drop-box::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:12px; height:12px; border-bottom:1px solid var(--bg-light); border-right:1px solid var(--bg-light); }
+
+  .drop-logo { display:block; width:180px; height:auto; filter:brightness(0) invert(1); }
+  .drop-title { font-family:'Playfair Display',serif; font-size:48px; font-weight:900; letter-spacing:-2px; color:var(--white); }
+  .drop-hint  { font-size:10px; color:var(--muted); letter-spacing:0.2em; text-transform:uppercase; margin-top:14px; }
+
+  /* ── HEADER ──────────────────────────────────────── */
+  #header {
+    position: fixed; top:0; left:0; right:0; z-index:50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+    height: 52px;
+    background: rgba(24,24,24,0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--bg-mid);
+    opacity: 0; pointer-events: none; transition: opacity 0.4s;
+  }
+  #header.on { opacity:1; pointer-events:all; }
+
+  .logo-area { display:flex; align-items:center; gap:0; }
+  .logo-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:900; letter-spacing:-0.5px; }
+  .logo-sep  { width:1px; height:18px; background:var(--bg-mid); margin:0 14px; }
+  .info      { font-size:10px; color:var(--muted); letter-spacing:0.08em; }
+
+  .controls { display:flex; align-items:center; gap:6px; }
+
+  .pill {
+    background: none;
+    border: 1px solid var(--muted);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 5px 13px; cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .pill:hover         { border-color: var(--white); color: var(--white); }
+  .pill.accent        { background: var(--accent); border-color: var(--accent); color: var(--white); }
+  .pill.accent:hover  { background: #c50e1a; border-color: #c50e1a; }
+  .pill:disabled      { opacity: 0.3; cursor: default; pointer-events: none; }
+
+  /* ── STAGE ───────────────────────────────────────── */
+  #stage {
+    position: fixed;
+    inset: 52px 0 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0; transition: opacity 0.5s;
+  }
+  #stage.on { opacity:1; }
+
+  /* Frame container — matches scaled frame dimensions */
+  #frame-container {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* Frame — true 1920×1080, scaled via transform */
+  #frame {
+    width: 1920px;
+    height: 1080px;
+    background: #111;
+    position: relative;
+    transform-origin: top left;
+    overflow: hidden;
+  }
+
+  /* ── SLOTS ───────────────────────────────────────── */
+  .slot {
+    position: absolute;
+    overflow: hidden;
+    background: #1a1a1a;
+    cursor: grab;
+  }
+  .slot:active { cursor: grabbing; }
+  .slot.swap-source { opacity: 0.55; }
+  .slot.drop-target::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 3px solid var(--accent);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .slot img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .slot-remove {
+    position: absolute;
+    top: 6px; right: 6px;
+    z-index: 3;
+    width: 18px; height: 18px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    color: #616161;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: 0;
+  }
+  .slot:hover .slot-remove { opacity: 1; }
+  .slot-remove:hover { color: #FFFFFF; }
+
+  /* ── DRAG GHOST ──────────────────────────────────── */
+  #drag-ghost {
+    position: fixed;
+    width: 240px;
+    height: 135px;
+    pointer-events: none;
+    z-index: 300;
+    display: none;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  }
+  #drag-ghost img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+  }
+
+  /* ── DROP VEIL ───────────────────────────────────── */
+  #drop-veil {
+    position: fixed; inset: 0; z-index: 150;
+    border: 2px solid var(--bg-mid);
+    background: rgba(255,255,255,0.03);
+    display: none; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 28px; color: var(--white);
+    pointer-events: none; letter-spacing: -1px;
+  }
+  #drop-veil.show { display: flex; }
+</style>
+</head>
+<body>
+<script>window.NAV_CONFIG = { variant: 'inner', root: '../' };</script>
+<script src="../nav.js"></script>
+
+<input type="file" id="file-input" multiple accept="image/*" style="display:none">
+<div id="drop-veil">Drop to add</div>
+
+<!-- DROP SCREEN -->
+<div id="drop-screen">
+  <div class="drop-box" id="drop-box">
+    <svg class="drop-logo" width="956" height="186" viewBox="0 0 956 186" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M104.012 92.014C104.012 93.714 100.512 111.614 99.8119 118.214C99.4119 123.014 97.9119 125.014 93.3119 125.014L3.21187 125.714C0.811871 125.714 -0.188129 122.614 2.21187 120.614C10.6119 114.214 12.0119 108.914 12.0119 99.914L11.5119 27.714C11.5119 19.014 9.91187 13.414 1.41187 7.21399C-0.988128 5.31399 -0.0881302 2.414 2.31187 2.314L52.7119 1.91397C57.8119 1.91397 57.8119 5.71399 55.2119 7.71399C46.3119 14.814 45.6119 46.514 45.7119 63.514C45.8119 79.714 47.0119 110.014 55.1119 118.414H63.1119C78.1119 118.214 92.7119 99.514 99.0119 90.914C100.912 88.514 104.112 89.214 104.112 91.814L104.012 92.014Z" fill="#EE1122"/><path d="M111.312 124.914C108.912 124.914 107.912 121.814 110.312 119.814C118.712 113.414 120.112 108.114 120.112 99.114L119.912 78.814C119.912 69.814 118.312 64.514 109.812 58.014C107.412 56.114 108.312 53.214 110.712 53.114C133.912 52.914 143.512 37.114 152.712 35.114C157.812 34.114 155.412 38.014 154.912 41.114C148.712 84.314 151.812 111.614 160.812 118.314C163.512 120.214 163.512 124.314 158.412 124.414L111.212 124.814L111.312 124.914ZM112.512 19.314C114.612 9.414 124.212 1.51398 134.212 1.51398C143.912 1.51398 150.212 9.11398 148.112 19.114C146.012 28.814 136.412 36.914 126.412 36.914C116.712 36.914 110.412 29.014 112.512 19.314Z" fill="#EE1122"/><path d="M216.912 185.414C186.112 185.614 162.812 169.314 156.112 151.514C147.212 127.814 199.012 122.814 194.812 142.514C189.912 166.014 220.012 183.514 238.612 176.114C259.112 168.214 246.712 126.614 207.412 122.114C193.612 120.514 181.312 123.714 178.012 113.814C176.512 109.914 181.312 104.114 186.412 99.914C172.812 93.514 164.012 82.914 163.912 70.814C163.812 51.214 187.412 34.814 216.712 34.614C221.312 34.614 225.912 35.014 230.312 35.714C232.612 25.014 244.212 15.714 257.812 16.114C273.812 16.714 272.712 39.214 259.712 37.414C250.712 36.014 241.312 34.114 236.712 37.114C256.112 42.314 270.012 55.014 270.112 70.014C270.212 89.914 246.612 106.314 217.312 106.514C209.112 106.514 201.312 105.214 194.512 103.014C191.112 105.714 188.212 108.414 190.712 111.314C197.312 119.714 233.712 100.314 253.912 110.814C292.312 130.914 260.712 185.114 216.912 185.414ZM202.912 70.414C203.012 86.614 209.412 99.714 217.212 99.614C224.912 99.614 231.112 86.414 231.012 70.214C230.912 54.214 224.512 41.214 216.712 41.314C209.012 41.314 202.812 54.514 202.912 70.514V70.414Z" fill="#EE1122"/><path d="M393.412 122.814L345.212 123.214C340.112 123.214 340.312 119.414 342.512 117.214C358.112 103.014 350.412 43.814 333.712 43.914C329.312 43.914 323.112 49.314 318.612 58.814C318.812 88.114 322.912 113.014 328.712 117.314C331.112 119.214 331.412 123.314 326.112 123.414L278.212 123.814C275.812 123.814 274.812 120.714 277.212 118.714C285.612 112.314 287.012 107.014 287.012 98.014L286.612 43.514C286.612 34.514 285.012 29.214 276.512 23.014C274.112 21.114 275.012 18.214 277.412 18.214C300.612 18.014 311.212 2.01398 320.112 0.213984C325.212 -0.986016 323.012 3.11398 322.612 6.21398C320.312 19.114 319.212 32.614 318.812 45.914C324.112 39.114 331.312 33.714 340.712 33.614C367.112 33.414 383.712 54.614 383.912 81.214V97.214C384.112 106.214 385.812 111.514 394.112 117.714C396.812 119.614 395.812 122.814 393.412 122.814Z" fill="#EE1122"/><path d="M464.612 49.114C464.612 52.214 463.712 54.914 460.512 54.914H448.612C447.412 86.214 451.912 111.114 458.512 116.214C460.912 118.114 461.212 122.214 455.912 122.314L407.012 122.714C403.912 122.714 403.812 118.914 406.212 116.714C414.112 109.114 413.812 91.014 413.712 80.614C413.712 74.314 413.812 63.414 410.412 55.414H405.112C402.012 55.414 401.012 52.814 400.912 49.714C400.912 46.514 401.812 43.914 405.012 43.914H406.512C429.712 43.714 434.612 18.014 446.012 13.814C450.812 11.814 453.012 15.714 452.612 18.814C451.212 27.314 450.112 35.514 449.412 43.514H460.512C463.612 43.414 464.612 46.014 464.712 49.214L464.612 49.114Z" fill="#EE1122"/><path d="M666.312 10.514C655.412 16.714 653.912 16.214 650.512 25.214L611.312 120.814C607.812 130.714 596.712 131.414 592.212 120.714C586.512 107.114 575.112 78.214 566.712 56.814L540.612 120.314C537.112 130.214 526.012 130.914 521.512 120.214C511.712 97.1139 486.012 30.814 485.812 29.914C482.212 21.214 480.312 15.614 469.512 9.21397C466.112 7.21397 467.612 4.31396 470.012 4.41396L524.712 4.81398C527.112 4.81398 527.612 7.71397 525.912 9.71397C519.812 16.014 520.512 21.514 523.812 30.314C524.012 31.314 538.512 68.914 546.612 89.514L563.112 48.214L556.212 30.514C552.912 21.814 550.712 16.214 539.912 9.81398C536.812 7.81398 538.212 4.91396 540.712 5.01396L595.212 5.41396C596.212 5.41396 596.912 5.91396 597.412 6.41396C597.612 7.11396 597.612 7.91397 597.412 8.61397C597.412 9.11397 596.912 9.81398 596.412 10.314C590.512 16.614 591.012 22.114 594.612 30.914C594.812 31.914 609.312 69.514 617.212 90.114L643.312 25.414C646.712 16.514 645.112 16.914 639.312 10.614C637.412 8.71397 637.912 5.71398 640.312 5.81398L665.712 6.01396C668.112 6.01396 669.612 8.91398 666.412 10.814L666.312 10.514Z" fill="#EE1122"/><path d="M734.612 84.614C734.412 109.314 712.712 129.214 686.112 129.114C659.212 128.914 637.812 108.714 638.012 84.014C638.212 59.314 659.912 39.414 686.712 39.514C713.312 39.714 734.712 59.914 734.612 84.614ZM700.312 84.414C700.412 63.314 694.312 46.314 686.812 46.314C679.012 46.314 672.612 63.214 672.512 84.214C672.412 105.014 678.512 122.314 686.312 122.314C693.812 122.314 700.212 105.214 700.412 84.414H700.312Z" fill="#EE1122"/><path d="M838.012 55.814C842.412 78.814 801.712 86.114 804.512 67.214C805.512 61.914 807.712 57.114 803.412 57.014C797.612 57.014 789.312 65.914 784.612 74.614C782.712 101.514 786.012 118.714 792.712 123.814C795.412 125.814 795.312 129.914 790.212 129.814L743.012 129.514C740.612 129.514 739.612 126.314 742.112 124.414C750.612 118.214 752.112 112.814 752.212 103.914V83.614C752.412 74.614 751.012 69.314 742.612 62.714C740.212 60.714 741.212 57.814 743.612 57.914C766.812 58.114 776.612 42.414 785.912 40.514C791.012 39.614 788.512 43.414 788.012 46.614L786.012 62.314C791.612 54.114 802.912 40.414 815.012 40.514C824.412 40.514 836.312 45.714 838.112 55.914L838.012 55.814Z" fill="#EE1122"/><path d="M952.012 130.914L901.112 130.614C898.412 130.614 896.512 127.414 898.512 125.514C904.812 119.214 904.212 113.914 902.012 104.914C898.712 91.814 894.012 69.214 881.412 72.314C881.712 98.714 885.412 120.514 890.712 124.414C893.112 126.414 893.312 130.514 888.012 130.414L840.112 130.114C837.712 130.114 836.712 126.914 839.212 125.014C847.712 118.814 849.212 113.414 849.312 104.514L849.712 50.014C849.712 41.014 848.312 35.714 839.912 29.314C837.512 27.314 838.512 24.414 840.912 24.514C864.112 24.714 874.912 8.81398 883.912 7.11398C889.012 5.91398 886.812 10.014 886.312 13.214C883.012 29.914 881.712 48.314 881.612 65.214C894.012 61.914 914.812 31.514 934.812 44.314C951.212 54.614 933.912 73.814 916.312 62.614C910.812 58.914 905.912 60.314 901.012 63.014C922.812 69.014 927.312 108.514 952.912 124.914C956.012 126.914 957.212 131.014 952.112 130.914H952.012Z" fill="#EE1122"/></svg>
+    <div class="drop-title">SLIDE DECK BUILDER</div>
+    <div class="drop-hint">Drop 1–8 images or click to browse</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div id="header">
+  <div class="logo-area">
+    <span class="logo-name">Slide Deck Builder</span>
+    <span class="logo-sep"></span>
+    <span class="info" id="count-label">0 / 8</span>
+  </div>
+  <div class="controls">
+    <button class="pill" id="btn-add"    onclick="fileInput.click()">+ Add</button>
+    <button class="pill" id="btn-clear"  onclick="clearAll()">Clear</button>
+    <button class="pill accent"          onclick="exportPNG()">Export 1920×1080</button>
+  </div>
+</div>
+
+<!-- STAGE -->
+<div id="stage">
+  <div id="frame-container">
+    <div id="frame"></div>
+  </div>
+</div>
+
+<!-- SWAP GHOST -->
+<div id="drag-ghost"><img id="ghost-img" src="" alt=""></div>
+
+<script>
+const FW = 1920, FH = 1080, GAP = 8;
+
+let images = [];     // { src: dataURL, panX: 0–100, panY: 0–100 }
+let frameScale = 1;
+
+// ── LAYOUTS ───────────────────────────────────────────────
+// Returns array of { x, y, w, h } in 1920×1080 px space.
+function getLayout(n) {
+  const g = GAP;
+  if (n <= 0) return [];
+
+  if (n === 1) return [{ x:0, y:0, w:FW, h:FH }];
+
+  if (n === 2) {
+    const w = Math.floor((FW - g) / 2);
+    return [
+      { x:0,   y:0, w:w,       h:FH },
+      { x:w+g, y:0, w:FW-w-g,  h:FH }
+    ];
+  }
+
+  if (n === 3) {
+    // 1 large left (62%) + 2 stacked right
+    const lw = Math.floor(FW * 0.62);
+    const rw = FW - lw - g;
+    const rh = Math.floor((FH - g) / 2);
+    return [
+      { x:0,    y:0,    w:lw, h:FH       },
+      { x:lw+g, y:0,    w:rw, h:rh       },
+      { x:lw+g, y:rh+g, w:rw, h:FH-rh-g }
+    ];
+  }
+
+  if (n === 4) {
+    // 2×2 grid
+    const w = Math.floor((FW - g) / 2);
+    const h = Math.floor((FH - g) / 2);
+    return [
+      { x:0,   y:0,   w:w,       h:h       },
+      { x:w+g, y:0,   w:FW-w-g,  h:h       },
+      { x:0,   y:h+g, w:w,       h:FH-h-g  },
+      { x:w+g, y:h+g, w:FW-w-g,  h:FH-h-g  }
+    ];
+  }
+
+  if (n === 5) {
+    // Top: 2 cells | Bottom: 3 cells
+    const h1 = Math.floor((FH - g) / 2);
+    const h2 = FH - h1 - g;
+    const w2 = Math.floor((FW - g) / 2);
+    const w3 = Math.floor((FW - 2*g) / 3);
+    return [
+      { x:0,         y:0,    w:w2,           h:h1 },
+      { x:w2+g,      y:0,    w:FW-w2-g,      h:h1 },
+      { x:0,         y:h1+g, w:w3,           h:h2 },
+      { x:w3+g,      y:h1+g, w:w3,           h:h2 },
+      { x:2*(w3+g),  y:h1+g, w:FW-2*(w3+g),  h:h2 }
+    ];
+  }
+
+  if (n === 6) {
+    // 2 rows × 3 cols
+    const w = Math.floor((FW - 2*g) / 3);
+    const h = Math.floor((FH - g) / 2);
+    const cells = [];
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 3; col++) {
+        cells.push({
+          x: col === 0 ? 0 : col === 1 ? w+g : 2*(w+g),
+          y: row === 0 ? 0 : h+g,
+          w: col === 2 ? FW - 2*(w+g) : w,
+          h: row === 1 ? FH - (h+g)   : h
+        });
+      }
+    }
+    return cells;
+  }
+
+  if (n === 7) {
+    // Top: 3 cells | Bottom: 4 cells
+    const h1 = Math.floor((FH - g) / 2);
+    const h2 = FH - h1 - g;
+    const w3 = Math.floor((FW - 2*g) / 3);
+    const w4 = Math.floor((FW - 3*g) / 4);
+    return [
+      { x:0,          y:0,    w:w3,           h:h1 },
+      { x:w3+g,       y:0,    w:w3,           h:h1 },
+      { x:2*(w3+g),   y:0,    w:FW-2*(w3+g),  h:h1 },
+      { x:0,          y:h1+g, w:w4,           h:h2 },
+      { x:w4+g,       y:h1+g, w:w4,           h:h2 },
+      { x:2*(w4+g),   y:h1+g, w:w4,           h:h2 },
+      { x:3*(w4+g),   y:h1+g, w:FW-3*(w4+g),  h:h2 }
+    ];
+  }
+
+  if (n === 8) {
+    // 2 rows × 4 cols
+    const w = Math.floor((FW - 3*g) / 4);
+    const h = Math.floor((FH - g) / 2);
+    const cells = [];
+    for (let row = 0; row < 2; row++) {
+      for (let col = 0; col < 4; col++) {
+        cells.push({
+          x: col * (w + g),
+          y: row === 0 ? 0 : h+g,
+          w: col === 3 ? FW - 3*(w+g) : w,
+          h: row === 1 ? FH - (h+g)   : h
+        });
+      }
+    }
+    return cells;
+  }
+  return [];
+}
+
+// ── DOM REFS ──────────────────────────────────────────────
+const dropScreen    = document.getElementById('drop-screen');
+const dropBox       = document.getElementById('drop-box');
+const fileInput     = document.getElementById('file-input');
+const header        = document.getElementById('header');
+const stage         = document.getElementById('stage');
+const frameEl       = document.getElementById('frame');
+const frameContainer= document.getElementById('frame-container');
+const countLabel    = document.getElementById('count-label');
+const dropVeil      = document.getElementById('drop-veil');
+const dragGhost     = document.getElementById('drag-ghost');
+const ghostImg      = document.getElementById('ghost-img');
+
+// ── FILE HANDLING ─────────────────────────────────────────
+fileInput.addEventListener('change', e => {
+  loadFiles(e.target.files);
+  e.target.value = '';
+});
+dropBox.addEventListener('click', () => fileInput.click());
+
+let veilCount = 0;
+document.addEventListener('dragenter', e => {
+  e.preventDefault();
+  if (++veilCount === 1) dropVeil.classList.add('show');
+  if (images.length < 6) dropBox.classList.add('drag-active');
+});
+document.addEventListener('dragleave', () => {
+  if (--veilCount === 0) { dropVeil.classList.remove('show'); dropBox.classList.remove('drag-active'); }
+});
+document.addEventListener('dragover',  e => e.preventDefault());
+document.addEventListener('drop', e => {
+  e.preventDefault();
+  veilCount = 0;
+  dropVeil.classList.remove('show');
+  dropBox.classList.remove('drag-active');
+  loadFiles(e.dataTransfer.files);
+});
+
+function loadFiles(files) {
+  const imgs = Array.from(files).filter(f => f.type.startsWith('image/'));
+  if (!imgs.length) return;
+  const remaining = 8 - images.length;
+  if (remaining <= 0) return;
+  const toLoad = imgs.slice(0, remaining);
+  let done = 0;
+  toLoad.forEach(f => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      images.push({ src: ev.target.result, panX: 50, panY: 50 });
+      if (++done === toLoad.length) render();
+    };
+    reader.readAsDataURL(f);
+  });
+}
+
+function clearAll() {
+  images = [];
+  frameEl.innerHTML = '';
+  dropScreen.classList.remove('hidden');
+  header.classList.remove('on');
+  stage.classList.remove('on');
+  updateCount();
+}
+
+// ── RENDER ────────────────────────────────────────────────
+function render() {
+  frameEl.innerHTML = '';
+  if (!images.length) return;
+
+  const layout = getLayout(images.length);
+  layout.forEach((cell, idx) => {
+    const slot = document.createElement('div');
+    slot.className = 'slot';
+    slot.style.left   = cell.x + 'px';
+    slot.style.top    = cell.y + 'px';
+    slot.style.width  = cell.w + 'px';
+    slot.style.height = cell.h + 'px';
+    slot.dataset.idx  = idx;
+
+    const img = document.createElement('img');
+    img.src = images[idx].src;
+    img.style.objectPosition = `${images[idx].panX}% ${images[idx].panY}%`;
+
+    slot.appendChild(img);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'slot-remove';
+    removeBtn.textContent = '✕';
+    removeBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      images.splice(idx, 1);
+      if (images.length) render(); else clearAll();
+    });
+    slot.appendChild(removeBtn);
+
+    frameEl.appendChild(slot);
+  });
+
+  updateFrameScale();
+  updateCount();
+  dropScreen.classList.add('hidden');
+  header.classList.add('on');
+  stage.classList.add('on');
+
+  document.getElementById('btn-add').disabled = images.length >= 8;
+}
+
+function updateCount() {
+  countLabel.textContent = images.length + ' / 8';
+}
+
+// ── FRAME SCALE ───────────────────────────────────────────
+function updateFrameScale() {
+  const pad = 24;
+  const availW = window.innerWidth  - pad * 2;
+  const availH = window.innerHeight - 52 - pad * 2;
+  frameScale = Math.min(availW / FW, availH / FH);
+  frameEl.style.transform = `scale(${frameScale})`;
+  frameContainer.style.width  = Math.round(FW * frameScale) + 'px';
+  frameContainer.style.height = Math.round(FH * frameScale) + 'px';
+}
+window.addEventListener('resize', () => { if (images.length) updateFrameScale(); });
+
+// ── DRAG INTERACTION ──────────────────────────────────────
+// Pan: drag within slot to reposition image (object-position).
+// Swap: drag far enough outside slot boundary → swap mode (ghost follows cursor).
+let dragState = null;
+
+frameEl.addEventListener('mousedown', e => {
+  const slot = e.target.closest('.slot');
+  if (!slot) return;
+  e.preventDefault();
+
+  const idx = parseInt(slot.dataset.idx);
+  const layout = getLayout(images.length);
+
+  dragState = {
+    idx,
+    cell:        layout[idx],
+    slotEl:      slot,
+    imgEl:       slot.querySelector('img'),
+    startCX:     e.clientX,
+    startCY:     e.clientY,
+    startPanX:   images[idx].panX,
+    startPanY:   images[idx].panY,
+    mode:        null,   // null → 'pan' or 'swap'
+    swapTarget:  null
+  };
+});
+
+window.addEventListener('mousemove', e => {
+  if (!dragState) return;
+  const dx = e.clientX - dragState.startCX;
+  const dy = e.clientY - dragState.startCY;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+
+  // Determine initial mode
+  if (dragState.mode === null) {
+    if (dist < 4) return;
+    dragState.mode = 'pan';
+  }
+
+  if (dragState.mode === 'pan') {
+    applyPan(dx, dy);
+
+    // Check if cursor has exited the slot significantly → switch to swap
+    const rect = dragState.slotEl.getBoundingClientRect();
+    const MARGIN = 15;
+    const exited = e.clientX < rect.left - MARGIN || e.clientX > rect.right + MARGIN ||
+                   e.clientY < rect.top  - MARGIN || e.clientY > rect.bottom + MARGIN;
+
+    if (exited && dist > 25) {
+      dragState.mode = 'swap';
+      // Restore pan position (swap mode shouldn't pan)
+      images[dragState.idx].panX = dragState.startPanX;
+      images[dragState.idx].panY = dragState.startPanY;
+      dragState.imgEl.style.objectPosition = `${dragState.startPanX}% ${dragState.startPanY}%`;
+      dragState.slotEl.classList.add('swap-source');
+      // Show ghost
+      ghostImg.src = images[dragState.idx].src;
+      ghostImg.style.objectPosition = `${dragState.startPanX}% ${dragState.startPanY}%`;
+      dragGhost.style.display = 'block';
+    }
+  }
+
+  if (dragState.mode === 'swap') {
+    // Position ghost centered on cursor
+    dragGhost.style.left = (e.clientX - 120) + 'px';
+    dragGhost.style.top  = (e.clientY - 67)  + 'px';
+
+    // Highlight drop target
+    clearDropTargets();
+    const targetIdx = slotAtPoint(e.clientX, e.clientY);
+    if (targetIdx !== null && targetIdx !== dragState.idx) {
+      frameEl.querySelector(`.slot[data-idx="${targetIdx}"]`).classList.add('drop-target');
+      dragState.swapTarget = targetIdx;
+    } else {
+      dragState.swapTarget = null;
+    }
+  }
+});
+
+window.addEventListener('mouseup', () => {
+  if (!dragState) return;
+
+  if (dragState.mode === 'swap' && dragState.swapTarget !== null) {
+    const a = dragState.idx;
+    const b = dragState.swapTarget;
+    // Swap image data
+    const tmp = images[a];
+    images[a] = images[b];
+    images[b] = tmp;
+    render();
+  }
+
+  dragGhost.style.display = 'none';
+  clearDropTargets();
+  if (dragState.slotEl) dragState.slotEl.classList.remove('swap-source');
+  dragState = null;
+});
+
+// Apply pan offset using same math as Moodboard Flexer
+function applyPan(dx, dy) {
+  const d  = dragState;
+  const el = d.imgEl;
+  const cell = d.cell;
+  const natW = el.naturalWidth  || cell.w;
+  const natH = el.naturalHeight || cell.h;
+
+  // Scale needed for object-fit: cover
+  const cs = Math.max(cell.w / natW, cell.h / natH);
+  const ovX = natW * cs - cell.w;  // overflow in frame-px
+  const ovY = natH * cs - cell.h;
+
+  // dx/dy are in screen-px; convert to frame-px
+  const fdx = dx / frameScale;
+  const fdy = dy / frameScale;
+
+  const maxX = ovX / 2;
+  const maxY = ovY / 2;
+
+  // startOffset in frame-px from center
+  const offX0 = ((d.startPanX - 50) / 50) * maxX;
+  const offY0 = ((d.startPanY - 50) / 50) * maxY;
+
+  const newOffX = Math.max(-maxX, Math.min(maxX, offX0 + fdx));
+  const newOffY = Math.max(-maxY, Math.min(maxY, offY0 + fdy));
+
+  const newPanX = ovX > 0 ? 50 + (newOffX / maxX) * 50 : 50;
+  const newPanY = ovY > 0 ? 50 + (newOffY / maxY) * 50 : 50;
+
+  images[d.idx].panX = newPanX;
+  images[d.idx].panY = newPanY;
+  el.style.objectPosition = `${newPanX}% ${newPanY}%`;
+}
+
+function slotAtPoint(clientX, clientY) {
+  const rect = frameEl.getBoundingClientRect();
+  const fx = (clientX - rect.left)  / frameScale;
+  const fy = (clientY - rect.top)   / frameScale;
+  const layout = getLayout(images.length);
+  for (let i = 0; i < layout.length; i++) {
+    const c = layout[i];
+    if (fx >= c.x && fx <= c.x + c.w && fy >= c.y && fy <= c.y + c.h) return i;
+  }
+  return null;
+}
+
+function clearDropTargets() {
+  frameEl.querySelectorAll('.drop-target').forEach(el => el.classList.remove('drop-target'));
+}
+
+// ── EXPORT ────────────────────────────────────────────────
+function exportPNG() {
+  if (!images.length) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.width  = FW;
+  canvas.height = FH;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(0, 0, FW, FH);
+
+  const layout = getLayout(images.length);
+  const slots  = Array.from(frameEl.querySelectorAll('.slot'));
+
+  // Draw each slot's image onto canvas
+  let drawn = 0;
+  slots.forEach((slot, i) => {
+    const imgEl = slot.querySelector('img');
+    const cell  = layout[i];
+    const img   = images[i];
+
+    const doRender = () => {
+      const natW = imgEl.naturalWidth;
+      const natH = imgEl.naturalHeight;
+      if (!natW || !natH) { if (++drawn === slots.length) finalize(canvas); return; }
+
+      const cs  = Math.max(cell.w / natW, cell.h / natH);  // cover scale
+      const ovX = natW * cs - cell.w;
+      const ovY = natH * cs - cell.h;
+
+      // Source crop in natural-image pixels
+      const sx = (img.panX / 100) * ovX / cs;
+      const sy = (img.panY / 100) * ovY / cs;
+      const sw = cell.w / cs;
+      const sh = cell.h / cs;
+
+      ctx.drawImage(imgEl, sx, sy, sw, sh, cell.x, cell.y, cell.w, cell.h);
+      if (++drawn === slots.length) finalize(canvas);
+    };
+
+    if (imgEl.complete && imgEl.naturalWidth) {
+      doRender();
+    } else {
+      imgEl.onload = doRender;
+    }
+  });
+}
+
+function finalize(canvas) {
+  canvas.toBlob(blob => {
+    const url = URL.createObjectURL(blob);
+    const a   = document.createElement('a');
+    a.href     = url;
+    a.download = 'slide.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }, 'image/png');
+}
+</script>
+</body>
+</html>

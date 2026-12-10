@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About — Light Work</title>
+  <meta name="description" content="Light Work is a visual design and motion studio by Nathan Giordano, Chattanooga TN. Design experiments, moodboards, and interactive work.">
+  <link rel="icon" type="image/png" href="favicon4.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=103">
+  <style>
+    @font-face {
+      font-family: 'Bright';
+      src: url('bright_ds_otf.otf') format('opentype');
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      width: 100%;
+      font-family: 'Roboto Mono', monospace;
+      background-color: #181818;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* ── Page ── */
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px 64px 80px;
+    }
+
+    /* ── About ── */
+    .about-header {
+      margin-bottom: 72px;
+    }
+
+    .about-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 20px;
+    }
+
+    .about-title {
+      font-family: 'Bright', sans-serif;
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      color: #979797;
+      margin-bottom: 28px;
+    }
+
+    .about-sub {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.5);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    .about-body + .about-body { margin-top: 1.6rem; }
+
+    .about-body {
+      font-size: 14px;
+      line-height: 1.8;
+      color: #ffffff;
+      max-width: 560px;
+    }
+
+    .about-body a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      transition: border-color 0.2s;
+    }
+
+    .about-body a:hover { border-color: rgba(255,255,255,0.6); }
+
+    /* ── Experiments ── */
+    .experiments-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+      margin-bottom: 24px;
+    }
+
+    .experiments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .experiment-card {
+      display: block;
+      text-decoration: none;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.2s ease,
+                  background 0.2s ease;
+      cursor: pointer;
+    }
+
+    .experiment-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(0,0,0,0.15);
+      background: rgba(0,0,0,0.06);
+    }
+
+    .experiment-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #111;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experiment-thumb img {
+      width: 60%;
+      height: 60%;
+      object-fit: contain;
+    }
+
+    /* Pixel star thumb — live mini canvas */
+    #thumb-star {
+      width: 80px;
+      height: 80px;
+      border-radius: 14px;
+      image-rendering: pixelated;
+    }
+
+    .experiment-info {
+      padding: 18px 20px 20px;
+      border-top: 1px solid rgba(0,0,0,0.07);
+      position: relative;
+    }
+
+    .experiment-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #181818;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .experiment-desc {
+      font-size: 11px;
+      color: rgba(0,0,0,0.45);
+      line-height: 1.6;
+    }
+
+    .experiment-tag {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.30);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .experiment-download {
+      position: absolute;
+      bottom: 18px;
+      right: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.30);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .experiment-download:hover { color: rgba(0,0,0,0.65); }
+
+    .experiment-download svg { width: 11px; height: 11px; }
+
+    @media (max-width: 768px) {
+      .page { padding: 100px 24px 60px; }
+      .about-title { font-size: 5rem; }
+      .experiments-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Slide deck thumb */
+    .slide-thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: #111;
+    }
+
+    .slide-thumb-frame {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: grid;
+      grid-template-columns: 62fr 38fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+    }
+
+    .slide-thumb-frame .st-left {
+      grid-row: 1 / 3;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .slide-thumb-frame .st-right {
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Moodboard thumb grid */
+    .moodboard-thumb {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 3fr 1fr;
+      grid-template-rows: 1fr 3fr 1fr;
+      gap: 0;
+      padding: 20px;
+    }
+
+    .moodboard-thumb span {
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .moodboard-thumb span.center {
+      border: 1px solid rgba(255,255,255,0.30);
+    }
+
+    /* Frame exporter thumb — film strip grid */
+    .frame-thumb {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 18px 1fr 18px;
+      grid-template-rows: 1fr;
+      padding: 20px 16px;
+      gap: 0;
+    }
+
+    .frame-thumb::before,
+    .frame-thumb::after {
+      content: '';
+      display: block;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 8px,
+        rgba(255,255,255,0.15) 8px,
+        rgba(255,255,255,0.15) 14px
+      );
+      border-radius: 2px;
+    }
+
+    .frame-thumb {
+      background:
+        linear-gradient(to right,
+          rgba(255,255,255,0.04) 0px, rgba(255,255,255,0.04) 18px,
+          rgba(255,255,255,0.08) 18px, rgba(255,255,255,0.08) calc(100% - 18px),
+          rgba(255,255,255,0.04) calc(100% - 18px), rgba(255,255,255,0.04) 100%
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 8px,
+          rgba(255,255,255,0.04) 8px,
+          rgba(255,255,255,0.04) 14px
+        );
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;900&family=DM+Mono:wght@300;400;500&display=swap');
+
+    /* ── Project cards (above experiments) ── */
+    .projects-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+      margin-bottom: 24px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 72px;
+    }
+
+    .project-card {
+      display: block;
+      text-decoration: none;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(0,0,0,0.15);
+    }
+
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 20px 22px;
+    }
+
+    .project-thumb-bg {
+      position: absolute;
+      inset: 0;
+      background: #1a1a1a;
+    }
+
+    .project-thumb-name {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.12);
+      pointer-events: none;
+    }
+
+    .project-thumb-dot {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+    }
+
+    .project-info {
+      padding: 16px 20px 18px;
+      background: #fff;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+
+    .project-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #181818;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: rgba(0,0,0,0.45);
+      line-height: 1.5;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    .project-year {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.30);
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-family: 'Roboto Mono', monospace;
+    }
+
+    /* ── Page blur when deck is open ── */
+    .page { transition: filter 0.4s ease; }
+    .page.deck-open { filter: blur(6px); }
+
+    /* ── Deck overlay (scrim) ── */
+    #deck-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(10,10,10,0.6);
+      backdrop-filter: blur(18px) saturate(120%);
+      -webkit-backdrop-filter: blur(18px) saturate(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 32px 24px;
+    }
+
+    @media (max-width: 768px) {
+      #deck-overlay { padding: 12px; align-items: flex-start; padding-top: 24px; gap: 0; }
+    }
+    #deck-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Floating deck panel ── */
+    #deck-panel {
+      position: relative;
+      width: min(860px, 92vw);
+      height: min(580px, 88vh);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+      flex-shrink: 0;
+    }
+
+    #deck-panel.pdf-mode {
+      width: min(88vw, 1200px);
+      height: 85vh;
+    }
+
+    @media (max-width: 768px) {
+      #deck-panel.pdf-mode {
+        width: 96vw;
+        height: 90vh;
+      }
+      #deck-pdf-viewer {
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    #deck-pdf-viewer {
+      position: absolute;
+      inset: 0;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      display: none;
+      background: #1a1a1a;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #deck-pdf-viewer::-webkit-scrollbar { display: none; }
+
+    /* ── Custom scrollbar (sibling to panel) ── */
+    #pdf-scrollbar {
+      width: 3px;
+      height: 85vh;
+      flex-shrink: 0;
+      position: relative;
+      background: rgba(255,255,255,0.08);
+      border-radius: 2px;
+      display: none;
+      cursor: pointer;
+    }
+    #deck-overlay.pdf-mode-open #pdf-scrollbar { display: block; }
+
+    #pdf-scrollbar-thumb {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      min-height: 24px;
+      background: rgba(255,255,255,0.5);
+      border-radius: 2px;
+      transition: background 0.15s;
+    }
+    #pdf-scrollbar-thumb:hover,
+    #pdf-scrollbar-thumb.dragging { background: rgba(255,255,255,0.85); }
+
+    @media (max-width: 768px) {
+      #pdf-scrollbar { display: none !important; }
+    }
+    #deck-panel.pdf-mode #deck-pdf-viewer { display: block; }
+    #deck-panel.pdf-mode #deck-slides { display: none; }
+
+    .pdf-page {
+      width: 100%;
+      display: block;
+      border-bottom: 2px solid #111;
+    }
+
+    .pdf-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.25);
+      font-family: 'Roboto Mono', monospace;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.25; }
+      50%       { opacity: 0.7; }
+    }
+
+    .deck-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10001;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.45);
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.15s;
+    }
+    .deck-close:hover { color: #fff; }
+
+    .deck-slides {
+      position: absolute;
+      inset: 0;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      scroll-snap-type: y mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* ── Slide base ── */
+    .deck-slide {
+      width: 100%;
+      height: 100vh;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* ── Title card slide ── */
+    .deck-slide.s-title {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10% 8%;
+    }
+    .s-title .s-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 80px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.0;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .s-title.s-faded .s-name { color: rgba(255,255,255,0.18); }
+    .s-title .s-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: clamp(11px, 1.4vw, 15px);
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.02em;
+      line-height: 1.5;
+    }
+    .s-title.s-faded .s-sub { color: rgba(255,255,255,0.8); }
+    .s-title .s-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* ── Full image / video slide ── */
+    .deck-slide.s-full { background: #1a1a1a; }
+    .deck-slide.s-full img,
+    .deck-slide.s-full video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── Image grid slide ── */
+    .deck-slide.s-grid {
+      display: grid;
+      gap: 4px;
+      background: #111;
+    }
+    .deck-slide.s-grid.g2  { grid-template-columns: 1fr 1fr; }
+    .deck-slide.s-grid.g3  { grid-template-columns: 62fr 38fr; grid-template-rows: 1fr 1fr; }
+    .deck-slide.s-grid.g3 .grid-cell:first-child { grid-row: 1 / 3; }
+    .deck-slide.s-grid.g4  { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .deck-slide.s-grid.g6  { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+
+    .grid-cell {
+      position: relative;
+      overflow: hidden;
+      background: #1e1e1e;
+    }
+    .grid-cell img,
+    .grid-cell video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Placeholder grey box */
+    .grid-cell.placeholder::after {
+      content: '';
+      display: block;
+      width: 100%; height: 100%;
+      background: #2a2a2a;
+    }
+    .deck-slide.s-full.placeholder {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .deck-slide.s-full.placeholder::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: #2a2a2a;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      .projects-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .deck-slide.s-grid.g3 {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+      }
+      .deck-slide.s-grid.g3 .grid-cell:first-child { grid-row: auto; }
+      .deck-slide.s-grid.g6 { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+      .s-title { padding: 14% 6%; }
+    }
+
+  </style>
+
+  <style>
+    /* ===== hover-splat layer (prototype) ===== */
+    #lw-splat { position: fixed; inset: 0; z-index: 0; display: block;
+                width: 100%; height: 100%; pointer-events: none; }
+    /* gradient, never a panel: copy stays legible wherever strokes drift */
+    #lw-scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg,
+        #181818 0%, #181818 20%, rgba(24,24,24,.88) 33%,
+        rgba(24,24,24,.38) 46%, rgba(24,24,24,0) 58%); }
+    .page { position: relative; z-index: 2; }
+
+    .about-body { transition: color .5s ease, opacity .5s ease; }
+    .about-body.lw-dim { color: rgba(255,255,255,0.38); }
+    .about-body.lw-on  { color: #ffffff; }
+
+    #lw-panel { position: fixed; right: 14px; bottom: 14px; z-index: 50; width: 194px;
+      background: rgba(12,12,12,.9); border: 1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(10px); padding: 11px 13px;
+      font-family: 'Roboto Mono', monospace; font-size: 9px; letter-spacing: .14em;
+      text-transform: uppercase; color: rgba(255,255,255,.42); }
+    #lw-panel.hide .lw-body { display: none; }
+    #lw-panel .lw-head { display:flex; justify-content:space-between; cursor:pointer;
+      color: rgba(255,255,255,.26); margin-bottom: 10px; }
+    #lw-panel.hide .lw-head { margin: 0; }
+    #lw-panel .lw-row { margin-bottom: 8px; }
+    #lw-panel .lw-top { display:flex; justify-content:space-between; margin-bottom: 4px; }
+    #lw-panel b { font-weight: 400; color: rgba(255,255,255,.26); }
+    #lw-panel input[type=range]{ -webkit-appearance:none; appearance:none; width:100%;
+      height:1px; background: rgba(255,255,255,.22); outline:none; }
+    #lw-panel input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none;
+      width:8px; height:8px; border-radius:50%; background:#E2342A; cursor:pointer; }
+    #lw-panel input[type=range]::-moz-range-thumb{ width:8px; height:8px; border:0;
+      border-radius:50%; background:#E2342A; cursor:pointer; }
+
+    #lw-err { position: fixed; left: 50%; top: 40%; transform: translateX(-50%);
+      z-index: 60; color: #E2342A; font-family: 'Roboto Mono', monospace;
+      font-size: 11px; display: none; }
+
+    @media (max-width: 900px) {
+      #lw-scrim { background: linear-gradient(180deg,
+        rgba(24,24,24,.25) 0%, rgba(24,24,24,.86) 42%); }
+      #lw-panel { left: 10px; right: 10px; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lw-splat"></canvas>
+  <div id="lw-scrim"></div>
+  <div id="lw-err"></div>
+
+  <div class="transition-overlay"><img class="loading-gif" alt=""></div>
+  <script>
+    const gifs = ['four-circle-circle.gif','optical-circle.gif','super-circles.gif','two-circle-circle.gif'];
+    document.querySelector('.loading-gif').src = gifs[Math.floor(Math.random() * gifs.length)];
+    window.addEventListener('load', function() {
+      setTimeout(function() { document.querySelector('.transition-overlay').classList.add('loaded'); }, 100);
+    });
+  </script>
+  <script>window.NAV_CONFIG = { variant: 'inner', active: 'about' };</script>
+  <script src="nav.js"></script>
+
+  <div class="page">
+
+    <div class="about-header">
+      <p class="about-label">About</p>
+      <h1 class="about-title">Light Work</h1>
+      <p class="about-body">It started with a logo.</p>
+
+      <p class="about-body">Then it became a t-shirt.</p>
+
+      <p class="about-body">I started booking more clients, work started flowing in. My studio needed a name, the thing was, I already had one.</p>
+
+      <p class="about-body">I’m Nate Giordano. I drew that logo in 2021. The studio came together around it. Today I run Light Work from a mountain in Chattanooga, Tennessee. When you bring a project here, you work directly with me, from the first idea to the published piece.</p>
+
+      <p class="about-body">I started designing in high school. At sixteen I was screen printing, painting, and drawing on tablets. I still do all three. Often a drawing finds its way into a client’s brand. The hand knows best.</p>
+
+      <p class="about-body">Building a brand world can start with a sketch, a few seconds of motion, or an experiment in 3D space. I like to see ideas on paper (or screen) as soon as possible. Pushing animation tells me where a brand can bend. Putting it on every different screen and context, tells me where it can flex.</p>
+
+      <p class="about-body">Part of my job is making the next piece easier for the people who’ll make it. That might mean a set of illustrations they can build on, a motion file they can open and change, or a short guide that shows how the pieces fit together. Sometimes it involves building fully generative systems that can be handed off and used independently by clients.</p>
+
+      <p class="about-body">The Mossy Kingdom is a kids’ show I make with my partner, educator Kelagn Hawhee. We write, design, and animate it in-house. Most days that means somebody has to decide what a gnome is going to do next.</p>
+
+      <p class="about-body"><a href="mailto:nate@lightwork.art">nate@lightwork.art</a></p>
+    </div>
+
+  </div>
+
+  <div id="lw-panel">
+    <div class="lw-head"><span>Feel</span><span id="lw-chev">–</span></div>
+    <div class="lw-body">
+      <div class="lw-row"><div class="lw-top"><span>Spin</span><b id="vSpin">0.35</b></div>
+        <input type="range" id="sSpin" min="0" max="150" value="35"></div>
+      <div class="lw-row"><div class="lw-top"><span>Morph time</span><b id="vEase">0.73</b></div>
+        <input type="range" id="sEase" min="15" max="400" value="73"></div>
+      <div class="lw-row"><div class="lw-top"><span>Stagger</span><b id="vStag">0.45</b></div>
+        <input type="range" id="sStag" min="0" max="90" value="45"></div>
+      <div class="lw-row"><div class="lw-top"><span>Bow</span><b id="vScat">0.15</b></div>
+        <input type="range" id="sScat" min="0" max="300" value="15"></div>
+      <div class="lw-row"><div class="lw-top"><span>Falloff</span><b id="vFall">3.49</b></div>
+        <input type="range" id="sFall" min="0" max="1200" value="349"></div>
+      <div class="lw-row"><div class="lw-top"><span>Splat size</span><b id="vPt">7.00</b></div>
+        <input type="range" id="sPt" min="40" max="1400" value="700"></div>
+      <div class="lw-row"><div class="lw-top"><span>Opacity</span><b id="vAl">0.75</b></div>
+        <input type="range" id="sAl" min="5" max="100" value="75"></div>
+      <div class="lw-row"><div class="lw-top"><span>Stroke</span><b id="vAsp">1.91</b></div>
+        <input type="range" id="sAsp" min="100" max="700" value="191"></div>
+      <div class="lw-row"><div class="lw-top"><span>Scale</span><b id="vSc">0.42</b></div>
+        <input type="range" id="sSc" min="10" max="260" value="42"></div>
+    </div>
+  </div>
+
+  <script>
+(function(){
+  "use strict";
+  function fail(m){ var e=document.getElementById("lw-err");
+    if(e){ e.style.display="block"; e.textContent=String(m).slice(0,180); } }
+  try{
+
+  var canvas = document.getElementById("lw-splat");
+  var gl = canvas.getContext("webgl", {antialias:false, alpha:true, premultipliedAlpha:false});
+  if(!gl){ fail("webgl unavailable"); return; }
+
+  var P = { spin:0.35, ease:0.73, turb:0.15, fall:3.49, pt:7.00,
+            alpha:0.75, asp:1.91, sc:0.42, stagger:0.45 };
+
+  var N = 95000;                       // every form holds exactly this many points
+  var BONE=[0.93,0.92,0.90], RED=[0.886,0.204,0.165],
+      SLATE=[0.40,0.42,0.45], LEAF=[0.42,0.66,0.31];
+  function mixc(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+  function R(){ return Math.random(); }
+
+  // ---------------------------------------------------------------- forms
+  // original procedural primitives. each writes exactly n points so that point
+  // i in one form has a counterpart in every other and can simply travel there.
+  function ring(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var a=R()*6.2832, rr=0.54+R()*0.30, z=(R()-0.5)*0.11, s=z>=0?1:-1;
+      p[i*3]=Math.cos(a)*rr; p[i*3+1]=Math.sin(a)*rr; p[i*3+2]=z;
+      q[i*3]=0; q[i*3+1]=0; q[i*3+2]=s;
+      var k=mixc(BONE,RED, rr>0.76?0.9:0);
+      c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function sheet(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var u=R()*2-1, v=R()*2-1;
+      var w=0.74*(1-0.20*Math.pow(Math.abs(v),3));
+      var x=u*w, y=v*0.90, z=0.13*Math.cos(u*1.8)+0.06*Math.sin(v*3.0);
+      var s=R()<0.5?1:-1;
+      p[i*3]=x; p[i*3+1]=y; p[i*3+2]=z+s*0.04;
+      q[i*3]=0.22*Math.sin(u*1.8); q[i*3+1]=0.10*Math.cos(v*3.0); q[i*3+2]=s;
+      var k=(Math.abs(x)<0.26 && y>0 && y<0.36)?RED:BONE;
+      c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function cluster(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3), B=[];
+    for(var j=0;j<7;j++){
+      var t=j/7*6.2832;
+      B.push([Math.cos(t)*0.52*(0.5+R()*0.7), Math.sin(t*1.7)*0.42,
+              Math.sin(t)*0.46, 0.17+R()*0.14, j===0?1:0]);
+    }
+    for(var i=0;i<n;i++){
+      var b=B[(R()*B.length)|0];
+      var z=R()*2-1, a=R()*6.2832, s=Math.sqrt(1-z*z);
+      var nx=s*Math.cos(a), ny=s*Math.sin(a);
+      p[i*3]=b[0]+nx*b[3]; p[i*3+1]=b[1]+ny*b[3]; p[i*3+2]=b[2]+z*b[3];
+      q[i*3]=nx; q[i*3+1]=ny; q[i*3+2]=z;
+      var k=b[4]?RED:BONE; c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function peak(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var t=Math.sqrt(R()), a=R()*6.2832;
+      var rr=0.78*t*(1+0.10*Math.sin(a*6));
+      p[i*3]=Math.cos(a)*rr; p[i*3+1]=0.86-1.55*t; p[i*3+2]=Math.sin(a)*rr;
+      q[i*3]=Math.cos(a)*0.55; q[i*3+1]=0.84; q[i*3+2]=Math.sin(a)*0.55;
+      var k=mixc(BONE,SLATE,Math.min(1,t*1.15));
+      c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function gesture(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var t=R(), a=t*6.2832*2.4, rr=0.60-0.18*t;
+      var ca=Math.cos(a), sa=Math.sin(a), pa=R()*6.2832, pr=0.075;
+      var nx=ca*Math.cos(pa), ny=Math.sin(pa), nz=sa*Math.cos(pa);
+      p[i*3]=ca*rr+nx*pr; p[i*3+1]=(t-0.5)*1.45+ny*pr; p[i*3+2]=sa*rr+nz*pr;
+      q[i*3]=nx; q[i*3+1]=ny; q[i*3+2]=nz;
+      var k=mixc(RED,BONE,t); c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function bloom(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var z=R()*2-1, a=R()*6.2832, s=Math.sqrt(1-z*z);
+      var x=s*Math.cos(a), y=s*Math.sin(a);
+      var k=1+0.26*Math.sin(a*5)*s+0.16*Math.cos(z*6.0);
+      p[i*3]=x*0.78*k; p[i*3+1]=y*0.78*k; p[i*3+2]=z*0.78*k;
+      q[i*3]=x; q[i*3+1]=y; q[i*3+2]=z;
+      var col=mixc(BONE,RED,Math.max(0,Math.sin(a*5))*0.5);
+      c[i*3]=col[0]; c[i*3+1]=col[1]; c[i*3+2]=col[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function lattice(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    var G=4, cell=0.36, half=(G-1)/2, cells=[];
+    for(var gx=0;gx<G;gx++) for(var gy=0;gy<G;gy++) for(var gz=0;gz<G;gz++)
+      if(!((gx+gy+gz)&1)) cells.push([gx,gy,gz]);
+    for(var i=0;i<n;i++){
+      var g=cells[(R()*cells.length)|0];
+      var f=(R()*6)|0, u=R()*2-1, v=R()*2-1, e=0.115;
+      var lx=0,ly=0,lz=0,nx=0,ny=0,nz=0;
+      if(f<2){ nx=f?1:-1; lx=nx*e; ly=u*e; lz=v*e; }
+      else if(f<4){ ny=(f-2)?1:-1; ly=ny*e; lx=u*e; lz=v*e; }
+      else { nz=(f-4)?1:-1; lz=nz*e; lx=u*e; ly=v*e; }
+      p[i*3]=(g[0]-half)*cell+lx; p[i*3+1]=(g[1]-half)*cell+ly; p[i*3+2]=(g[2]-half)*cell+lz;
+      q[i*3]=nx; q[i*3+1]=ny; q[i*3+2]=nz;
+      var k=(g[0]===g[1]&&g[1]===g[2])?RED:BONE;
+      c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+  function sprout(n){
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      if(R()<0.68){
+        var z=R()*2-1, a=R()*6.2832, s=Math.sqrt(1-z*z);
+        var x=s*Math.cos(a), y=s*Math.sin(a), sq=1-0.22*Math.max(0,y);
+        p[i*3]=x*0.60*sq; p[i*3+1]=y*0.66-0.12; p[i*3+2]=z*0.60*sq;
+        q[i*3]=x; q[i*3+1]=y; q[i*3+2]=z;
+        c[i*3]=BONE[0]; c[i*3+1]=BONE[1]; c[i*3+2]=BONE[2];
+      } else {
+        var side=R()<0.5?-1:1, t=R(), lz=(R()-0.5)*0.11*(1-t);
+        p[i*3]=side*(0.06+0.40*t); p[i*3+1]=0.50+0.34*t-0.42*t*t; p[i*3+2]=lz;
+        q[i*3]=side*0.25; q[i*3+1]=0.72; q[i*3+2]=lz>0?1:-1;
+        var k=mixc(LEAF,[0.30,0.52,0.24],t);
+        c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+      }
+    }
+    return {p:p,q:q,c:c};
+  }
+  function dust(n){                     // nothing held: the field at rest
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(var i=0;i<n;i++){
+      var z=R()*2-1, a=R()*6.2832, s=Math.sqrt(1-z*z), rr=0.9+R()*1.5;
+      p[i*3]=s*Math.cos(a)*rr; p[i*3+1]=s*Math.sin(a)*rr; p[i*3+2]=z*rr;
+      q[i*3]=s*Math.cos(a); q[i*3+1]=s*Math.sin(a); q[i*3+2]=z;
+      var k=mixc(SLATE,BONE,R()*0.35);
+      c[i*3]=k[0]; c[i*3+1]=k[1]; c[i*3+2]=k[2];
+    }
+    return {p:p,q:q,c:c};
+  }
+
+  var GENS = [ring, sheet, cluster, peak, gesture, bloom, lattice, sprout, dust];
+  var DUST = GENS.length - 1;
+
+  // Points are paired by index across forms. Sorting each form the same way
+  // (by angle around Y) means a point travels to a neighbouring region rather
+  // than across the whole object, so the change reads as a rearrangement.
+  function canonicalise(d,n){
+    var idx=new Int32Array(n), key=new Float32Array(n), i;
+    for(i=0;i<n;i++){
+      idx[i]=i;
+      key[i]=Math.atan2(d.p[i*3+2], d.p[i*3]) + 0.0001*d.p[i*3+1];
+    }
+    var order=Array.prototype.slice.call(idx);
+    order.sort(function(a,b){ return key[a]-key[b]; });
+    var p=new Float32Array(n*3), q=new Float32Array(n*3), c=new Float32Array(n*3);
+    for(i=0;i<n;i++){
+      var s=order[i]*3, t=i*3;
+      p[t]=d.p[s]; p[t+1]=d.p[s+1]; p[t+2]=d.p[s+2];
+      q[t]=d.q[s]; q[t+1]=d.q[s+1]; q[t+2]=d.q[s+2];
+      c[t]=d.c[s]; c[t+1]=d.c[s+1]; c[t+2]=d.c[s+2];
+    }
+    return {p:p,q:q,c:c};
+  }
+
+  var FORM = GENS.map(function(g){ return canonicalise(g(N), N); });
+
+  // ---------------------------------------------------------------- shaders
+  var VS = [
+  "attribute vec3 aPosA, aPosB, aColA, aColB, aNrmA, aNrmB;",
+  "attribute float aRand;",
+  "uniform mat4 uMVP, uRot;",
+  "uniform vec3 uOffset;",
+  "uniform highp float uPrepass;",
+  "uniform float uPt, uT, uTurb, uStagger, uAspect, uJit, uAlpha, uBias, uScale;",
+  "uniform vec3 uLight; uniform float uKey, uAmb, uRimK;",
+  "varying vec3 vCol; varying float vFade, vA; varying vec2 vSC;",
+  "void main(){",
+  // every point leaves at its own moment, so the form reorganises in a wave
+  "  float delay = fract(aRand * 7.13) * uStagger;",
+  "  float tt = clamp((uT - delay) / max(1.0 - uStagger, 0.05), 0.0, 1.0);",
+  "  tt = tt*tt*(3.0 - 2.0*tt);",
+  "  vec3 pos = mix(aPosA, aPosB, tt);",
+  "  vec3 nrm = normalize(mix(aNrmA, aNrmB, tt) + 1e-5);",
+  "  vec3 col = mix(aColA, aColB, tt);",
+  // a bow outward at the midpoint: they travel through open space, not through
+  // the middle of the object
+  "  float mid = sin(tt * 3.14159);",
+  "  vec3 h = vec3(fract(aRand*37.0), fract(aRand*91.0), fract(aRand*53.0)) - 0.5;",
+  "  pos += normalize(h + 1e-5) * mid * uTurb;",
+  "  vec3 n = normalize((uRot * vec4(nrm,0.0)).xyz);",
+  "  float lam = max(dot(n, uLight), 0.0);",
+  "  float rim = pow(1.0 - abs(n.z), 3.0);",
+  "  vCol = clamp(col*(uAmb + uKey*lam) + uRimK*rim*vec3(1.0,0.96,0.92), 0.0, 1.0);",
+  "  vec3 p = (uRot * vec4(pos,1.0)).xyz * uScale + uOffset;",
+  "  vec4 clip = uMVP * vec4(p,1.0);",
+  "  clip.z += uPrepass * uBias * clip.w;",
+  "  gl_Position = clip;",
+  "  float nl = length(n.xy);",
+  "  float ang = mix(aRand*6.2832, atan(n.y,n.x)+1.5708, smoothstep(0.07,0.34,nl))",
+  "            + (aRand-0.5)*uJit*3.1416;",
+  "  vSC = vec2(cos(ang), sin(ang));",
+  "  float sj = 1.0 + (fract(aRand*17.0)-0.5)*0.9;",
+  "  gl_PointSize = uPt * uAspect * sj * (2.6 / max(clip.w,0.001));",
+  "  vFade = 1.0;",
+  "  vA = uAlpha * (1.0 - 0.35*fract(aRand*53.0));",
+  "}"].join("\n");
+
+  var FS = [
+  "precision mediump float;",
+  "uniform highp float uAspect, uPrepass;",
+  "uniform float uTaper, uFall;",
+  "varying vec3 vCol; varying float vFade, vA; varying vec2 vSC;",
+  "void main(){",
+  "  vec2 d = gl_PointCoord - vec2(0.5);",
+  "  vec2 q = vec2(d.x*vSC.x + d.y*vSC.y, -d.x*vSC.y + d.y*vSC.x);",
+  "  float along = abs(q.x)/0.485;",
+  "  if(along > 1.0) discard;",
+  "  float hw = (0.485/uAspect)*(1.0 - pow(along,1.5)*uTaper);",
+  "  float dn = max(along, abs(q.y)/max(hw,1e-4));",
+  "  if(dn > 1.0) discard;",
+  "  float g = uFall < 0.01 ? 1.0 : exp(-uFall*dn*dn);",
+  "  if(uPrepass > 0.5){ if(g < 0.55) discard; gl_FragColor = vec4(0.0); return; }",
+  "  float a = g * vA * vFade;",
+  "  if(a < 0.004) discard;",
+  "  gl_FragColor = vec4(vCol, a);",
+  "}"].join("\n");
+
+  function sh(t,s){ var o=gl.createShader(t); gl.shaderSource(o,s); gl.compileShader(o);
+    if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; }
+  var prog=gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+
+  var A={}; ["aPosA","aPosB","aColA","aColB","aNrmA","aNrmB","aRand"]
+    .forEach(function(k){ A[k]=gl.getAttribLocation(prog,k); });
+  var U={}; ["uMVP","uRot","uOffset","uPt","uT","uTurb","uStagger","uAspect","uJit",
+             "uAlpha","uBias","uScale","uPrepass","uTaper","uFall","uLight","uKey","uAmb","uRimK"]
+    .forEach(function(k){ U[k]=gl.getUniformLocation(prog,k); });
+
+  function mkbuf(arr, usage){
+    var o=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,o);
+    gl.bufferData(gl.ARRAY_BUFFER, arr, usage||gl.STATIC_DRAW); return o;
+  }
+  FORM.forEach(function(f){ f.bp=mkbuf(f.p); f.bq=mkbuf(f.q); f.bc=mkbuf(f.c); });
+
+  var rand=new Float32Array(N);
+  for(var ri=0;ri<N;ri++) rand[ri]=Math.random();
+  var bRand=mkbuf(rand);
+
+  // the "from" slot is dynamic: on a retarget mid-flight we freeze the current
+  // in-between state into it, so a fast hover never snaps
+  var curP=new Float32Array(N*3), curQ=new Float32Array(N*3), curC=new Float32Array(N*3);
+  var bCurP=mkbuf(curP, gl.DYNAMIC_DRAW), bCurQ=mkbuf(curQ, gl.DYNAMIC_DRAW),
+      bCurC=mkbuf(curC, gl.DYNAMIC_DRAW);
+
+  var from=DUST, to=0, T=1, usingCur=false;
+  (function seed(){
+    var f=FORM[DUST];
+    curP.set(f.p); curQ.set(f.q); curC.set(f.c);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bCurP); gl.bufferSubData(gl.ARRAY_BUFFER,0,curP);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bCurQ); gl.bufferSubData(gl.ARRAY_BUFFER,0,curQ);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bCurC); gl.bufferSubData(gl.ARRAY_BUFFER,0,curC);
+    usingCur=true; T=0;
+  })();
+
+  function ease(x){ return x*x*(3-2*x); }
+
+  function retarget(next){
+    if(next===to) return;
+    if(T>0.985){ from=to; usingCur=false; }
+    else {
+      // freeze the live in-between into the dynamic buffers
+      var a=usingCur?{p:curP,q:curQ,c:curC}:FORM[from], b=FORM[to];
+      var tmpP=new Float32Array(N*3), tmpQ=new Float32Array(N*3), tmpC=new Float32Array(N*3);
+      var st=P.stagger;
+      for(var i=0;i<N;i++){
+        var tt=ease(Math.max(0, Math.min(1,(T - (rand[i]*7.13 % 1)*st)/Math.max(1-st,0.05))));
+        for(var k=0;k<3;k++){
+          var j=i*3+k;
+          tmpP[j]=a.p[j]+(b.p[j]-a.p[j])*tt;
+          tmpQ[j]=a.q[j]+(b.q[j]-a.q[j])*tt;
+          tmpC[j]=a.c[j]+(b.c[j]-a.c[j])*tt;
+        }
+      }
+      curP=tmpP; curQ=tmpQ; curC=tmpC;
+      gl.bindBuffer(gl.ARRAY_BUFFER,bCurP); gl.bufferSubData(gl.ARRAY_BUFFER,0,curP);
+      gl.bindBuffer(gl.ARRAY_BUFFER,bCurQ); gl.bufferSubData(gl.ARRAY_BUFFER,0,curQ);
+      gl.bindBuffer(gl.ARRAY_BUFFER,bCurC); gl.bufferSubData(gl.ARRAY_BUFFER,0,curC);
+      usingCur=true;
+    }
+    to=next; T=0;
+  }
+
+  // ---------------------------------------------------------------- math
+  function mul(a,b){ var o=new Float32Array(16);
+    for(var i=0;i<4;i++) for(var j=0;j<4;j++)
+      o[i*4+j]=a[j]*b[i*4]+a[4+j]*b[i*4+1]+a[8+j]*b[i*4+2]+a[12+j]*b[i*4+3];
+    return o; }
+  function persp(f,asp,n,fa){ var t=1/Math.tan(f/2), nf=1/(n-fa);
+    return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(fa+n)*nf,-1, 0,0,2*fa*n*nf,0]); }
+  function rotm(y,p){ var cy=Math.cos(y),sy=Math.sin(y),cp=Math.cos(p),sp=Math.sin(p);
+    return mul(new Float32Array([1,0,0,0, 0,cp,sp,0, 0,-sp,cp,0, 0,0,0,1]),
+               new Float32Array([cy,0,-sy,0, 0,1,0,0, sy,0,cy,0, 0,0,0,1])); }
+  function cam(tz){ return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,tz,1]); }
+
+  // ---------------------------------------------------------------- beats
+  var beats=[].slice.call(document.querySelectorAll(".about-body"));
+  var active=0;
+  function setActive(i){
+    if(i===active) return;
+    active=i;
+    beats.forEach(function(b,k){
+      var mine = (k<DUST ? k : DUST) === i;
+      b.classList.toggle("lw-on", mine);
+      b.classList.toggle("lw-dim", !mine);
+    });
+    retarget(i);
+  }
+  beats.forEach(function(b,i){
+    var idx = (i < DUST) ? i : DUST;   // the contact line lets it all go
+    b.addEventListener("mouseenter", function(){ setActive(idx); });
+  });
+  var tick=0;
+  addEventListener("scroll", function(){
+    if(++tick % 2) return;
+    var mid=innerHeight*0.42, best=0, bd=1e9;
+    beats.forEach(function(b,i){
+      var r=b.getBoundingClientRect(), d=Math.abs(r.top+r.height/2-mid);
+      if(d<bd){ bd=d; best=(i<DUST)?i:DUST; }
+    });
+    setActive(best);
+  }, {passive:true});
+  beats.forEach(function(b,k){ b.classList.toggle("lw-on",k===0); b.classList.toggle("lw-dim",k!==0); });
+  retarget(0);
+
+  // ---------------------------------------------------------------- frame
+  var DIST=3.4, FOV=36*Math.PI/180, spin=0;
+  function resize(){ var dpr=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.floor(innerWidth*dpr); canvas.height=Math.floor(innerHeight*dpr);
+    gl.viewport(0,0,canvas.width,canvas.height); }
+  addEventListener("resize", resize); resize();
+
+  gl.clearColor(0,0,0,0);
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  var ox=0, oy=0, measureAt=0;
+  function measure(){
+    var asp=canvas.width/Math.max(canvas.height,1);
+    var halfW=Math.tan(FOV/2)*DIST*asp;
+    if(innerWidth<900){ ox=0; oy=0; return; }
+    var col=beats[0]?beats[0].getBoundingClientRect():null;
+    var right=col?col.right:innerWidth*0.45;
+    ox=((right+(innerWidth-right)*0.52)/innerWidth*2-1)*halfW; oy=0;
+  }
+
+  var last=performance.now(), vis=true;
+  document.addEventListener("visibilitychange", function(){ vis=!document.hidden; last=performance.now(); });
+
+  function slot(name, buf){
+    var L=A[name]; if(L<0) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.enableVertexAttribArray(L); gl.vertexAttribPointer(L,3,gl.FLOAT,false,0,0);
+  }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!vis) return;
+    var dt=Math.min((now-last)/1000,0.05); last=now;
+    if(now>measureAt){ measure(); measureAt=now+400; }
+
+    T=Math.min(1, T + dt/Math.max(P.ease,0.05));
+    spin += dt*P.spin;
+
+    var asp=canvas.width/Math.max(canvas.height,1);
+    var mvp=mul(persp(FOV,asp,0.1,60), cam(-DIST));
+
+    gl.depthMask(true);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(U.uMVP,false,mvp);
+    gl.uniformMatrix4fv(U.uRot,false, rotm(spin, Math.sin(spin*0.5)*0.07));
+    gl.uniform3f(U.uOffset, ox, oy, 0);
+    gl.uniform1f(U.uPt, P.pt*(canvas.width/1400)*1.9);
+    gl.uniform1f(U.uT, T);
+    gl.uniform1f(U.uTurb, P.turb);
+    gl.uniform1f(U.uStagger, P.stagger);
+    gl.uniform1f(U.uAspect, P.asp);
+    gl.uniform1f(U.uJit, 0.28);
+    gl.uniform1f(U.uTaper, 0.80);
+    gl.uniform1f(U.uFall, P.fall);
+    gl.uniform1f(U.uAlpha, P.alpha);
+    gl.uniform1f(U.uScale, P.sc);
+    gl.uniform1f(U.uBias, 0.004);
+    gl.uniform3f(U.uLight,-0.42,0.52,0.74);
+    gl.uniform1f(U.uKey,0.80); gl.uniform1f(U.uAmb,0.30); gl.uniform1f(U.uRimK,0.26);
+
+    var a = usingCur ? {p:bCurP,q:bCurQ,c:bCurC} : {p:FORM[from].bp,q:FORM[from].bq,c:FORM[from].bc};
+    var b = FORM[to];
+    slot("aPosA",a.p); slot("aNrmA",a.q); slot("aColA",a.c);
+    slot("aPosB",b.bp); slot("aNrmB",b.bq); slot("aColB",b.bc);
+    var LR=A.aRand;
+    if(LR>=0){ gl.bindBuffer(gl.ARRAY_BUFFER,bRand);
+      gl.enableVertexAttribArray(LR); gl.vertexAttribPointer(LR,1,gl.FLOAT,false,0,0); }
+
+    gl.colorMask(false,false,false,false); gl.depthMask(true); gl.depthFunc(gl.LESS);
+    gl.uniform1f(U.uPrepass,1); gl.drawArrays(gl.POINTS,0,N);
+    gl.colorMask(true,true,true,true); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
+    gl.uniform1f(U.uPrepass,0); gl.drawArrays(gl.POINTS,0,N);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------------------------------------------------------------- panel
+  function bind(id,out,set){
+    var el=document.getElementById(id), o=document.getElementById(out);
+    if(!el||!o) return;
+    function run(){ var v=+el.value; o.textContent=(v/100).toFixed(2); set(v/100); }
+    el.addEventListener("input",run); run();
+  }
+  bind("sSpin","vSpin",function(v){P.spin=v;});
+  bind("sEase","vEase",function(v){P.ease=v;});
+  bind("sScat","vScat",function(v){P.turb=v;});
+  bind("sFall","vFall",function(v){P.fall=v;});
+  bind("sPt","vPt",function(v){P.pt=v;});
+  bind("sAl","vAl",function(v){P.alpha=v;});
+  bind("sAsp","vAsp",function(v){P.asp=v;});
+  bind("sSc","vSc",function(v){P.sc=v;});
+  bind("sStag","vStag",function(v){P.stagger=Math.min(v,0.9);});
+  var pn=document.getElementById("lw-panel");
+  if(pn) pn.querySelector(".lw-head").onclick=function(){
+    pn.classList.toggle("hide");
+    document.getElementById("lw-chev").textContent = pn.classList.contains("hide")?"+":"–";
+  };
+
+  }catch(e){ fail(e && e.message ? e.message : e); throw e; }
+})();
+
+  </script>
+</body>
+</html>

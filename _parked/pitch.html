@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#181818">
+<title>How It Works — LightWork</title>
+<meta name="description" content="Your creative director, one week at a time. $2,000 per week, booked one week at a time. Scoped Monday, shipped Friday, directed live in a shared Figma.">
+<link rel="canonical" href="https://lightwork.art/pitch.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LightWork">
+<meta property="og:title" content="How It Works — LightWork">
+<meta property="og:description" content="Your creative director, one week at a time. $2,000 per week, booked one week at a time.">
+<meta property="og:image" content="https://lightwork.art/open-graph-logo.png">
+<meta property="og:url" content="https://lightwork.art/pitch.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How It Works — LightWork">
+<meta name="twitter:description" content="Your creative director, one week at a time. $2,000 per week, booked one week at a time.">
+<meta name="twitter:image" content="https://lightwork.art/open-graph-logo.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "LightWork Weekly Creative Direction",
+  "serviceType": "Creative direction, motion design, 3D animation, visual identity",
+  "provider": {
+    "@type": "Organization",
+    "name": "LightWork",
+    "url": "https://lightwork.art"
+  },
+  "areaServed": "Worldwide",
+  "offers": {
+    "@type": "Offer",
+    "price": "2000",
+    "priceCurrency": "USD",
+    "description": "One week of creative direction and production. Scoped Monday, shipped Friday. Booked one week at a time."
+  }
+}
+</script>
+
+<link rel="icon" type="image/png" href="favicon4.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=45">
+
+<style>
+  body {
+    background-color: #181818;
+    color: #fff;
+    overflow-x: hidden;
+  }
+
+  /* ===== Shell ===== */
+  .pitch {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 4rem 7rem;
+  }
+
+  .p-topbar {
+    padding: 2.4rem 0 0;
+  }
+
+  .p-back-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: color 0.3s ease, gap 0.3s ease;
+  }
+
+  .p-back-top:hover { color: #fff; gap: 1.3rem; }
+
+  /* ===== Type scale (matches the hero deck) ===== */
+  .p-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 1.5rem;
+  }
+
+  .p-hero {
+    padding: 5.5rem 0 0;
+  }
+
+  .p-hero-title {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1.05;
+    color: #fff;
+    margin-bottom: 2rem;
+  }
+
+  .p-lede {
+    font-size: 0.9rem;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, 0.45);
+    max-width: 620px;
+  }
+
+  /* ===== Price strip ===== */
+  .p-price-strip {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 4.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .p-price {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #fff;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .p-price .per {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .p-price-note {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 0.75rem;
+  }
+
+  /* ===== Buttons ===== */
+  .p-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 1.05rem 1.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.9);
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease, gap 0.3s ease;
+  }
+
+  .p-btn:hover {
+    background: #fff;
+    border-color: #fff;
+    color: #181818;
+    gap: 1.4rem;
+  }
+
+  /* ===== Sections ===== */
+  .p-section {
+    margin-top: 7rem;
+  }
+
+  .p-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 1.4rem;
+    margin-bottom: 0;
+  }
+
+  .p-h2 {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .p-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  /* ===== The week ===== */
+  .p-row {
+    display: grid;
+    grid-template-columns: 140px minmax(220px, 1fr) minmax(0, 1.35fr);
+    gap: 2rem;
+    align-items: start;
+    padding: 2.4rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .p-row-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    padding-top: 0.75rem;
+  }
+
+  .p-row-title {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .p-row-body {
+    font-size: 0.8rem;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .p-row-body strong {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 400;
+  }
+
+  /* ===== Tags ===== */
+  .p-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2.5rem 0 3.5rem;
+  }
+
+  .p-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 0.75rem 1.1rem;
+    white-space: nowrap;
+  }
+
+  /* ===== Bring / Get ===== */
+  .p-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .p-col-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-bottom: 1.1rem;
+  }
+
+  .p-item {
+    display: grid;
+    grid-template-columns: 2.6rem 1fr;
+    gap: 0.5rem;
+    padding: 1.3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .p-item .i {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.25);
+    padding-top: 0.42rem;
+  }
+
+  /* ===== The catch ===== */
+  .p-qa {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+    padding: 1.9rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .p-q {
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.3);
+    padding-top: 0.2rem;
+  }
+
+  .p-a {
+    font-size: 0.8rem;
+    line-height: 1.95;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .p-a strong {
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 400;
+  }
+
+  /* ===== Closer ===== */
+  .p-closer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 9rem;
+    padding-top: 3rem;
+  }
+
+  .p-closer-price {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .p-closer-note {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.35);
+    margin-top: 0.85rem;
+  }
+
+  .p-closer-note a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .p-closer-note a:hover { color: #fff; border-bottom-color: #fff; }
+
+  .p-closer-note .dot {
+    color: rgba(255, 255, 255, 0.2);
+    padding: 0 0.7rem;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    .p-row { grid-template-columns: 120px 1fr; }
+    .p-row-body { grid-column: 2; }
+    .p-qa { grid-template-columns: 1fr; gap: 0.9rem; }
+    .p-split { gap: 2.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    .pitch { padding: 0 1.5rem 4rem; }
+    .p-hero { padding: 4.5rem 0 0; }
+    .p-hero-title { font-size: 2rem; line-height: 1.05; }
+    .p-lede { font-size: 0.85rem; }
+    .p-price-strip { flex-direction: column; align-items: flex-start; gap: 1.75rem; margin-top: 3rem; }
+    .p-price { font-size: 2rem; }
+    .p-section { margin-top: 4.5rem; }
+    .p-section-head { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    .p-h2 { font-size: 2rem; }
+    .p-row { grid-template-columns: 1fr; gap: 0.9rem; padding: 1.9rem 0; }
+    .p-row-label { padding-top: 0; }
+    .p-row-title { font-size: 2rem; }
+    .p-split { grid-template-columns: 1fr; gap: 3rem; }
+    .p-closer { flex-direction: column; align-items: flex-start; gap: 1.75rem; margin-top: 5rem; }
+    .p-closer-price { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<script>window.NAV_CONFIG = { variant: 'inner', active: null, overlay: null, theme: 'dark' };</script>
+<script src="nav.js"></script>
+
+<main class="pitch">
+
+  <div class="p-topbar">
+    <a class="p-back-top" href="index.html"><span>&larr;</span> lightwork.art</a>
+  </div>
+
+  <!-- ===== Hero ===== -->
+  <header class="p-hero">
+    <p class="p-eyebrow">How It Works</p>
+    <h1 class="p-hero-title">Your creative director.<br>One week at a time.</h1>
+    <p class="p-lede">
+      every piece of work on this site was made by the same person you would be hiring.
+      no account manager, no junior team, nothing handed off to someone you never meet.
+    </p>
+
+    <div class="p-price-strip">
+      <div>
+        <p class="p-price">$2,000<span class="per">/ week</span></p>
+        <p class="p-price-note">booked one week at a time.</p>
+      </div>
+      <a class="p-btn" href="call.html">Book a Call <span>&rarr;</span></a>
+    </div>
+  </header>
+
+  <!-- ===== The week ===== -->
+  <section class="p-section">
+    <div class="p-section-head">
+      <h2 class="p-h2">the week</h2>
+      <span class="p-sub">monday to friday, every time</span>
+    </div>
+
+    <div class="p-row">
+      <p class="p-row-label">Monday</p>
+      <h3 class="p-row-title">you send the week.</h3>
+      <p class="p-row-body">
+        one message on telegram or slack. no intake form, no discovery call, no proposal deck.
+        i turn it into a scoped production sheet and send it back before the day is out, so you
+        know exactly what friday looks like before anything starts.
+      </p>
+    </div>
+
+    <div class="p-row">
+      <p class="p-row-label">Tuesday &mdash; Thursday</p>
+      <h3 class="p-row-title">i make it.</h3>
+      <p class="p-row-body">
+        the figma is live the entire time. look whenever you want, redirect in the thread.
+        <strong>there is no reveal at the end</strong>, because you have been watching it happen
+        since tuesday morning.
+      </p>
+    </div>
+
+    <div class="p-row">
+      <p class="p-row-label">Friday</p>
+      <h3 class="p-row-title">it ships.</h3>
+      <p class="p-row-body">
+        final files land in your drive, source included. we scope the next week, or we don't.
+        nothing rolls over without you saying so.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== What a week can hold ===== -->
+  <section class="p-section">
+    <div class="p-section-head">
+      <h2 class="p-h2">what a week can hold</h2>
+      <span class="p-sub">one rate, whatever it needs</span>
+    </div>
+
+    <div class="p-tags">
+      <span class="p-tag">brand identity</span>
+      <span class="p-tag">3d + rendering</span>
+      <span class="p-tag">motion design</span>
+      <span class="p-tag">launch film</span>
+      <span class="p-tag">web build</span>
+      <span class="p-tag">design system</span>
+      <span class="p-tag">campaign content</span>
+      <span class="p-tag">art direction</span>
+    </div>
+
+    <div class="p-split">
+      <div>
+        <p class="p-col-label">You Bring</p>
+        <div class="p-item"><span class="i">01</span><span>one message describing what you need. a sentence is enough. it does not need to be a brief.</span></div>
+        <div class="p-item"><span class="i">02</span><span>existing brand assets, if there are any. if there aren't, that is where we start.</span></div>
+        <div class="p-item"><span class="i">03</span><span>one person who can say yes. the model breaks if approvals go to committee.</span></div>
+      </div>
+      <div>
+        <p class="p-col-label">You Get</p>
+        <div class="p-item"><span class="i">01</span><span>final files in your drive, source files included. yours outright.</span></div>
+        <div class="p-item"><span class="i">02</span><span>the shared figma, which stays yours after the engagement ends.</span></div>
+        <div class="p-item"><span class="i">03</span><span>the week's production sheet, so you can see where every hour went.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== The catch ===== -->
+  <section class="p-section">
+    <div class="p-section-head">
+      <h2 class="p-h2">the catch</h2>
+      <span class="p-sub">asked and answered</span>
+    </div>
+
+    <div class="p-qa">
+      <p class="p-q">&ldquo;one week?&rdquo;</p>
+      <p class="p-a">
+        most work takes two or three. that is why weeks are booked in pairs: you commit to two,
+        see what lands, and decide at the end of each pair. the real commitment is $4,000, not a retainer.
+      </p>
+    </div>
+
+    <div class="p-qa">
+      <p class="p-q">&ldquo;if scope grows?&rdquo;</p>
+      <p class="p-a">
+        it goes into the sheet and i flag it <strong>before</strong> i start it, not after. anything
+        beyond the scoped week runs at $150/hr and gets agreed in the thread first. you will never
+        open an invoice with a surprise in it.
+      </p>
+    </div>
+
+    <div class="p-qa">
+      <p class="p-q">&ldquo;if it's going wrong?&rdquo;</p>
+      <p class="p-a">
+        you will know by wednesday, because you have been in the figma since tuesday.
+        redirect in the thread and it changes that afternoon.
+      </p>
+    </div>
+
+    <div class="p-qa">
+      <p class="p-q">&ldquo;if i want to stop?&rdquo;</p>
+      <p class="p-a">
+        finish the pair you are in. that is the entire commitment. no notice period,
+        no wind-down, no conversation about it.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Closer ===== -->
+  <section class="p-closer">
+    <div>
+      <p class="p-closer-price">$2,000 / week.</p>
+      <p class="p-closer-note">
+        one week at a time.
+        <span class="dot">&middot;</span>
+        or just message me: <a href="https://t.me/nategio" target="_blank" rel="noopener">@nategio</a>
+      </p>
+    </div>
+    <a class="p-btn" href="call.html">Book a Call <span>&rarr;</span></a>
+  </section>
+
+</main>
+
+</body>
+</html>

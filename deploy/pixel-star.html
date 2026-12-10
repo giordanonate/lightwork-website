@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Pixel Star</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=73">
+  <style>
+    @font-face {
+      font-family: 'Bright';
+      src: url('bright_ds_otf.otf') format('opentype');
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ── Nav overrides for light page ── */
+    .nav {
+      background-color: rgba(0,0,0,0.06);
+      border-color: rgba(0,0,0,0.10);
+    }
+    .nav-divider { background-color: rgba(0,0,0,0.15); }
+    .nav-logo img { filter: none; }
+    .nav-logo a:hover img { opacity: 0.75; transform: scale(1.04); }
+    .nav-icon svg { color: #181818; }
+    .nav-icon:hover svg { transform: scale(1.04); opacity: 0.5; }
+    .nav-icon.active svg { color: #EE1122; opacity: 1; }
+    .hamburger span { background-color: #181818; }
+    .mobile-menu {
+      background-color: rgba(0,0,0,0.06);
+      border-color: rgba(0,0,0,0.10);
+    }
+    .mobile-menu-item { color: #181818; }
+    .mobile-menu-item:hover { background-color: rgba(0,0,0,0.05); }
+    @media (max-width: 768px) {
+      .nav-mobile { display: block !important; }
+      .nav-desktop { display: none !important; }
+      #bloom-wrapper { transform: scale(0.5); }
+    }
+
+    body {
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .color-pickers {
+      position: fixed;
+      bottom: 3vh;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .color-swatch label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.35);
+    }
+
+    .color-swatch .hex-value {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,0.45);
+      background: none;
+      border: none;
+      outline: none;
+      width: 64px;
+      text-align: center;
+      padding: 0;
+    }
+
+    .color-swatch input[type="color"] {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 2px;
+      cursor: pointer;
+      background: none;
+      -webkit-appearance: none;
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .color-swatch input[type="color"] {
+        width: 48px !important;
+        height: 48px !important;
+      }
+      .color-swatch input[type="color"]::-webkit-color-swatch-wrapper {
+        padding: 0;
+        border-radius: 50%;
+      }
+      .color-swatch input[type="color"]::-webkit-color-swatch {
+        border: none;
+        border-radius: 50%;
+      }
+      .color-pickers { gap: 32px; }
+    }
+
+    .color-swatch input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .color-swatch input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 50%;
+    }
+
+    #page-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(40px);
+    }
+
+    #bloom-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+    .icon-wrap {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    /* ── wrapper lifts the icon and owns the glow ── */
+    .icon-wrap {
+      position: relative;
+      border-radius: 50px;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .icon-wrap.pressed {
+      box-shadow: 0 2px 8px 0px rgba(0,0,0,0.30) !important;
+    }
+
+    #bloom-wrapper {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: url(#bloom-overlay);
+    }
+    #bloom-wrapper.pressed {
+      transform: scale(0.88);
+      transition: transform 0.08s ease-in;
+    }
+    .icon-wrap {
+      box-shadow:
+        0 10px 30px 0px rgba(0,0,0,0.20),
+        0 0 0 1px rgba(255,255,255,0.6);
+    }
+
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      border-radius: 50px;
+      filter: url(#bloom-filter);
+      clip-path: inset(2px round 48px);
+    }
+
+    /* ── liquid glass overlay ── */
+    .glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      overflow: hidden;
+
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+
+
+      box-shadow:
+        inset 0 0  16px 8px  rgba(255,255,255,0.65),
+        inset 0 0 40px 12px rgba(0,0,0,0.12);
+    }
+
+    /* frost fade — blurred at edges, clear at center */
+    .frost {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      mask-image: radial-gradient(
+        ellipse at center,
+        transparent  25%,
+        rgba(0,0,0,0.4) 50%,
+        rgba(0,0,0,1.0) 72%
+      );
+      -webkit-mask-image: radial-gradient(
+        ellipse at center,
+        transparent  25%,
+        rgba(0,0,0,0.4) 50%,
+        rgba(0,0,0,1.0) 72%
+      );
+    }
+
+
+    /* figma button shadow — scaled from 100px design to 224px button */
+    .btn-shadow {
+      position: absolute;
+      width: calc(224px * 2.24);
+      height: calc(224px * 2.24);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* figma button overlay */
+    .btn-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+    }
+
+    /* gradient outline rim */
+    .rim {
+      position: absolute;
+      inset: 0;
+      border-radius: 50px;
+      border: 3px solid transparent;
+      background:
+        linear-gradient(135deg,
+          rgba(255,255,255,1.00) 0%,
+          rgba(255,255,255,0.60) 25%,
+          rgba(255,255,255,0.15) 50%,
+          rgba(255,255,255,0.25) 75%,
+          rgba(255,255,255,0.55) 100%
+        ) border-box;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask:
+        linear-gradient(#fff 0 0) padding-box,
+        linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <script>window.NAV_CONFIG = { variant: 'inner', theme: 'light' };</script>
+  <script src="nav.js"></script>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glass-distort" x="-5%" y="-5%" width="110%" height="110%"
+            color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.45"
+                    numOctaves="3" seed="8" result="noise"/>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="blurred"/>
+      <feDisplacementMap in="SourceGraphic" in2="blurred"
+                         scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+
+    <!-- AE-style bloom: isolate brights, blur, screen back -->
+    <filter id="bloom-filter" x="-50%" y="-50%" width="200%" height="200%"
+            color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1"  result="blur2"/>
+      <feBlend in="blur1" in2="blur2"         mode="overlay" result="bloom"/>
+      <feBlend in="SourceGraphic" in2="bloom" mode="overlay"/>
+    </filter>
+
+    <!-- Subtle full-button bloom overlay -->
+    <filter id="bloom-overlay" x="0%" y="0%" width="100%" height="100%"
+            color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+      <feComponentTransfer in="blur" result="dimmed">
+        <feFuncA type="linear" slope="0.55"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="dimmed" mode="overlay"/>
+    </filter>
+  </defs>
+</svg>
+
+<canvas id="page-glow"></canvas>
+
+<div id="bloom-wrapper">
+<img class="btn-shadow" src="Button-Shadow.png" alt="">
+<div class="icon-wrap">
+  <canvas id="c"></canvas>
+  <div class="frost"></div>
+  <div class="glass"></div>
+  <div class="rim"></div>
+  <img class="btn-overlay" src="Button-Build.png?v=3" alt="">
+</div>
+</div>
+
+<div class="color-pickers">
+  <div class="color-swatch">
+    <input type="color" id="pick-bg" value="#EE1122">
+    <input type="text" class="hex-value" id="hex-bg" value="#EE1122" maxlength="7" spellcheck="false">
+  </div>
+  <div class="color-swatch">
+    <input type="color" id="pick-star" value="#FFFFFF">
+    <input type="text" class="hex-value" id="hex-star" value="#FFFFFF" maxlength="7" spellcheck="false">
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('c');
+  const ctx    = canvas.getContext('2d');
+
+  const GRID = 32;
+  const CELL = 7;
+
+  canvas.width  = GRID * CELL;
+  canvas.height = GRID * CELL;
+
+  const CX = GRID / 2;
+  const CY = GRID / 2;
+
+  let STAR_COL = '#FFFFFF';
+  let BG_COL   = '#EE1122';
+
+  document.getElementById('pick-bg').addEventListener('input', e => {
+    BG_COL = e.target.value;
+    document.getElementById('hex-bg').value = e.target.value.toUpperCase();
+  });
+  document.getElementById('pick-star').addEventListener('input', e => {
+    STAR_COL = e.target.value;
+    document.getElementById('hex-star').value = e.target.value.toUpperCase();
+  });
+
+  function applyHex(hex, pickerId, setter) {
+    const normalized = hex.startsWith('#') ? hex : '#' + hex;
+    if (/^#[0-9A-Fa-f]{6}$/.test(normalized)) {
+      setter(normalized);
+      document.getElementById(pickerId).value = normalized;
+    }
+  }
+
+  document.getElementById('hex-bg').addEventListener('input', e => {
+    applyHex(e.target.value, 'pick-bg', v => { BG_COL = v; });
+  });
+  document.getElementById('hex-star').addEventListener('input', e => {
+    applyHex(e.target.value, 'pick-star', v => { STAR_COL = v; });
+  });
+
+  function noise(x, y, seed) {
+    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.3) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
+  let mode = 4;
+
+  const wrap = document.querySelector('.icon-wrap');
+
+  wrap.addEventListener('click', () => {
+    const bloomWrap = document.getElementById('bloom-wrapper');
+    bloomWrap.classList.remove('pressed');
+    void bloomWrap.offsetWidth;
+    bloomWrap.classList.add('pressed');
+    setTimeout(() => bloomWrap.classList.remove('pressed'), 160);
+    wrap.classList.remove('pressed');
+    wrap.classList.add('pressed');
+    setTimeout(() => wrap.classList.remove('pressed'), 160);
+    mode = mode === 4 ? 3 : mode === 3 ? 2 : 4;
+  });
+
+  function fold(dx, dy) {
+    if (mode === 4) {
+      const ax = Math.abs(dx);
+      const ay = Math.abs(dy);
+      return { ax, ay, r: Math.sqrt(ax*ax + ay*ay), theta: Math.atan2(ay, ax) };
+    } else if (mode === 3) {
+      const r = Math.sqrt(dx*dx + dy*dy);
+      if (r < 0.001) return { ax: 0, ay: 0, r: 0, theta: 0 };
+      let th = Math.atan2(dy, dx);
+      if (th < 0) th += 2 * Math.PI;
+      const SECTOR = Math.PI / 3;
+      th = th % SECTOR;
+      if (th > Math.PI / 6) th = SECTOR - th;
+      return { ax: r * Math.cos(th), ay: r * Math.sin(th), r, theta: th };
+    } else {
+      const ax = Math.abs(dx);
+      const ay = dy;
+      return { ax, ay, r: Math.sqrt(ax*ax + ay*ay), theta: Math.atan2(ay, ax) };
+    }
+  }
+
+  function starRadius(theta, t) {
+    const R_INNER = 2.2;
+    const R_OUTER = 8.0;
+    const breathe = 1 + 0.28 * Math.sin(t * 0.425);
+
+    let spike, altWave, shimmer;
+
+    if (mode === 4) {
+      spike   = Math.pow(Math.abs(Math.cos(4 * theta)), 4.0);
+      altWave = 0.20 * Math.cos(4 * theta) * Math.sin(t * 1.3 + Math.PI * 0.5);
+      shimmer = 0.07 * Math.sin(t * 2.55 + theta * 16);
+    } else if (mode === 3) {
+      spike   = Math.pow(Math.abs(Math.cos(3 * theta)), 4.0);
+      altWave = 0.20 * Math.cos(6 * theta) * Math.sin(t * 1.3 + Math.PI * 0.5);
+      shimmer = 0.07 * Math.sin(t * 2.55 + theta * 24);
+    } else {
+      spike   = Math.pow(Math.abs(Math.cos(2 * theta)), 4.0);
+      altWave = 0.20 * Math.cos(2 * theta) * Math.sin(t * 1.3 + Math.PI * 0.5);
+      shimmer = 0.07 * Math.sin(t * 2.55 + theta * 12);
+    }
+
+    return breathe * (R_INNER + (R_OUTER - R_INNER) * Math.max(0, spike + altWave + shimmer));
+  }
+
+  function draw(ms) {
+    const t    = ms / 1000;
+    const seed = Math.floor(t * 6);
+
+    ctx.fillStyle = BG_COL;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    for (let gy = 0; gy < GRID; gy++) {
+      for (let gx = 0; gx < GRID; gx++) {
+        const dx = gx - CX + 0.5;
+        const dy = gy - CY + 0.5;
+
+        const { ax, ay, r, theta } = fold(dx, dy);
+
+        const rStar    = starRadius(theta, t);
+        const edgeDist = r - rStar;
+
+        const n1 = noise(ax, ay, seed);
+        const n2 = noise(ax, ay, seed + 997);
+        const n3 = noise(ax * 0.4, ay * 0.4, seed * 0.5 + 3331);
+        const n4 = noise(ax * 2.5, ay * 2.5, seed + 5471);
+
+        let lit = false;
+
+        if (edgeDist <= 0) {
+          const depthRatio    = r / rStar;
+          const combinedNoise = n1 * 0.5 + n3 * 0.35 + n4 * 0.15;
+          const holeChance    = 0.12 + 0.30 * depthRatio + 0.10 * n3;
+          lit = combinedNoise > holeChance;
+        } else if (edgeDist < 2.5) {
+          const falloff = 1 - edgeDist / 2.5;
+          lit = (n1 < falloff * falloff * 0.65) || (n3 < falloff * 0.25);
+        }
+
+        if (!lit && edgeDist > 0 && edgeDist < 5.0) {
+          const sparkFalloff = 1 - edgeDist / 5.0;
+          lit = n2 < sparkFalloff * 0.14 || n3 < sparkFalloff * 0.07;
+        }
+
+        const maxR = CX * Math.SQRT2;
+        const centerFalloff = Math.max(0, 1 - r / maxR);
+        if (!lit && n4 < 0.18 * centerFalloff * centerFalloff) lit = true;
+
+        if (lit) {
+          ctx.fillStyle = STAR_COL;
+          ctx.fillRect(gx * CELL, gy * CELL, CELL, CELL);
+        }
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  requestAnimationFrame(draw);
+
+  // ── Page glow ────────────────────────────────────────────────────────
+  const glowCanvas = document.getElementById('page-glow');
+  const gCtx = glowCanvas.getContext('2d');
+
+  let clickFlash = 0;
+
+  function hexToRgb(hex) {
+    const r = parseInt(hex.slice(1,3),16);
+    const g = parseInt(hex.slice(3,5),16);
+    const b = parseInt(hex.slice(5,7),16);
+    return `${r},${g},${b}`;
+  }
+
+  wrap.addEventListener('click', () => { clickFlash = 1.0; });
+
+  function resizeGlow() {
+    glowCanvas.width  = window.innerWidth;
+    glowCanvas.height = window.innerHeight;
+  }
+  resizeGlow();
+  window.addEventListener('resize', resizeGlow);
+
+  function drawGlow(ms) {
+    const t = ms / 1000;
+    const cx = glowCanvas.width  / 2;
+    const cy = glowCanvas.height / 2;
+
+    const breathe = 0.5 + 0.5 * Math.sin(t * 0.425);
+    const pulse2  = 0.5 + 0.5 * Math.sin(t * 0.17 + 1.2);
+
+    clickFlash *= 0.90;
+
+    const intensity = 0.01 + 0.02 * breathe + 0.20 * clickFlash;
+    const radius    = Math.min(glowCanvas.width, glowCanvas.height) * (0.12 + 0.04 * breathe);
+
+    gCtx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+    const rgb = hexToRgb(BG_COL);
+
+    const grad = gCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    grad.addColorStop(0.00, `rgba(${rgb},${(intensity * 0.9).toFixed(3)})`);
+    grad.addColorStop(0.35, `rgba(${rgb},${(intensity * 0.5).toFixed(3)})`);
+    grad.addColorStop(0.70, `rgba(${rgb},${(intensity * 0.15).toFixed(3)})`);
+    grad.addColorStop(1.00, `rgba(${rgb},0)`);
+    gCtx.fillStyle = grad;
+    gCtx.fillRect(0, 0, glowCanvas.width, glowCanvas.height);
+
+    // AE-style bloom glow — stacked drop-shadows follow the button shape
+    const b = breathe + clickFlash * 1.5;
+    const r1 = (2  + 2  * b).toFixed(1);
+    const r2 = (6  + 5  * b).toFixed(1);
+    const r3 = (14 + 11 * b).toFixed(1);
+    const r4 = (30 + 20 * b).toFixed(1);
+    const a1 = Math.min(0.10, 0.05 + 0.05 * b).toFixed(2);
+    const a2 = Math.min(0.08, 0.04 + 0.04 * b).toFixed(2);
+    const a3 = Math.min(0.06, 0.03 + 0.03 * b).toFixed(2);
+    const a4 = Math.min(0.05, 0.02 + 0.03 * b).toFixed(2);
+
+    wrap.style.filter = `
+      drop-shadow(0 0 ${r1}px rgba(${rgb},${a1}))
+      drop-shadow(0 0 ${r2}px rgba(${rgb},${a2}))
+      drop-shadow(0 0 ${r3}px rgba(${rgb},${a3}))
+      drop-shadow(0 0 ${r4}px rgba(${rgb},${a4}))
+    `;
+
+
+    requestAnimationFrame(drawGlow);
+  }
+  requestAnimationFrame(drawGlow);
+
+</script>
+
+</body>
+</html>

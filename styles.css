@@ -1,9 +1,18 @@
 /* ===== Font Imports ===== */
 @font-face {
     font-family: 'Bright';
-    src: url('Bright DEMO.otf') format('opentype');
+    src: url('bright_ds_otf.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Bright';
+    src: url('bright_ds_italic_ds_ttf.otf') format('opentype');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
 }
 
 /* ===== Base Styles ===== */
@@ -14,29 +23,12 @@
 }
 
 body, html {
-    margin: 0;
-    padding: 0;
     height: 100%;
     width: 100%;
     font-family: 'Roboto Mono', monospace;
     scroll-behavior: smooth;
     overflow-x: hidden;
     background-color: #181818;
-}
-
-body.locked {
-    overflow: hidden !important;
-    height: 100%;
-    touch-action: none;
-}
-
-body.reloading {
-    pointer-events: none;
-}
-
-body.reloading .nav {
-    opacity: 1;
-    transition: none;
 }
 
 /* ===== Transition Overlay ===== */
@@ -48,14 +40,18 @@ body.reloading .nav {
     pointer-events: all;
     transition: opacity 0.5s ease-in-out;
     z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.transition-overlay.fade-in {
-    opacity: 1;
-    pointer-events: all;
+.loading-gif {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    transform: translateY(-20px);
 }
 
-.transition-overlay.fade-out,
 .transition-overlay.loaded {
     opacity: 0;
     pointer-events: none;
@@ -65,12 +61,6 @@ body.reloading .nav {
 .page {
     width: 100%;
     min-height: 100vh;
-    opacity: 1;
-}
-
-.page.hidden {
-    display: none;
-    opacity: 0;
 }
 
 /* ===== Navigation ===== */
@@ -86,7 +76,6 @@ body.reloading .nav {
     z-index: 1000;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
-    box-sizing: border-box;
 }
 
 .nav-container {
@@ -102,8 +91,15 @@ body.reloading .nav {
 }
 
 .nav-logo img {
-    height: 44px;
+    height: 38px;
     width: auto;
+    filter: brightness(0) invert(1);
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.nav-logo a:hover img {
+    opacity: 0.75;
+    transform: scale(1.04);
 }
 
 .nav-divider {
@@ -123,7 +119,6 @@ body.reloading .nav {
     cursor: pointer;
     padding: 0.6rem;
     transition: all 0.3s ease;
-    position: relative;
     width: 38px;
     height: 38px;
     display: flex;
@@ -147,6 +142,43 @@ body.reloading .nav {
     color: #000;
 }
 
+/* Word buttons in place of the glyphs. They size to their text rather than to the
+   38px icon box, and pick up the same hover darkening the glyphs had. */
+.nav-icon.nav-word {
+    width: auto;
+    height: 38px;
+    padding: 0 0.75rem;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    /* caps, to sit like the company wordmarks in the bar below */
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-icon.nav-word:hover,
+.nav-icon.nav-word.active {
+    color: #000;
+}
+
+/* Light pages mark themselves with .nav-light, so the words are coloured here
+   rather than by each page overriding the nav on its own. */
+.nav.nav-light .nav-icon.nav-word {
+    color: #181818;
+}
+
+.nav.nav-light .nav-icon.nav-word:hover {
+    color: #181818;
+    opacity: 0.5;
+}
+
+.nav.nav-light .nav-icon.nav-word.active {
+    color: #EE1122;
+    opacity: 1;
+}
+
 /* ===== Mobile Navigation ===== */
 .nav-mobile {
     display: none;
@@ -166,7 +198,7 @@ body.reloading .nav {
 .hamburger span {
     width: 25px;
     height: 2px;
-    background-color: #333;
+    background-color: #fff;
     transition: all 0.3s ease;
 }
 
@@ -183,22 +215,22 @@ body.reloading .nav {
 }
 
 .mobile-menu {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background-color: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
     padding: 1rem;
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 0.5rem;
     transition: all 0.3s ease;
-}
-
-.mobile-menu.hidden {
-    display: none;
+    z-index: 1001;
 }
 
 .mobile-menu-item {
@@ -206,33 +238,20 @@ body.reloading .nav {
     border: none;
     padding: 1rem;
     font-family: 'Roboto Mono', monospace;
-    font-size: 1rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
     cursor: pointer;
     text-align: left;
+    border-radius: 6px;
     transition: background-color 0.2s ease;
+    text-decoration: none;
+    display: block;
 }
 
 .mobile-menu-item:hover {
-    background-color: #f5f5f5;
-}
-
-/* ===== Sections ===== */
-.section {
-    min-height: 100vh;
-    width: 100%;
-    opacity: 1;
-    transition: opacity 0.3s ease-in-out;
-}
-
-.section.hidden {
-    display: none;
-    opacity: 0;
-}
-
-.section-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 8rem 2rem 4rem;
+    background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ===== Home Section ===== */
@@ -243,93 +262,559 @@ body.reloading .nav {
     padding: 0;
 }
 
+/* ===== Hero Deck (horizontal swipe between panels) ===== */
+.hero-deck {
+    position: relative;
+    width: 100%;
+    /* 90vh less 100px: the deck lost 100px of height without changing any content */
+    height: calc(90vh - 100px);
+    min-height: 520px;
+    overflow: hidden;
+    background-color: #181818;
+}
+
+/* Panels sit on a ring rather than a strip. Each panel is offset by its shortest
+   signed distance from the current slide, so the first panel is always already
+   parked just to the right of the last one. Passing the end moves one step
+   forward instead of rewinding the whole deck. */
+.hero-track {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Motion blur on the slide. It sits on the track, so only the moving media is
+   blurred - the gradient and the copy are deck-level siblings and stay sharp.
+   Peak lands at 45%, just past the fastest part of the cubic-bezier ease.
+   The slight scale is not decoration: blur samples transparency outside the
+   element, which would feather the deck edges, and pushing the track a touch
+   past its bounds keeps that out of sight. */
+@keyframes hero-motion-blur {
+    0% {
+        filter: blur(0);
+        transform: scale(1);
+    }
+    45% {
+        filter: blur(var(--slide-blur, 5px));
+        transform: scale(1.012);
+    }
+    100% {
+        filter: blur(0);
+        transform: scale(1);
+    }
+}
+
+.hero-track.is-sliding {
+    animation: hero-motion-blur var(--slide-ms, 820ms) ease-out;
+    will-change: filter, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-track.is-sliding {
+        animation: none;
+    }
+}
+
+.hero-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: translateX(100%);
+    transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
 .video-container {
     position: relative;
     width: 100%;
-    height: 130vh;
+    height: 100%;
     overflow: hidden;
 }
 
 .hero-video {
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
     width: 100%;
-    height: auto;
-    transform: translate(-50%, -7%);
-    object-fit: contain;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    /* the deck is shorter than the footage, so hold the middle of the frame */
+    object-position: center center;
     z-index: 0;
 }
 
-.video-loading {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 1.2rem;
-    color: #666;
+/* The held still and the video that fades in over it. Both are .hero-video, so
+   they share the same full-bleed centred crop; only the stacking and the fade
+   differ. */
+.hero-poster {
+    z-index: 0;
+}
+
+.hero-video.hero-reveal {
     z-index: 1;
-    display: none;
+    opacity: 0;
+    transition: opacity 0.9s ease;
 }
 
-.video-container.loading .video-loading {
-    display: block;
+.hero-video.hero-reveal.is-shown {
+    opacity: 1;
 }
 
-.copy-section {
-    position: relative;
-    width: 100%;
-    background-color: #181818;
+@media (prefers-reduced-motion: reduce) {
+    .hero-video.hero-reveal {
+        transition: opacity 0.3s linear;
+    }
+}
+
+.hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(to top,
+        rgba(24, 24, 24, 0.88) 0%,
+        rgba(24, 24, 24, 0.5) 30%,
+        rgba(24, 24, 24, 0) 62%);
+}
+
+/* One gradient for the whole deck, sitting above the sliding track rather than on
+   each card. It is painted once and never moves, so the videos slide underneath it
+   and it costs nothing per card. */
+.hero-scrim-fixed {
+    z-index: 1;
+}
+
+/* The deck's single copy layer, above the eternal gradient. Only the text itself
+   is interactive; the rest of the layer lets clicks through to the arrows. */
+#hero-copy {
     z-index: 2;
-    transform: translateY(-17rem);
-    padding: 4rem 2rem 0;
+    pointer-events: none;
+}
+
+#hero-copy a,
+#hero-copy button {
+    pointer-events: auto;
+}
+
+/* The copy is timed to the slide, not to page load: it is pulled on the way out and
+   fades in only once the card has settled. The animation override matters - the old
+   keyframe fades set opacity themselves and would win over these transitions. */
+#hero-copy .copy-content > * {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: none !important;
+    transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+#hero-copy.is-visible .copy-content > * {
+    opacity: 1;
+    transform: none;
+}
+
+/* On the way out it only fades. The rise is an entrance move, so leaving the
+   transform alone here keeps the copy from dropping as it goes. */
+#hero-copy.is-leaving .copy-content > * {
+    opacity: 0;
+    transform: none;
+    transition: opacity 0.5s ease;
+    transition-delay: 0s;
+}
+
+#hero-copy.is-visible .copy-content > *:nth-child(2) {
+    transition-delay: 0.1s;
+}
+
+#hero-copy.is-visible .copy-content > *:nth-child(3) {
+    transition-delay: 0.18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #hero-copy .copy-content > * {
+        transform: none;
+        transition: opacity 0.2s linear;
+    }
+}
+
+/* ===== Hero Edge Arrows ===== */
+.hero-arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 72px;
+    z-index: 20;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.hero-arrow:focus,
+.hero-arrow:focus-visible { outline: none; box-shadow: none; }
+
+.hero-arrow-left  { left: 0; }
+.hero-arrow-right { right: 0; }
+
+/* the grey wash that bleeds across the reel on hover */
+.hero-arrow::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 340px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+}
+
+.hero-arrow-left::before {
+    left: 0;
+    background: linear-gradient(to right,
+        rgba(190, 190, 190, 0.42) 0%,
+        rgba(170, 170, 170, 0.2) 40%,
+        rgba(160, 160, 160, 0) 100%);
+}
+
+.hero-arrow-right::before {
+    right: 0;
+    background: linear-gradient(to left,
+        rgba(190, 190, 190, 0.42) 0%,
+        rgba(170, 170, 170, 0.2) 40%,
+        rgba(160, 160, 160, 0) 100%);
+}
+
+.hero-arrow-glyph {
+    position: relative;
+    z-index: 1;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 1rem;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.5);
+    transition: color 0.35s ease, transform 0.35s ease;
+}
+
+/* Touch devices latch :hover after a tap, so the sweep gradient stayed lit
+   until you tapped elsewhere. Pointer-gated so only real cursors get it. */
+@media (hover: hover) and (pointer: fine) {
+    .hero-arrow:hover::before { opacity: 1; }
+    .hero-arrow:hover .hero-arrow-glyph { color: #fff; }
+    .hero-arrow-left:hover  .hero-arrow-glyph { transform: translateX(-4px); }
+    .hero-arrow-right:hover .hero-arrow-glyph { transform: translateX(4px); }
+}
+
+
+/* ===== Hero Copy (overlaid on the reel) ===== */
+.copy-section {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    z-index: 2;
+    background-color: transparent;
+    transform: none;
+    padding: 0 6rem 3.5rem;
 }
 
 .copy-content {
-    max-width: 900px;
-    margin: 0 auto;
+    max-width: 620px;
+    margin: 0;
 }
 
 .main-title {
     font-family: 'Bright', 'Roboto Mono', monospace;
-    font-size: 4.8rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: #363636;
+    font-size: 5.2rem;
+    font-weight: normal;
+    line-height: 0.85;
+    margin-bottom: 1.4rem;
+    color: #ffffff;
     animation: fadeIn 2s ease-out;
     animation-delay: 0.2s;
-    animation-fill-mode: backwards;
-}
-
-.main-subtitle {
-    font-size: 1.5rem;
-    font-weight: 300;
-    color: #363636;
-    margin-bottom: 3rem;
-    animation: fadeIn 2s ease-out;
-    animation-delay: 0.4s;
-    animation-fill-mode: backwards;
+    animation-fill-mode: both;
 }
 
 .copy-text {
     margin-bottom: 0;
     animation: fadeIn 2s ease-out;
     animation-delay: 0.6s;
-    animation-fill-mode: backwards;
+    animation-fill-mode: both;
 }
 
 .copy-text p {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #363636;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.72);
     margin-bottom: 0;
+}
+
+.founder-link {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+    transition: opacity 0.3s ease;
+}
+
+.founder-link:hover {
+    opacity: 0.7;
+}
+
+/* ===== Panel 02 — How It Works ===== */
+#panel-how {
+    background-color: #181818;
+    overflow-y: auto;
+}
+
+.how-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7rem 6rem 3.5rem;
+}
+
+.how-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 1.2rem;
+}
+
+.how-title {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 3.6rem;
+    font-weight: normal;
+    line-height: 1.05;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+}
+
+.how-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    margin-bottom: 2.75rem;
+}
+
+.how-card {
+    padding: 1.75rem 1.75rem 2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.how-card:last-child {
+    border-right: none;
+}
+
+.how-card-index {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 1.1rem;
+}
+
+.how-card-title {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 2.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #ffffff;
+    margin-bottom: 0.9rem;
+}
+
+.how-card-body {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.how-price-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.how-price {
+    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-size: 3.4rem;
+    font-weight: normal;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.how-pitch-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    white-space: nowrap;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.how-pitch-link:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+/* ===== Direction Bar ===== */
+.direction-bar {
+    width: 100%;
+    background-color: #181818;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.1rem 4rem;
+}
+
+.direction-status {
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    gap: 1.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.direction-current {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* The instruction line in the middle of the bar. It is a button, not a label:
+   clicking it runs the same scroll the GRID nav item does. */
+.direction-hint {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+    justify-self: center;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+.direction-hint:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.direction-next {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    transition: color 0.3s ease, gap 0.3s ease;
+}
+
+.direction-next:hover {
+    color: #fff;
+    gap: 1.1rem;
+}
+
+.direction-next.is-back {
+    flex-direction: row-reverse;
+}
+
+.dir-arrow {
+    display: inline-block;
+}
+
+/* ===== Hero Client Takeover ===== */
+[hidden] { display: none !important; }
+
+/* Same recipe as the filter cloud: plain <img> from the bucket, fixed height,
+   width derived from the SVG's own ratio. sizeHeroLogo() overrides the height
+   per logo so wordmarks and square marks carry similar optical weight. */
+.hero-client-logo {
+    display: block;
+    height: 92px;
+    width: auto;
+    max-width: min(440px, 62vw);
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 1.6rem;
+    filter: brightness(0) invert(1);
+    animation: fadeIn 0.9s ease-out both;
+}
+
+/* A card may carry more than one button, so they sit in a row that wraps rather
+   than relying on inline flow. */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.9rem;
+}
+
+.hero-actions .hero-cta {
+    margin-top: 0;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: 1.9rem;
+    padding: 0.85rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.3s ease, border-color 0.3s ease, gap 0.3s ease;
+    animation: fadeIn 0.9s ease-out both;
+}
+
+.hero-cta:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+    gap: 1.2rem;
 }
 
 /* ===== Fade In Animation ===== */
 .fade-in {
     opacity: 0;
-    animation: fadeIn 2s ease-out;
-    animation-fill-mode: forwards;
 }
 
 @keyframes fadeIn {
@@ -338,41 +823,12 @@ body.reloading .nav {
     }
 }
 
-/* ===== Social Icons ===== */
-.social-icons {
-    display: flex;
-    gap: 1.5rem;
-    animation: fadeIn 2s ease-out;
-    animation-delay: 0.8s;
-    animation-fill-mode: backwards;
-}
-
-.social-icons a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    color: #363636;
-    transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.social-icons a svg {
-    width: 24px;
-    height: 24px;
-}
-
-.social-icons a:hover {
-    transform: scale(1.1);
-    color: #000;
-}
-
 /* ===== Filter Section ===== */
 .filter-section {
     width: 100%;
     background-color: #181818;
-    padding: 0 0 2rem;
-    margin-top: -15rem;
+    padding: 2rem 0;
+    margin-top: 0;
     overflow: hidden;
 }
 
@@ -385,7 +841,13 @@ body.reloading .nav {
 .filter-marquee-track {
     display: flex;
     width: fit-content;
-    animation: marqueeScroll 52s linear infinite;
+    cursor: grab;
+    user-select: none;
+    will-change: transform;
+}
+
+.filter-marquee-track:active {
+    cursor: grabbing;
 }
 
 .filter-buttons-set {
@@ -393,15 +855,6 @@ body.reloading .nav {
     gap: 3rem;
     padding: 0 1.5rem;
     flex-shrink: 0;
-}
-
-@keyframes marqueeScroll {
-    0% {
-        transform: translateX(-50%);
-    }
-    100% {
-        transform: translateX(0);
-    }
 }
 
 .filter-btn {
@@ -420,17 +873,15 @@ body.reloading .nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: auto;
-    min-width: auto;
-}
-
-.filter-btn:hover {
-    background-color: transparent;
 }
 
 .filter-btn.active {
-    background-color: transparent;
     color: #181818;
+}
+
+.filter-label {
+    text-transform: lowercase;
+    white-space: nowrap;
 }
 
 .filter-logo {
@@ -449,12 +900,11 @@ body.reloading .nav {
     filter: brightness(0) saturate(100%) invert(100%);
 }
 
-/* ===== Portfolio Grid on Home ===== */
+/* ===== Portfolio Grid ===== */
 .portfolio-grid-container {
     width: 100%;
     background-color: #181818;
     padding: 0 6rem 6rem;
-    margin-top: 0;
 }
 
 .bottom-buffer {
@@ -470,13 +920,6 @@ body.reloading .nav {
     width: 100%;
     max-width: 1600px;
     margin: 0 auto;
-    box-sizing: border-box;
-}
-
-/* ===== Gallery Section ===== */
-#gallery-section {
-    padding: 8rem 6rem 4rem;
-    background-color: #181818;
 }
 
 .masonry-column {
@@ -488,14 +931,6 @@ body.reloading .nav {
 
 .masonry-item {
     margin-bottom: 2rem;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.masonry-item.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 .media-wrapper {
@@ -505,6 +940,7 @@ body.reloading .nav {
     cursor: pointer;
     transition: transform 0.5s ease;
     will-change: transform;
+    background-color: #363636;
 }
 
 .media-wrapper img,
@@ -514,8 +950,14 @@ body.reloading .nav {
     display: block;
     object-fit: cover;
     border-radius: 6px;
-    transition: filter 0.3s ease, transform 1s ease;
-    will-change: transform, filter;
+    opacity: 0;
+    transition: filter 0.3s ease, transform 1s ease, opacity 0.6s ease;
+    will-change: transform, filter, opacity;
+}
+
+.masonry-item.visible .media-wrapper img,
+.masonry-item.visible .media-wrapper video {
+    opacity: 1;
 }
 
 .media-info {
@@ -547,19 +989,8 @@ body.reloading .nav {
 
 .media-info .project-name {
     font-weight: 400;
-    font-size: 0.85rem;
-    margin-bottom: 0.2rem;
-}
-
-.media-info .file-name {
-    font-size: 0.85rem;
-    opacity: 1;
-}
-
-.media-info .date-modified {
-    font-size: 0.85rem;
-    opacity: 1;
-    margin-top: 0.2rem;
+    /* sole child of a centred flex column now, so no trailing margin to offset it */
+    margin-bottom: 0;
 }
 
 /* Desktop hover effect only */
@@ -583,13 +1014,13 @@ body.reloading .nav {
 .contact-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: transparent;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 9999;
+    z-index: 999;
     opacity: 1;
     transition: opacity 0.3s ease;
     cursor: pointer;
@@ -600,32 +1031,60 @@ body.reloading .nav {
     pointer-events: none;
 }
 
+.contact-columns {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4rem;
+    cursor: default;
+}
+
+.contact-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.contact-col-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.35);
+    flex-shrink: 0;
+}
+
+.contact-book-btn {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: #fff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.contact-book-btn:hover {
+    opacity: 0.65;
+}
+
 .contact-email {
     font-family: 'Roboto Mono', monospace;
     font-size: 2.5rem;
     font-weight: 400;
     color: #fff;
     text-decoration: none;
-    transition: opacity 0.3s ease;
+    transition: opacity 0.2s ease;
 }
 
 .contact-email:hover {
-    opacity: 0.7;
+    opacity: 0.65;
 }
 
-/* ===== Responsive Design ===== */
-
-/* iPad / Laptop screens */
-@media (min-width: 769px) and (max-width: 1550px) {
-    .video-container {
-        height: 110vh;
-    }
-    .hero-video {
-        object-position: center center;
-    }
-}
-
+/* ===== Responsive — Tablet ===== */
 @media (max-width: 768px) {
+    .loading-gif {
+        transform: translateY(-5px);
+    }
+
     .nav {
         padding: 1rem 1.5rem;
     }
@@ -638,88 +1097,178 @@ body.reloading .nav {
         display: block;
     }
 
-    .main-title {
-        font-size: 2.5rem;
+    .mobile-menu {
+        display: flex;
     }
 
-    .main-subtitle {
-        font-size: 1.2rem;
+    .hero-deck {
+        height: 82svh;
+        min-height: 520px;
     }
+
+    .video-container {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .hero-video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+
 
     .copy-section {
-        transform: translateY(-10rem);
-        padding: 2rem 1.5rem;
+        transform: none;
+        padding: 0 3rem 2.5rem;
+    }
+
+    .copy-content {
+        max-width: none;
+    }
+
+    .main-title {
+        font-size: 3.6rem;
+    }
+
+    .hero-client-logo {
+        max-width: 72vw;
+        margin-bottom: 1.1rem;
+    }
+
+
+    .hero-cta {
+        margin-top: 1.4rem;
+        padding: 0.75rem 1.2rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
     }
 
     .copy-text p {
-        font-size: 1rem;
+        /* 30% down from 0.95rem */
+        font-size: 0.665rem;
+        line-height: 1.65;
+    }
+
+    .hero-arrow { width: 46px; }
+
+    .hero-arrow::before { width: 170px; }
+
+    .how-inner {
+        justify-content: flex-start;
+        padding: 6rem 3rem 3rem;
+    }
+
+    .how-title {
+        font-size: 2.2rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .how-cards {
+        grid-template-columns: 1fr;
+        margin-bottom: 2rem;
+    }
+
+    .how-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        padding: 1.25rem 1.25rem 1.5rem;
+    }
+
+    .how-card:last-child {
+        border-bottom: none;
+    }
+
+    .how-price-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .how-price {
+        font-size: 2.4rem;
+    }
+
+    .direction-bar {
+        padding: 0.9rem 1.5rem;
+    }
+
+    .direction-status {
+        gap: 1rem;
+    }
+
+    .direction-status,
+    .direction-next,
+    .direction-hint {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+    }
+
+    .direction-hint {
+        white-space: normal;
+        max-width: 42%;
     }
 
     .filter-section {
-        padding: 0 1.5rem 2rem;
+        margin-top: 0;
+        padding: 1.5rem 1.5rem;
     }
 
     .portfolio-grid-container {
         padding: 0 1.5rem 4rem;
     }
 
-    #gallery-section {
-        padding: 6rem 1.5rem 3rem;
-    }
-
     .masonry-grid {
         gap: 1.5rem;
-    }
-
-    .masonry-column {
-        margin: 0;
     }
 
     .masonry-item {
         margin-bottom: 1.5rem;
     }
-
-    .section-container {
-        padding: 6rem 1.5rem 3rem;
-    }
-
-    .section-title {
-        font-size: 2rem;
-    }
-
-    .social-icons {
-        justify-content: flex-start;
-    }
 }
 
+/* ===== Responsive — Phone ===== */
 @media (max-width: 480px) {
-    .enter-text {
-        font-size: 1.5rem;
-    }
-
     .main-title {
-        font-size: 2rem;
+        font-size: 3rem;
     }
 
-    .main-subtitle {
-        font-size: 1rem;
+    .hero-client-logo {
+        max-width: 80vw;
     }
 
     .copy-section {
-        transform: translateY(-5rem);
-        padding: 1.5rem 1rem;
+        padding: 0 1rem 2rem;
+    }
+
+    .direction-bar {
+        padding: 0.8rem 1rem;
+    }
+
+    .direction-current {
+        display: none;
+    }
+
+    /* no room for it beside the counter and the next-card button */
+    .direction-hint {
+        display: none;
+    }
+
+    .how-inner {
+        padding: 5.5rem 1rem 2.5rem;
     }
 
     .filter-section {
-        padding: 0 1rem 2rem;
+        padding: 1.25rem 1rem;
     }
 
     .portfolio-grid-container {
         padding: 0 1rem 3rem;
-    }
-
-    #gallery-section {
-        padding: 6rem 1rem 2rem;
     }
 
     .masonry-grid {
@@ -731,11 +1280,17 @@ body.reloading .nav {
         margin-bottom: 1rem;
     }
 
-    .nav-icon svg {
-        width: 20px;
-        height: 20px;
+    .contact-columns {
+        flex-direction: column;
+        gap: 2rem;
     }
 
+    .contact-col-divider {
+        width: 60px;
+        height: 1px;
+    }
+
+    .contact-book-btn,
     .contact-email {
         font-size: 1.5rem;
     }
@@ -746,12 +1301,202 @@ body.reloading .nav {
     display: none !important;
 }
 
-/* ===== Loading State ===== */
-.loading {
+/* ===== Film lightbox =====
+   Ported from the films page, so a hero film opens exactly the way a film opens
+   there. Unlike the grid lightbox below this one works at every width. */
+#film-lb {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 1.2rem;
-    color: #666;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+#film-lb.open {
+    opacity: 1;
+    pointer-events: all;
+}
+
+#film-panel {
+    position: relative;
+    width: min(960px, 94vw);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
+    transform: scale(0.93) translateY(18px);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#film-lb.open #film-panel {
+    transform: scale(1) translateY(0);
+}
+
+#film-video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+#film-panel.square {
+    width: min(600px, 94vw);
+}
+
+#film-panel.square #film-video {
+    aspect-ratio: 1 / 1;
+}
+
+#film-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 10001;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.7);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+    font-family: 'Roboto Mono', monospace;
+}
+
+#film-close:hover {
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+}
+
+/* the page itself blurs behind the overlay, as on the films page */
+#home-page.lb-open {
+    filter: blur(6px);
+    transition: filter 0.35s ease;
+}
+
+/* ===== Lightbox (desktop only) ===== */
+@media (min-width: 769px) {
+    #lb {
+        position: fixed;
+        inset: 0;
+        z-index: 5000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(10, 10, 10, 0.72);
+        backdrop-filter: blur(22px) saturate(130%);
+        -webkit-backdrop-filter: blur(22px) saturate(130%);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+        cursor: pointer;
+    }
+
+    #lb.open {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    #lb img,
+    #lb video {
+        max-height: 65vh;
+        max-width: 88vw;
+        width: auto;
+        height: auto;
+        display: block;
+        border-radius: 6px;
+        object-fit: contain;
+        pointer-events: none;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform: scale(0.96);
+    }
+
+    #lb.open img,
+    #lb.open video {
+        transform: scale(1);
+    }
+
+    #lb img { display: none; }
+    #lb video { display: none; }
+    #lb img.lb-active { display: block; }
+    #lb video.lb-active { display: block; }
+}
+
+/* ===== Server rendered client index ===== */
+/* The filter row's text stand-in: present in the HTML, swapped for the logo
+   marquee by createFilterButtons() as soon as script.js runs. */
+.filter-fallback {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 1.6rem;
+    padding: 0 2rem;
+}
+
+.filter-fallback-item {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    text-decoration: none;
+}
+
+.client-index {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0 6rem 4rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.client-index-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.6rem 1.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.client-index-label {
+    color: rgba(255, 255, 255, 0.35);
+    min-width: 7rem;
+}
+
+.client-index-study {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 2px;
+}
+
+.client-index-list {
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 0.12em;
+    max-width: 70ch;
+    line-height: 1.9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .client-index-study:hover { color: #fff; border-bottom-color: rgba(255, 255, 255, 0.6); }
+    .filter-fallback-item:hover { color: #fff; }
+}
+
+@media (max-width: 768px) {
+    .client-index { padding: 0 1.5rem 3rem; }
+    .client-index-label { min-width: 0; width: 100%; }
 }

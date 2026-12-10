@@ -1,7 +1,9 @@
 {
   "name": "lightwork",
+  "main": "./deploy/worker.js",
   "compatibility_date": "2026-01-19",
   "assets": {
-    "directory": "./"
+    "directory": "./deploy",
+    "binding": "ASSETS"
   }
 }

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Films | Light Work</title>
+  <meta name="description" content="Full-length project films by Light Work, the independent design studio of Nathan Giordano, Chattanooga TN.">
+  <link rel="canonical" href="https://lightwork.art/films">
+  <link rel="icon" type="image/png" href="favicon4.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=128">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      width: 100%;
+      font-family: 'Roboto Mono', monospace;
+      background-color: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ── Page ── */
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px 64px 100px;
+      transition: filter 0.4s ease;
+    }
+    .page.lb-open { filter: blur(6px); }
+
+    /* ── Header ── */
+    .work-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 48px;
+    }
+
+    /* ── Grid ── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    /* ── Card ── */
+    .work-card {
+      cursor: pointer;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: #1a1a1a;
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1),
+                  border-color 0.2s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(255,255,255,0.14);
+    }
+
+    .work-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-thumb-name {
+      font-size: clamp(22px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: rgba(255,255,255,0.07);
+      text-align: center;
+      padding: 0 16px;
+      line-height: 1.1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .work-thumb-play {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    }
+    .work-thumb-play svg {
+      width: 14px;
+      height: 14px;
+      color: rgba(255,255,255,0.5);
+      margin-left: 2px;
+    }
+    .work-card:hover .work-thumb-play {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.35);
+      transform: scale(1.08);
+    }
+    .work-card:hover .work-thumb-play svg { color: rgba(255,255,255,0.9); }
+
+    .work-info {
+      padding: 14px 18px 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .work-info-name {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.04em;
+    }
+    .work-info-sub {
+      font-size: 10px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 3px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ── Lightbox overlay ── */
+    #lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+    #lb-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ── Lightbox panel ── */
+    #lb-panel {
+      position: relative;
+      width: min(960px, 94vw);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+      transform: scale(0.93) translateY(18px);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    #lb-overlay.open #lb-panel {
+      transform: scale(1) translateY(0);
+    }
+
+    #lb-video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    #lb-panel.square {
+      width: min(600px, 94vw);
+    }
+    #lb-panel.square #lb-video {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* ── Close button ── */
+    #lb-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10001;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+      font-family: 'Roboto Mono', monospace;
+    }
+    #lb-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
+
+    /* ── Mobile ── */
+    @media (max-width: 900px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 100px 20px 80px; }
+      .work-grid { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-overlay"><img class="loading-gif" alt=""></div>
+  <script>
+    const gifs = ['four-circle-circle.gif','optical-circle.gif','super-circles.gif','two-circle-circle.gif'];
+    document.querySelector('.loading-gif').src = gifs[Math.floor(Math.random() * gifs.length)];
+    window.addEventListener('load', function() {
+      setTimeout(function() { document.querySelector('.transition-overlay').classList.add('loaded'); }, 100);
+    });
+  </script>
+  <script>window.NAV_CONFIG = { variant: 'inner', active: 'films', theme: 'dark' };</script>
+    <!-- nav: server rendered; nav.js binds to this instead of injecting -->
+    <nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="index.html" style="display:flex;align-items:center;"><img src="Light-Work-Logo-Vector.svg" alt="Light Work design studio, Nathan Giordano" style="height:38px;width:auto;transition:opacity 0.3s ease;"></a></div><div class="nav-divider"></div><div class="nav-desktop"><a class="nav-icon nav-word" href="index.html" aria-label="Grid">grid</a><a class="nav-icon nav-word active" href="films.html" aria-label="Films">films</a><a class="nav-icon nav-word" href="case-studies.html" aria-label="Case studies">case studies</a><a class="nav-icon nav-word" href="about.html" aria-label="About">about</a><button class="nav-icon nav-word" id="nav-contact-btn" aria-label="Contact">contact</button></div><div class="nav-mobile"><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav><div class="mobile-menu hidden" id="mobile-menu"><a class="mobile-menu-item" href="index.html">grid</a><a class="mobile-menu-item" href="films.html">films</a><a class="mobile-menu-item" href="case-studies.html">case studies</a><a class="mobile-menu-item" href="about.html">about</a><button class="mobile-menu-item" id="nav-mobile-contact-btn">contact</button></div><div class="contact-overlay hidden" id="contact-overlay" style="background:#181818;backdrop-filter:none;-webkit-backdrop-filter:none;"><div class="contact-columns"><div class="contact-col"><a href="call.html" class="contact-book-btn">Book a Call</a></div><div class="contact-col-divider"></div><div class="contact-col"><a href="mailto:nate@lightwork.art" class="contact-email">nate@lightwork.art</a></div></div></div>
+  <script src="nav.js"></script>
+
+
+  <div class="page" id="work-page">
+    <p class="work-label">Work</p>
+    <div class="work-grid" id="work-grid"></div>
+  </div>
+
+  <!-- ── LIGHTBOX ── -->
+  <div id="lb-overlay" onclick="if(event.target===this)closeLB()">
+    <div id="lb-panel">
+      <button id="lb-close" onclick="closeLB()">✕</button>
+      <video id="lb-video" controls preload="none"></video>
+    </div>
+  </div>
+
+  <script>
+  var CLIPS = [
+    { name: 'Light Work',   sub: 'Reel',           bg: '#111111', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/light-work-reel-2024.mp4', thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/light-work-reel.png' },
+    { name: 'Liberate', sub: 'Intro Video', bg: '#15160a', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Liberate/Liberate-Hero.mp4', thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Liberate-Intro.png' },
+    { name: 'Magic Eden',   sub: 'Runes',          bg: '#0d0418', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Magic-Eden-Runes-Launch.mp4',        thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Magic-Eden-Runes.png' },
+    { name: 'Magic Eden',   sub: 'Season 3',       bg: '#0d0418', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Magic-Eden-Season-3.mp4',            thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Magic-Eden-Season-3.png' },
+    { name: 'Magic Eden',   sub: 'Season 4',       bg: '#0d0418', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Magic-Eden-Season-4.mp4',            thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Magic-Eden-Season-4.png' },
+    { name: 'Magic Eden',   sub: 'Wallet',         bg: '#0d0418', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Magic-Eden-Wallet.mp4',              thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Magic-Eden-Wallet.png' },
+    { name: 'Mango',        sub: 'Rewards',        bg: '#0a1a0a', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Mango-Rewards-Launch.mp4',           thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Mango-Rewards.png' },
+    { name: 'Metaplex',     sub: 'App',            bg: '#0a0a18', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Metaplex-App-Launch-Video-3.mp4',    thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Metaplex-App-Launch.png' },
+    { name: 'Metaplex', sub: 'Vantage', bg: '#0a0a18', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Vantage-Launch.mp4', thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Metaplex-Vantage.png' },
+    { name: 'Silicon Mania',sub: 'Intro',          bg: '#1a1400', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Silicon-Mania-Intro.mp4',            thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Silicon-Mania-Intro.png' },
+    { name: 'Windfal', sub: 'Launch', bg: '#141820', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Windfal/Windfal-Launch-web.mp4', thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Windfal-Launch.png' },
+    { name: 'Zo',           sub: 'Computer',       bg: '#0e1a2e', file: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Zo-Launch.mp4',                      thumb: 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Full-Length/Thumbnails/Zo.png', square: true },
+  ];
+
+  var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>';
+
+  var grid = document.getElementById('work-grid');
+  CLIPS.forEach(function(clip, i) {
+    var card = document.createElement('div');
+    card.className = 'work-card';
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Play ' + clip.name + ', ' + clip.sub);
+    card.innerHTML =
+      '<div class="work-thumb" style="background:' + clip.bg + ';">' +
+        (clip.thumb ? '<img src="' + clip.thumb + '" alt="' + clip.name + ', ' + clip.sub + '" loading="lazy">' : '') +
+        (clip.thumb ? '' : '<span class="work-thumb-name">' + clip.name + '</span>') +
+        '<div class="work-thumb-play">' + PLAY_ICON + '</div>' +
+      '</div>' +
+      '<div class="work-info">' +
+        '<p class="work-info-name">' + clip.name + '</p>' +
+        '<p class="work-info-sub">' + clip.sub + '</p>' +
+      '</div>';
+    card.addEventListener('click', function() { openLB(i); });
+    grid.appendChild(card);
+  });
+
+  var lbOverlay = document.getElementById('lb-overlay');
+  var lbVideo   = document.getElementById('lb-video');
+  var lbPage    = document.getElementById('work-page');
+
+  function openLB(i) {
+    var clip = CLIPS[i];
+    lbVideo.src = clip.file;
+    document.getElementById('lb-panel').classList.toggle('square', !!clip.square);
+    lbOverlay.classList.add('open');
+    lbPage.classList.add('lb-open');
+    document.body.style.overflow = 'hidden';
+    lbVideo.play();
+  }
+
+  function closeLB() {
+    lbOverlay.classList.remove('open');
+    lbPage.classList.remove('lb-open');
+    document.body.style.overflow = '';
+    lbVideo.pause();
+    lbVideo.src = '';
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLB();
+  });
+  </script>
+</body>
+</html>
