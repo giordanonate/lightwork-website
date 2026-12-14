@@ -366,6 +366,8 @@ function parseMediaItem(item) {
     if (path.startsWith('Selected-Work/')) return null;
     if (path.startsWith('keyframe/')) return null;
     if (path.startsWith('Hero/')) return null;
+    // case study material lives beside the grid work but stays out of the grid
+    if (path.includes('/Sketches for Case Study/')) return null;
 
     const parts = path.split('/');
     if (parts.length < 2) return null;
