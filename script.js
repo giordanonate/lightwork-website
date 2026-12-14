@@ -380,7 +380,7 @@ function parseMediaItem(item) {
     return {
         type: isVideo ? 'video' : 'image',
         src: path,
-        alt: `Light Work ${category}, ${nameWithoutExt.replace(/[-_]/g, ' ')} | Visual design by Nathan Giordano, Chattanooga TN`,
+        alt: `Light Work ${category}, ${nameWithoutExt.replace(/[-_]/g, ' ')} | Visual design by Nate Giordano, Chattanooga TN`,
         category,
         url,
         width,
@@ -514,7 +514,7 @@ const CLIENT_HERO = {
         desktop: R2_BASE_URL + "/hero-video-3-web.mp4",
         mobile:  R2_BASE_URL + "/hero-video-mobile-2-web.mp4",
         poster:  R2_BASE_URL + "/Hero/Light%20Work/Light-Work-Poster.jpg",
-        copy: "The studio’s own work. Started in 2021 with a logo and slowly became an actual thing. Experiments, tests, and pieces that developed the Light Work core language."
+        copy: "The studio’s own work. Started in 2020 with a logo and slowly became an actual thing. Experiments, tests, and pieces that developed the Light Work core language."
     },
     "company": {
         // Homepage loop is the 14s teaser; the case study carries the full film.
