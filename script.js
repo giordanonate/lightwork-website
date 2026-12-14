@@ -514,6 +514,14 @@ const CLIENT_HERO = {
         poster:  R2_BASE_URL + "/Hero/Light%20Work/Light-Work-Poster.jpg",
         copy: "The studio’s own work. Started in 2021 with a logo and slowly became an actual thing. Experiments, tests, and pieces that developed the Light Work core language."
     },
+    "company": {
+        // Homepage loop is the 14s teaser; the case study carries the full film.
+        desktop: R2_BASE_URL + "/Hero/Company/Company-Teaser.mp4",
+        mobile:  R2_BASE_URL + "/Hero/Company/Company-Teaser.mp4",
+        poster:  R2_BASE_URL + "/Hero/Company/Company-Poster.jpg",
+        link: { label: "Read the case study", href: "/case-studies/company" },
+        copy: "The studio’s first generative short film, made for the Higgsfield RUN:TIME hackathon. One person, six days, forty-seven shots."
+    },
     "the-mossy-kingdom": {
         // MK-Hero.mp4 is a web cut of Something-New.mp4: the first 43.9s, ending on
         // a shot change so the loop restarts cleanly, 1080p at 2.8 Mbps. The 4K
@@ -546,7 +554,8 @@ const CLIENT_ORDER = [
     "thunk",
     "g-money",
     "light-work",
-    "the-mossy-kingdom"
+    "the-mossy-kingdom",
+    "company"
 ];
 
 // Single source of truth for which clients appear and in what order, so the hero
