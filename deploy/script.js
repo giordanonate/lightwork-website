@@ -625,7 +625,10 @@ const LOGO_SCALE = {
     "liberate": 0.75,
     // 10.4:1, the widest mark on the site. It bottoms out on the height floor
     // below, so the ratio rule alone cannot bring it down far enough.
-    "metaplex": 0.675
+    "metaplex": 0.675,
+    // 6.67:1, wide enough to bottom out on the 44px floor above, which left it
+    // rendering half again as tall as the other wide wordmarks beside it.
+    "company": 0.6
 };
 
 function sizeCloudLogo(img) {
