@@ -93,6 +93,8 @@ a{color:inherit}
    rather than stretching two figures across the full band */
 .figures-2{grid-template-columns:repeat(2,minmax(0,1fr)) 1fr}
 .figures-1{grid-template-columns:minmax(0,1fr) 2fr}
+/* the longer studies run two rows of three */
+.figures-6{row-gap:56px}
 .figure .value{
   font-family:var(--display);font-weight:400;
   font-size:clamp(34px,4vw,56px);line-height:1;margin-bottom:14px;
