@@ -137,6 +137,11 @@
       color: rgba(255,255,255,0.55);
       margin-top: 4px;
     }
+    .svc-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 14px;
+    }
     .svc-items {
       display: flex;
       flex-direction: column;
@@ -408,7 +413,8 @@
         <span class="svc-copy">
           <span class="svc-num">01</span>
           <span class="svc-name">Entry</span>
-          <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span><span>Social series</span><span>Title sequences</span><span>Animated illustrations</span><span>Single key visuals</span></span>
+          <span class="svc-desc">One deliverable, made in a day.</span>
+          <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span><span>Social series</span><span>Title sequences</span><span>Animated illustrations</span><span>Mini brand kits</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
         <span class="svc-foot"><span><span class="svc-price">Starts at $500</span><span class="svc-terms">Begins with 24-hour turnarounds</span></span><span class="svc-go">Book &rarr;</span></span>
@@ -419,6 +425,7 @@
         <span class="svc-copy">
           <span class="svc-num">02</span>
           <span class="svc-name">Custom Project</span>
+          <span class="svc-desc">Something built: a system or a world.</span>
           <span class="svc-items"><span>Launch films</span><span>Brand identities</span><span>Brand packages</span><span>Motion systems</span><span>Tool kits</span><span>Web pages</span><span>Interactive web and 3D</span><span>Show and event packages</span><span>Characters</span><span>Short films</span><span>Series</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
@@ -430,6 +437,7 @@
         <span class="svc-copy">
           <span class="svc-num">03</span>
           <span class="svc-name">Ongoing</span>
+          <span class="svc-desc">Work that continues.</span>
           <span class="svc-items"><span>Art direction</span><span>Campaign rollouts</span><span>Content feeds</span><span>Social ads</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
@@ -455,19 +463,19 @@
 
     var FLOWS = {
       entry: {
-        title: 'Entry / From $500',
+        title: 'Entry / From $500 / One deliverable, made in a day',
         multi: false,
-        choices: [{ name: "Brand film", desc: "A short film about the brand, its world and its tone.", img: "brand-film" }, { name: "Ad", desc: "One spot for a product, launch or offer.", img: "ad" }, { name: "Moving logo stinger", desc: "Your logo animated for intros, outros and transitions.", img: "logo-stinger" }, { name: "Hero video", desc: "A looping video for the top of a website or landing page.", img: "hero-video" }, { name: "Social series", desc: "A set of short posts cut for vertical and square feeds.", img: "social-series" }, { name: "Title sequence", desc: "An opening title for a show, stream or event.", img: "title-sequence" }, { name: "Animated illustration", desc: "One illustration brought to life with motion.", img: "animated-illustration" }, { name: "Single key visual", desc: "One finished image for a launch, poster or campaign.", img: "key-visual" }],
+        choices: [{ name: "Brand film", desc: "A short film about the brand, its world and its tone.", img: "brand-film" }, { name: "Ad", desc: "One spot for a product, launch or offer.", img: "ad" }, { name: "Moving logo stinger", desc: "Your logo animated for intros, outros and transitions.", img: "logo-stinger" }, { name: "Hero video", desc: "A looping video for the top of a website or landing page.", img: "hero-video" }, { name: "Social series", desc: "Up to 10 images or motions made to post together, a mini campaign.", img: "social-series" }, { name: "Title sequence", desc: "An opening title for a show, stream or event.", img: "title-sequence" }, { name: "Animated illustration", desc: "One illustration brought to life with motion.", img: "animated-illustration" }, { name: "Mini brand kit", desc: "Logo, colors, fonts, key visuals and 2 motions.", img: "brand-kit" }],
         steps: ['Choose', 'Brief', 'Book and pay']
       },
       custom: {
-        title: 'Custom Project / From $2,000',
+        title: 'Custom Project / From $2,000 / A system or a world',
         multi: true,
         choices: [{ name: "Launch film", desc: "A full product launch film, from concept to final sound.", img: "launch-film" }, { name: "Brand identity", desc: "Logo, type, color and the rules that hold them together.", img: "brand-identity" }, { name: "Brand package", desc: "An identity plus the guide, templates and graphics to use it.", img: "brand-package" }, { name: "Motion system", desc: "How the brand moves, built so your team can reuse it.", img: "motion-system" }, { name: "Tool kit", desc: "Custom tools your team uses to make on-brand work.", img: "tool-kit" }, { name: "Web page", desc: "A designed and built page, from a landing page to a microsite.", img: "web-page" }, { name: "Interactive web and 3D", desc: "Explorable demos, mini games and 3D scenes in the browser.", img: "interactive" }, { name: "Show and event package", desc: "Visuals for shows, streams, booths and stages.", img: "show-event" }, { name: "Characters", desc: "Characters and collections, from first sketch to full cast.", img: "characters" }, { name: "Short film", desc: "A narrative or generative short film.", img: "short-film" }, { name: "Series", desc: "Recurring episodes set in one world.", img: "series" }, { name: "Something else", desc: "Describe it in the next step.", img: "custom-other" }],
         steps: ['Choose', 'Details', 'Send']
       },
       ongoing: {
-        title: 'Ongoing / From $1,500 a month',
+        title: 'Ongoing / From $1,500 a month / Work that continues',
         multi: true,
         choices: [{ name: "Art direction", desc: "A creative director on call for your team.", img: "art-direction" }, { name: "Campaign rollout", desc: "One launch carried across film, social and key visuals.", img: "campaign-rollout" }, { name: "Content feed", desc: "A steady flow of posts and clips on a set schedule.", img: "content-feed" }, { name: "Social ads", desc: "Ad creative made and refreshed for paid social.", img: "social-ads" }, { name: "Something else", desc: "Describe it in the next step.", img: "ongoing-other" }],
         steps: ['Choose', 'Details', 'Send']
