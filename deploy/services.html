@@ -256,6 +256,14 @@
     }
     .choice:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
     .choice.on { border-color: #ee1122; color: #fff; }
+    .choice-name { display: block; }
+    .choice-desc {
+      display: block;
+      margin-top: 6px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.45);
+    }
 
     /* Fields */
     .field { display: block; margin-bottom: 22px; }
@@ -360,7 +368,7 @@
         <span class="svc-copy">
           <span class="svc-num">01</span>
           <span class="svc-name">Entry</span>
-          <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span></span>
+          <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span><span>Social series</span><span>Title sequences</span><span>Animated illustrations</span><span>Single key visuals</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
         <span class="svc-foot"><span><span class="svc-price">Starts at $500</span><span class="svc-terms">Begins with 24-hour turnarounds</span></span><span class="svc-go">Book &rarr;</span></span>
@@ -371,7 +379,7 @@
         <span class="svc-copy">
           <span class="svc-num">02</span>
           <span class="svc-name">Custom Project</span>
-          <span class="svc-items"><span>Web pages</span><span>Tool kits</span><span>Brand packages</span></span>
+          <span class="svc-items"><span>Launch films</span><span>Brand identities</span><span>Brand packages</span><span>Motion systems</span><span>Tool kits</span><span>Web pages</span><span>Interactive web and 3D</span><span>Show and event packages</span><span>Characters</span><span>Short films</span><span>Series</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
         <span class="svc-foot"><span><span class="svc-price">Custom quote per project</span><span class="svc-terms">$2,000 minimum, custom timeline</span></span><span class="svc-go">Get a quote &rarr;</span></span>
@@ -382,7 +390,7 @@
         <span class="svc-copy">
           <span class="svc-num">03</span>
           <span class="svc-name">Ongoing</span>
-          <span class="svc-items"><span>Content feeds</span><span>Social ads</span></span>
+          <span class="svc-items"><span>Art direction</span><span>Campaign rollouts</span><span>Content feeds</span><span>Social ads</span></span>
         </span>
         <span class="svc-scrim-bottom"></span>
         <span class="svc-foot"><span><span class="svc-price">$1,500 entry</span><span class="svc-terms">Monthly</span></span><span class="svc-go">Inquire &rarr;</span></span>
@@ -408,19 +416,19 @@
       entry: {
         title: 'Entry / From $500',
         multi: false,
-        choices: ['Brand film', 'Ad', 'Moving logo stinger', 'Hero video'],
+        choices: [{ name: "Brand film", desc: "A short film about the brand, its world and its tone." }, { name: "Ad", desc: "One spot for a product, launch or offer." }, { name: "Moving logo stinger", desc: "Your logo animated for intros, outros and transitions." }, { name: "Hero video", desc: "A looping video for the top of a website or landing page." }, { name: "Social series", desc: "A set of short posts cut for vertical and square feeds." }, { name: "Title sequence", desc: "An opening title for a show, stream or event." }, { name: "Animated illustration", desc: "One illustration brought to life with motion." }, { name: "Single key visual", desc: "One finished image for a launch, poster or campaign." }],
         steps: ['Choose', 'Brief', 'Book and pay']
       },
       custom: {
         title: 'Custom Project / From $2,000',
         multi: true,
-        choices: ['Web page', 'Tool kit', 'Brand package', 'Something else'],
+        choices: [{ name: "Launch film", desc: "A full product launch film, from concept to final sound." }, { name: "Brand identity", desc: "Logo, type, color and the rules that hold them together." }, { name: "Brand package", desc: "An identity plus the guide, templates and graphics to use it." }, { name: "Motion system", desc: "How the brand moves, built so your team can reuse it." }, { name: "Tool kit", desc: "Custom tools your team uses to make on-brand work." }, { name: "Web page", desc: "A designed and built page, from a landing page to a microsite." }, { name: "Interactive web and 3D", desc: "Explorable demos, mini games and 3D scenes in the browser." }, { name: "Show and event package", desc: "Visuals for shows, streams, booths and stages." }, { name: "Characters", desc: "Characters and collections, from first sketch to full cast." }, { name: "Short film", desc: "A narrative or generative short film." }, { name: "Series", desc: "Recurring episodes set in one world." }, { name: "Something else", desc: "Describe it in the next step." }],
         steps: ['Choose', 'Details', 'Send']
       },
       ongoing: {
         title: 'Ongoing / From $1,500 a month',
         multi: true,
-        choices: ['Content feed', 'Social ads', 'Something else'],
+        choices: [{ name: "Art direction", desc: "A creative director on call for your team." }, { name: "Campaign rollout", desc: "One launch carried across film, social and key visuals." }, { name: "Content feed", desc: "A steady flow of posts and clips on a set schedule." }, { name: "Social ads", desc: "Ad creative made and refreshed for paid social." }, { name: "Something else", desc: "Describe it in the next step." }],
         steps: ['Choose', 'Details', 'Send']
       }
     };
@@ -491,7 +499,8 @@
 
     function viewChoose(f, s) {
       return '<div class="choices">' + f.choices.map(function (c) {
-        return '<button type="button" class="choice' + (s.picked.indexOf(c) > -1 ? ' on' : '') + '" data-choice="' + esc(c) + '">' + esc(c) + '</button>';
+        return '<button type="button" class="choice' + (s.picked.indexOf(c.name) > -1 ? ' on' : '') + '" data-choice="' + esc(c.name) + '">' +
+          '<span class="choice-name">' + esc(c.name) + '</span><span class="choice-desc">' + esc(c.desc) + '</span></button>';
       }).join('') + '</div>' +
       '<div class="lb-actions"><span class="lb-note">' + (f.multi ? 'Choose any that apply.' : 'Choose one.') + '</span>' +
       '<button type="button" class="lb-btn" data-step="1"' + (s.picked.length ? '' : ' disabled') + '>Next</button></div>';
