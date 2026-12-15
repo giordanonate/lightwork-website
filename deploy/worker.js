@@ -45,7 +45,7 @@ async function handleInquiry(request, env) {
   const clip = (v, n) => String(v || '').slice(0, n);
   if (!form.name || !/@/.test(form.email || '') || !form.brief) return new Response('Missing fields', { status: 400 });
 
-  const labels = { entry: 'ENTRY $500 brief', custom: 'CUSTOM quote request', ongoing: 'ONGOING inquiry' };
+  const labels = { entry: '$500 MENU brief', custom: 'CUSTOM PROJECT quote request', monthly: 'MONTHLY SUPPORT inquiry', ongoing: 'ONGOING inquiry' };
   const text = [
     labels[data.type] || 'Inquiry',
     'Choice: ' + clip((data.picked || []).join(', '), 200),
