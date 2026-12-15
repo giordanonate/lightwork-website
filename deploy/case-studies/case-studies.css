@@ -5,14 +5,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --ink:#181818;
-  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --display:"Bright",Georgia,"Times New Roman",serif;
+  --mono:"DM Sans",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
   --line:rgba(255,255,255,.08);
   --muted:rgba(255,255,255,.45);
   --body:rgba(255,255,255,.76);
 }
 @font-face{
-  font-family:"Bright";
+  font-family:'Bright-retired';
   src:url("/bright_ds_otf.otf") format("opentype");
   font-weight:normal;font-display:swap;
 }

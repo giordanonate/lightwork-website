@@ -1,6 +1,6 @@
 /* ===== Font Imports ===== */
 @font-face {
-    font-family: 'Bright';
+    font-family: 'Bright-retired';
     src: url('bright_ds_otf.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
@@ -8,7 +8,7 @@
 }
 
 @font-face {
-    font-family: 'Bright';
+    font-family: 'Bright-retired';
     src: url('bright_ds_italic_ds_ttf.otf') format('opentype');
     font-weight: normal;
     font-style: italic;
@@ -25,7 +25,7 @@
 body, html {
     height: 100%;
     width: 100%;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     scroll-behavior: smooth;
     overflow-x: hidden;
     background-color: #181818;
@@ -148,7 +148,7 @@ body, html {
     width: auto;
     height: 38px;
     padding: 0 0.75rem;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     /* caps, to sit like the company wordmarks in the bar below */
@@ -237,7 +237,7 @@ body, html {
     background: none;
     border: none;
     padding: 1rem;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.9rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -496,7 +496,7 @@ body, html {
 .hero-arrow-glyph {
     position: relative;
     z-index: 1;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 1rem;
     line-height: 1;
     color: rgba(255, 255, 255, 0.5);
@@ -531,7 +531,7 @@ body, html {
 }
 
 .main-title {
-    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace;
     font-size: 5.2rem;
     font-weight: normal;
     line-height: 0.85;
@@ -591,7 +591,7 @@ body, html {
 }
 
 .how-title {
-    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace;
     font-size: 3.6rem;
     font-weight: normal;
     line-height: 1.05;
@@ -624,7 +624,7 @@ body, html {
 }
 
 .how-card-title {
-    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace;
     font-size: 2.4rem;
     font-weight: normal;
     line-height: 1;
@@ -646,7 +646,7 @@ body, html {
 }
 
 .how-price {
-    font-family: 'Bright', 'Roboto Mono', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace;
     font-size: 3.4rem;
     font-weight: normal;
     line-height: 1;
@@ -705,7 +705,7 @@ body, html {
     border: none;
     padding: 0;
     cursor: pointer;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -724,7 +724,7 @@ body, html {
     background: none;
     border: none;
     cursor: pointer;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.7rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -795,7 +795,7 @@ body, html {
     -webkit-backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.66rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -862,7 +862,7 @@ body, html {
     border: none;
     color: #fff;
     padding: 1rem;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.95rem;
     cursor: pointer;
     border-radius: 50px;
@@ -980,7 +980,7 @@ body, html {
 
 .media-info p {
     color: #fff;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 0.85rem;
     margin: 0.2rem 0;
     line-height: 1.2;
@@ -1054,7 +1054,7 @@ body, html {
 }
 
 .contact-book-btn {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 2.5rem;
     font-weight: 400;
     color: #fff;
@@ -1067,7 +1067,7 @@ body, html {
 }
 
 .contact-email {
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
     font-size: 2.5rem;
     font-weight: 400;
     color: #fff;
@@ -1372,7 +1372,7 @@ body, html {
     align-items: center;
     justify-content: center;
     transition: background 0.15s, color 0.15s;
-    font-family: 'Roboto Mono', monospace;
+    font-family: 'DM Sans', monospace;
 }
 
 #film-close:hover {
