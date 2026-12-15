@@ -330,15 +330,25 @@
       padding: 24px 0 8px;
     }
 
+    /* Mobile: full-bleed boxes that grow with their list, so nothing overlaps */
     @media (max-width: 900px) {
+      .page { padding: 110px 0 6rem; }
+      .work-label { padding: 0 24px; margin-bottom: 32px; }
       .svc-grid { grid-template-columns: 1fr; aspect-ratio: auto; }
+      .svc-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: auto;
+        min-height: 100vw;
+        border-left: none;
+        border-right: none;
+      }
       .svc-card + .svc-card { margin-left: 0; margin-top: -1px; }
-      .svc-card { aspect-ratio: 1 / 1; }
-      .svc-copy { top: 28px; left: 24px; right: 24px; }
-      .svc-foot { left: 24px; right: 24px; bottom: 24px; }
+      .svc-copy { position: relative; top: auto; left: auto; right: auto; padding: 28px 24px 0; }
+      .svc-foot { position: relative; left: auto; right: auto; bottom: auto; padding: 40px 24px 24px; }
     }
     @media (max-width: 560px) {
-      .page { padding: 100px 20px 80px; }
       #lb-panel { padding: 24px 20px; }
       .choices { grid-template-columns: 1fr; }
       .lb-steps { gap: 16px; }
