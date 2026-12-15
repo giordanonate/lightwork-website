@@ -1,6 +1,6 @@
 /* ===== Font Imports ===== */
 @font-face {
-    font-family: 'Bright-retired';
+    font-family: 'Bright';
     src: url('bright_ds_otf.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
@@ -8,7 +8,7 @@
 }
 
 @font-face {
-    font-family: 'Bright-retired';
+    font-family: 'Bright';
     src: url('bright_ds_italic_ds_ttf.otf') format('opentype');
     font-weight: normal;
     font-style: italic;
