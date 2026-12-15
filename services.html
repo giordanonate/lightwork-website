@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Services | Light Work</title>
+  <meta name="description" content="Book a $500 entry project, or ask for a quote on custom and ongoing work from Light Work.">
+  <!-- Not in the nav yet. Remove noindex when the page is linked. -->
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://lightwork.art/services">
+  <link rel="icon" type="image/png" href="favicon4.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=128">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      width: 100%;
+      font-family: 'Roboto Mono', monospace;
+      background-color: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 140px 64px 100px;
+      transition: filter 0.4s ease;
+    }
+    .page.lb-open { filter: blur(6px); }
+
+    .work-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 48px;
+    }
+
+    /* ── Columns ── */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .svc-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: #1a1a1a;
+      padding: 28px 24px 24px;
+      min-height: 340px;
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s ease;
+    }
+    .svc-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(255,255,255,0.14);
+    }
+    .svc-num {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.3);
+    }
+    .svc-name {
+      font-size: clamp(22px, 2.4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin-top: 18px;
+    }
+    .svc-price {
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ee1122;
+      margin-top: 8px;
+    }
+    .svc-items {
+      list-style: none;
+      margin-top: 32px;
+      font-size: 12px;
+      line-height: 2;
+      color: rgba(255,255,255,0.6);
+    }
+    .svc-go {
+      margin-top: auto;
+      padding-top: 32px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+    }
+    .svc-card:hover .svc-go { color: #fff; }
+
+    /* ── Lightbox ── */
+    #lb-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(20px) saturate(120%);
+      -webkit-backdrop-filter: blur(20px) saturate(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+    }
+    #lb-overlay.open { opacity: 1; pointer-events: all; }
+
+    #lb-panel {
+      position: relative;
+      width: min(720px, 94vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      background: #181818;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06);
+      padding: 28px 32px 32px;
+      transform: scale(0.93) translateY(18px);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    #lb-overlay.open #lb-panel { transform: scale(1) translateY(0); }
+
+    #lb-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'Roboto Mono', monospace;
+      transition: background 0.15s, color 0.15s;
+    }
+    #lb-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
+
+    .lb-title {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* Step tabs: any step can be opened directly */
+    .lb-steps {
+      display: flex;
+      gap: 24px;
+      margin: 20px 40px 32px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .lb-step {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.35);
+      padding: 0 0 12px;
+      margin-bottom: -1px;
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+    }
+    .lb-step:hover { color: rgba(255,255,255,0.7); }
+    .lb-step.on { color: #fff; border-bottom-color: #ee1122; }
+    .lb-step.done::after { content: ' ✓'; color: rgba(255,255,255,0.5); }
+
+    .lb-view { display: none; }
+    .lb-view.on { display: block; }
+
+    /* Choices */
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .choice {
+      font-family: inherit;
+      font-size: 13px;
+      text-align: left;
+      color: rgba(255,255,255,0.75);
+      background: #1f1f1f;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .choice:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
+    .choice.on { border-color: #ee1122; color: #fff; }
+
+    /* Fields */
+    .field { display: block; margin-bottom: 22px; }
+    .field span {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 8px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: #fff;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding: 6px 0 10px;
+      outline: none;
+      resize: vertical;
+    }
+    .field input:focus, .field textarea:focus { border-bottom-color: #ee1122; }
+    .field textarea { min-height: 96px; }
+    .hp { position: absolute; left: -9999px; }
+
+    .lb-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .lb-note { font-size: 11px; color: rgba(255,255,255,0.4); }
+    .lb-note.err { color: #ee1122; }
+    .lb-btn {
+      font-family: inherit;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #ee1122;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 22px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .lb-btn:hover { opacity: 0.8; }
+    .lb-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .cal-frame {
+      width: 100%;
+      height: 640px;
+      border: none;
+      border-radius: 10px;
+      background: #111;
+    }
+    .sent {
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.8);
+      padding: 24px 0 8px;
+    }
+
+    @media (max-width: 900px) {
+      .svc-grid { grid-template-columns: 1fr; }
+      .svc-card { min-height: 0; }
+    }
+    @media (max-width: 560px) {
+      .page { padding: 100px 20px 80px; }
+      #lb-panel { padding: 24px 20px; }
+      .choices { grid-template-columns: 1fr; }
+      .lb-steps { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="transition-overlay"><img class="loading-gif" alt=""></div>
+  <script>
+    const gifs = ['four-circle-circle.gif','optical-circle.gif','super-circles.gif','two-circle-circle.gif'];
+    document.querySelector('.loading-gif').src = gifs[Math.floor(Math.random() * gifs.length)];
+    window.addEventListener('load', function() {
+      setTimeout(function() { document.querySelector('.transition-overlay').classList.add('loaded'); }, 100);
+    });
+  </script>
+  <script>window.NAV_CONFIG = { variant: 'inner', theme: 'dark' };</script>
+    <!-- nav: server rendered; nav.js binds to this instead of injecting -->
+    <nav class="nav"><div class="nav-container"><div class="nav-logo"><a href="index.html" style="display:flex;align-items:center;"><img src="Light-Work-Logo-Vector.svg" alt="Light Work design studio, Nate Giordano" style="height:38px;width:auto;transition:opacity 0.3s ease;"></a></div><div class="nav-divider"></div><div class="nav-desktop"><a class="nav-icon nav-word" href="index.html" aria-label="Grid">grid</a><a class="nav-icon nav-word" href="films.html" aria-label="Films">films</a><a class="nav-icon nav-word" href="case-studies.html" aria-label="Case studies">case studies</a><a class="nav-icon nav-word" href="about.html" aria-label="About">about</a><button class="nav-icon nav-word" id="nav-contact-btn" aria-label="Contact">contact</button></div><div class="nav-mobile"><button class="hamburger" id="hamburger"><span></span><span></span><span></span></button></div></div></nav><div class="mobile-menu hidden" id="mobile-menu"><a class="mobile-menu-item" href="index.html">grid</a><a class="mobile-menu-item" href="films.html">films</a><a class="mobile-menu-item" href="case-studies.html">case studies</a><a class="mobile-menu-item" href="about.html">about</a><button class="mobile-menu-item" id="nav-mobile-contact-btn">contact</button></div><div class="contact-overlay hidden" id="contact-overlay" style="background:#181818;backdrop-filter:none;-webkit-backdrop-filter:none;"><div class="contact-columns"><div class="contact-col"><a href="call.html" class="contact-book-btn">Book a Call</a></div><div class="contact-col-divider"></div><div class="contact-col"><a href="mailto:nate@lightwork.art" class="contact-email">nate@lightwork.art</a></div></div></div>
+  <script src="nav.js"></script>
+
+  <div class="page" id="svc-page">
+    <h1 class="work-label">Services</h1>
+    <div class="svc-grid">
+      <button class="svc-card" type="button" data-open="entry">
+        <span class="svc-num">01</span>
+        <span class="svc-name">Entry</span>
+        <span class="svc-price">$500</span>
+        <ul class="svc-items"><li>Brand films</li><li>Ads</li><li>Moving logo stingers</li><li>Hero videos</li></ul>
+        <span class="svc-go">Book &rarr;</span>
+      </button>
+      <button class="svc-card" type="button" data-open="custom">
+        <span class="svc-num">02</span>
+        <span class="svc-name">Custom Project</span>
+        <span class="svc-price">Custom quote</span>
+        <ul class="svc-items"><li>Web pages</li><li>Tool kits</li><li>Brand packages</li></ul>
+        <span class="svc-go">Get a quote &rarr;</span>
+      </button>
+      <button class="svc-card" type="button" data-open="ongoing">
+        <span class="svc-num">03</span>
+        <span class="svc-name">Ongoing</span>
+        <span class="svc-price">Inquiry</span>
+        <ul class="svc-items"><li>Content feeds</li><li>Social ads</li></ul>
+        <span class="svc-go">Inquire &rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="lb-overlay">
+    <div id="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+      <button id="lb-close" type="button" aria-label="Close">&#x2715;</button>
+      <p class="lb-title" id="lb-title"></p>
+      <div class="lb-steps" id="lb-steps"></div>
+      <div id="lb-body"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    // Cal.com event for the $500 entry booking (takes the date and the payment).
+    var CAL_ENTRY = 'https://cal.com/light-work/day';
+
+    var FLOWS = {
+      entry: {
+        title: 'Entry / $500',
+        multi: false,
+        choices: ['Brand film', 'Ad', 'Moving logo stinger', 'Hero video'],
+        steps: ['Choose', 'Brief', 'Book and pay']
+      },
+      custom: {
+        title: 'Custom Project / Quote',
+        multi: true,
+        choices: ['Web page', 'Tool kit', 'Brand package', 'Something else'],
+        steps: ['Choose', 'Details', 'Send']
+      },
+      ongoing: {
+        title: 'Ongoing / Inquiry',
+        multi: true,
+        choices: ['Content feed', 'Social ads', 'Something else'],
+        steps: ['Choose', 'Details', 'Send']
+      }
+    };
+
+    // Each column keeps its own progress, so closing never resets it.
+    var state = {};
+    Object.keys(FLOWS).forEach(function (k) {
+      state[k] = { step: 0, picked: [], form: {}, sent: false };
+    });
+
+    var overlay = document.getElementById('lb-overlay');
+    var page = document.getElementById('svc-page');
+    var stepsEl = document.getElementById('lb-steps');
+    var body = document.getElementById('lb-body');
+    var current = null;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function open(key) {
+      current = key;
+      document.getElementById('lb-title').textContent = FLOWS[key].title;
+      render();
+      overlay.classList.add('open');
+      page.classList.add('lb-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function close() {
+      saveForm();
+      overlay.classList.remove('open');
+      page.classList.remove('lb-open');
+      document.body.style.overflow = '';
+    }
+
+    function saveForm() {
+      if (!current) return;
+      var s = state[current];
+      body.querySelectorAll('[data-f]').forEach(function (el) { s.form[el.dataset.f] = el.value; });
+    }
+
+    function briefDone(s) {
+      return !!(s.form.name && s.form.email && /@/.test(s.form.email) && s.form.brief);
+    }
+
+    function go(i) {
+      saveForm();
+      state[current].step = i;
+      render();
+      document.getElementById('lb-panel').scrollTop = 0;
+    }
+
+    function render() {
+      var f = FLOWS[current], s = state[current];
+      stepsEl.innerHTML = f.steps.map(function (name, i) {
+        var done = (i === 0 && s.picked.length) || (i === 1 && briefDone(s)) || (i === 2 && s.sent && current !== 'entry');
+        return '<button type="button" class="lb-step' + (i === s.step ? ' on' : '') + (done ? ' done' : '') +
+          '" data-step="' + i + '">0' + (i + 1) + ' ' + name + '</button>';
+      }).join('');
+
+      if (s.step === 0) body.innerHTML = viewChoose(f, s);
+      if (s.step === 1) body.innerHTML = viewForm(s);
+      if (s.step === 2) body.innerHTML = current === 'entry' ? viewBook(s) : viewSend(s);
+    }
+
+    function viewChoose(f, s) {
+      return '<div class="choices">' + f.choices.map(function (c) {
+        return '<button type="button" class="choice' + (s.picked.indexOf(c) > -1 ? ' on' : '') + '" data-choice="' + esc(c) + '">' + esc(c) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="lb-actions"><span class="lb-note">' + (f.multi ? 'Choose any that apply.' : 'Choose one.') + '</span>' +
+      '<button type="button" class="lb-btn" data-step="1"' + (s.picked.length ? '' : ' disabled') + '>Next</button></div>';
+    }
+
+    function field(s, key, label, type) {
+      var v = esc(s.form[key] || '');
+      if (type === 'area') return '<label class="field"><span>' + label + '</span><textarea data-f="' + key + '">' + v + '</textarea></label>';
+      return '<label class="field"><span>' + label + '</span><input data-f="' + key + '" type="' + (type || 'text') + '" value="' + v + '"></label>';
+    }
+
+    function viewForm(s) {
+      var entry = current === 'entry';
+      return field(s, 'name', 'Name') +
+        field(s, 'email', 'Email', 'email') +
+        field(s, 'company', 'Company') +
+        field(s, 'brief', entry ? 'What should it do, and for whom?' : 'What do you need?', 'area') +
+        field(s, 'link', entry ? 'Assets (Drive, Figma or site link)' : 'Timeline or links') +
+        '<div class="lb-actions"><span class="lb-note" id="form-note"></span>' +
+        '<button type="button" class="lb-btn" data-next="2">Next</button></div>';
+    }
+
+    function summary(s) {
+      return 'Choice: ' + s.picked.join(', ') + '\n' +
+        (s.form.company ? 'Company: ' + s.form.company + '\n' : '') +
+        'Brief: ' + (s.form.brief || '') + '\n' +
+        (s.form.link ? 'Links: ' + s.form.link : '');
+    }
+
+    function viewBook(s) {
+      if (!s.picked.length || !briefDone(s)) return needMore(s);
+      if (!s.sent) { send(s, true); }
+      var q = new URLSearchParams({ embed: 'true', theme: 'dark', layout: 'month_view',
+        name: s.form.name, email: s.form.email, notes: summary(s) });
+      return '<iframe class="cal-frame" title="Book a start date and pay" src="' + CAL_ENTRY + '?' + q.toString() + '"></iframe>';
+    }
+
+    function viewSend(s) {
+      if (s.sent) return '<p class="sent">Sent. We will reply with a quote by email.</p>';
+      if (!s.picked.length || !briefDone(s)) return needMore(s);
+      return '<p class="sent">' + esc(s.picked.join(', ')) + '<br>' + esc(s.form.name) + ' / ' + esc(s.form.email) + '</p>' +
+        '<input class="hp" tabindex="-1" autocomplete="off" data-f="website" aria-hidden="true">' +
+        '<div class="lb-actions"><span class="lb-note" id="send-note"></span>' +
+        '<button type="button" class="lb-btn" id="send-btn">Send for a quote</button></div>';
+    }
+
+    function needMore(s) {
+      var back = s.picked.length ? 1 : 0;
+      return '<p class="sent">' + (back ? 'Add your name, email and brief first.' : 'Choose what you need first.') + '</p>' +
+        '<div class="lb-actions"><span></span><button type="button" class="lb-btn" data-step="' + back + '">Back</button></div>';
+    }
+
+    function send(s, quiet) {
+      var btn = document.getElementById('send-btn');
+      var note = document.getElementById('send-note');
+      if (btn) btn.disabled = true;
+      return fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: current, picked: s.picked, form: s.form })
+      }).then(function (r) {
+        if (!r.ok) throw new Error();
+        s.sent = true;
+        if (!quiet) render();
+      }).catch(function () {
+        if (quiet) return;
+        if (btn) btn.disabled = false;
+        if (note) { note.className = 'lb-note err'; note.innerHTML = 'That did not go through. Email <a href="mailto:nate@lightwork.art" style="color:inherit">nate@lightwork.art</a>.'; }
+      });
+    }
+
+    document.querySelectorAll('[data-open]').forEach(function (b) {
+      b.addEventListener('click', function () { open(b.dataset.open); });
+    });
+
+    document.getElementById('lb-panel').addEventListener('click', function (e) {
+      var t = e.target.closest('button');
+      if (!t || t.id === 'lb-close') return;
+      var s = state[current];
+      if (t.dataset.choice) {
+        var c = t.dataset.choice, i = s.picked.indexOf(c);
+        if (FLOWS[current].multi) { i > -1 ? s.picked.splice(i, 1) : s.picked.push(c); }
+        else { s.picked = [c]; }
+        render();
+        return;
+      }
+      if (t.dataset.next) {
+        saveForm();
+        if (!briefDone(s)) {
+          var n = document.getElementById('form-note');
+          n.className = 'lb-note err';
+          n.textContent = 'Name, a valid email and the brief are required.';
+          return;
+        }
+        go(2);
+        return;
+      }
+      if (t.dataset.step) { go(+t.dataset.step); return; }
+      if (t.id === 'send-btn') { saveForm(); send(s); }
+    });
+
+    document.getElementById('lb-close').addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) close(); });
+  })();
+  </script>
+</body>
+</html>
