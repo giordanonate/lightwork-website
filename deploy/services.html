@@ -174,7 +174,7 @@
 
     #lb-panel {
       position: relative;
-      width: min(720px, 94vw);
+      width: min(1120px, 94vw);
       max-height: 88vh;
       overflow-y: auto;
       border-radius: 16px;
@@ -236,33 +236,58 @@
     .lb-view { display: none; }
     .lb-view.on { display: block; }
 
-    /* Choices */
+    /* Choices: a 4-across grid of square image tiles */
     .choices {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
     .choice {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
       font-family: inherit;
       font-size: 13px;
       text-align: left;
-      color: rgba(255,255,255,0.75);
+      color: #fff;
       background: #1f1f1f;
       border: 1px solid rgba(255,255,255,0.08);
       border-radius: 10px;
-      padding: 18px 16px;
+      padding: 0;
       cursor: pointer;
-      transition: border-color 0.15s, color 0.15s;
+      transition: border-color 0.15s;
     }
-    .choice:hover { border-color: rgba(255,255,255,0.2); color: #fff; }
-    .choice.on { border-color: #ee1122; color: #fff; }
+    .choice img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.75;
+      transition: opacity 0.2s, transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+    .choice:hover img { opacity: 0.95; transform: scale(1.04); }
+    .choice-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(24,24,24,0.95) 0%, rgba(24,24,24,0.75) 32%, rgba(24,24,24,0) 64%);
+    }
+    .choice-text {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+    }
+    .choice:hover { border-color: rgba(255,255,255,0.25); }
+    .choice.on { border-color: #ee1122; box-shadow: inset 0 0 0 1px #ee1122; }
+    .choice.on img { opacity: 1; }
     .choice-name { display: block; }
     .choice-desc {
       display: block;
       margin-top: 6px;
       font-size: 11px;
-      line-height: 1.5;
-      color: rgba(255,255,255,0.45);
+      line-height: 1.45;
+      color: rgba(255,255,255,0.6);
     }
 
     /* Fields */
@@ -348,10 +373,15 @@
       .svc-copy { position: relative; top: auto; left: auto; right: auto; padding: 28px 24px 0; }
       .svc-foot { position: relative; left: auto; right: auto; bottom: auto; padding: 40px 24px 24px; }
     }
+    @media (max-width: 900px) {
+      .choices { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 560px) {
       #lb-panel { padding: 24px 20px; }
-      .choices { grid-template-columns: 1fr; }
-      .lb-steps { gap: 16px; }
+      .choices { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .choice-desc { display: none; }
+      .lb-steps { gap: 14px; margin-right: 44px; overflow-x: auto; }
+      .lb-step { white-space: nowrap; font-size: 11px; }
     }
   </style>
 </head>
@@ -421,24 +451,25 @@
   (function () {
     // Cal.com event for the $500 entry booking (takes the date and the payment).
     var CAL_ENTRY = 'https://cal.com/light-work/day';
+    var CHOICE_IMG = 'https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/choices/';
 
     var FLOWS = {
       entry: {
         title: 'Entry / From $500',
         multi: false,
-        choices: [{ name: "Brand film", desc: "A short film about the brand, its world and its tone." }, { name: "Ad", desc: "One spot for a product, launch or offer." }, { name: "Moving logo stinger", desc: "Your logo animated for intros, outros and transitions." }, { name: "Hero video", desc: "A looping video for the top of a website or landing page." }, { name: "Social series", desc: "A set of short posts cut for vertical and square feeds." }, { name: "Title sequence", desc: "An opening title for a show, stream or event." }, { name: "Animated illustration", desc: "One illustration brought to life with motion." }, { name: "Single key visual", desc: "One finished image for a launch, poster or campaign." }],
+        choices: [{ name: "Brand film", desc: "A short film about the brand, its world and its tone.", img: "brand-film" }, { name: "Ad", desc: "One spot for a product, launch or offer.", img: "ad" }, { name: "Moving logo stinger", desc: "Your logo animated for intros, outros and transitions.", img: "logo-stinger" }, { name: "Hero video", desc: "A looping video for the top of a website or landing page.", img: "hero-video" }, { name: "Social series", desc: "A set of short posts cut for vertical and square feeds.", img: "social-series" }, { name: "Title sequence", desc: "An opening title for a show, stream or event.", img: "title-sequence" }, { name: "Animated illustration", desc: "One illustration brought to life with motion.", img: "animated-illustration" }, { name: "Single key visual", desc: "One finished image for a launch, poster or campaign.", img: "key-visual" }],
         steps: ['Choose', 'Brief', 'Book and pay']
       },
       custom: {
         title: 'Custom Project / From $2,000',
         multi: true,
-        choices: [{ name: "Launch film", desc: "A full product launch film, from concept to final sound." }, { name: "Brand identity", desc: "Logo, type, color and the rules that hold them together." }, { name: "Brand package", desc: "An identity plus the guide, templates and graphics to use it." }, { name: "Motion system", desc: "How the brand moves, built so your team can reuse it." }, { name: "Tool kit", desc: "Custom tools your team uses to make on-brand work." }, { name: "Web page", desc: "A designed and built page, from a landing page to a microsite." }, { name: "Interactive web and 3D", desc: "Explorable demos, mini games and 3D scenes in the browser." }, { name: "Show and event package", desc: "Visuals for shows, streams, booths and stages." }, { name: "Characters", desc: "Characters and collections, from first sketch to full cast." }, { name: "Short film", desc: "A narrative or generative short film." }, { name: "Series", desc: "Recurring episodes set in one world." }, { name: "Something else", desc: "Describe it in the next step." }],
+        choices: [{ name: "Launch film", desc: "A full product launch film, from concept to final sound.", img: "launch-film" }, { name: "Brand identity", desc: "Logo, type, color and the rules that hold them together.", img: "brand-identity" }, { name: "Brand package", desc: "An identity plus the guide, templates and graphics to use it.", img: "brand-package" }, { name: "Motion system", desc: "How the brand moves, built so your team can reuse it.", img: "motion-system" }, { name: "Tool kit", desc: "Custom tools your team uses to make on-brand work.", img: "tool-kit" }, { name: "Web page", desc: "A designed and built page, from a landing page to a microsite.", img: "web-page" }, { name: "Interactive web and 3D", desc: "Explorable demos, mini games and 3D scenes in the browser.", img: "interactive" }, { name: "Show and event package", desc: "Visuals for shows, streams, booths and stages.", img: "show-event" }, { name: "Characters", desc: "Characters and collections, from first sketch to full cast.", img: "characters" }, { name: "Short film", desc: "A narrative or generative short film.", img: "short-film" }, { name: "Series", desc: "Recurring episodes set in one world.", img: "series" }, { name: "Something else", desc: "Describe it in the next step.", img: "custom-other" }],
         steps: ['Choose', 'Details', 'Send']
       },
       ongoing: {
         title: 'Ongoing / From $1,500 a month',
         multi: true,
-        choices: [{ name: "Art direction", desc: "A creative director on call for your team." }, { name: "Campaign rollout", desc: "One launch carried across film, social and key visuals." }, { name: "Content feed", desc: "A steady flow of posts and clips on a set schedule." }, { name: "Social ads", desc: "Ad creative made and refreshed for paid social." }, { name: "Something else", desc: "Describe it in the next step." }],
+        choices: [{ name: "Art direction", desc: "A creative director on call for your team.", img: "art-direction" }, { name: "Campaign rollout", desc: "One launch carried across film, social and key visuals.", img: "campaign-rollout" }, { name: "Content feed", desc: "A steady flow of posts and clips on a set schedule.", img: "content-feed" }, { name: "Social ads", desc: "Ad creative made and refreshed for paid social.", img: "social-ads" }, { name: "Something else", desc: "Describe it in the next step.", img: "ongoing-other" }],
         steps: ['Choose', 'Details', 'Send']
       }
     };
@@ -510,7 +541,8 @@
     function viewChoose(f, s) {
       return '<div class="choices">' + f.choices.map(function (c) {
         return '<button type="button" class="choice' + (s.picked.indexOf(c.name) > -1 ? ' on' : '') + '" data-choice="' + esc(c.name) + '">' +
-          '<span class="choice-name">' + esc(c.name) + '</span><span class="choice-desc">' + esc(c.desc) + '</span></button>';
+          '<img src="' + CHOICE_IMG + c.img + '.jpg" alt="" loading="lazy"><span class="choice-scrim"></span>' +
+          '<span class="choice-text"><span class="choice-name">' + esc(c.name) + '</span><span class="choice-desc">' + esc(c.desc) + '</span></span></button>';
       }).join('') + '</div>' +
       '<div class="lb-actions"><span class="lb-note">' + (f.multi ? 'Choose any that apply.' : 'Choose one.') + '</span>' +
       '<button type="button" class="lb-btn" data-step="1"' + (s.picked.length ? '' : ' disabled') + '>Next</button></div>';
