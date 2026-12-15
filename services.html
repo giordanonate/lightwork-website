@@ -45,11 +45,12 @@
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      aspect-ratio: 15 / 7; /* three boxes, each 40% taller than square */
     }
     .svc-card {
       position: relative;
       display: block;
-      aspect-ratio: 1 / 1;
+      height: 100%;
       overflow: hidden;
       text-align: left;
       font-family: inherit;
@@ -83,6 +84,28 @@
         rgba(24,24,24,0.3) 72%,
         rgba(24,24,24,0) 92%);
     }
+    .svc-scrim-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to top,
+        rgba(24,24,24,0.9) 0%,
+        rgba(24,24,24,0.6) 14%,
+        rgba(24,24,24,0) 32%);
+    }
+    .svc-foot {
+      position: absolute;
+      z-index: 2;
+      left: 40px;
+      right: 40px;
+      bottom: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .svc-foot > span:first-child { display: flex; flex-direction: column; }
     .svc-copy {
       position: absolute;
       z-index: 2;
@@ -108,7 +131,6 @@
     .svc-price {
       font-size: 13px;
       color: #fff;
-      margin-top: 18px;
     }
     .svc-terms {
       font-size: 12px;
@@ -118,13 +140,13 @@
     .svc-items {
       display: flex;
       flex-direction: column;
-      margin-top: 24px;
+      margin-top: 28px;
       font-size: 12px;
       line-height: 1.9;
       color: rgba(255,255,255,0.7);
     }
     .svc-go {
-      margin-top: 24px;
+      white-space: nowrap;
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -301,9 +323,11 @@
     }
 
     @media (max-width: 900px) {
-      .svc-grid { grid-template-columns: 1fr; }
+      .svc-grid { grid-template-columns: 1fr; aspect-ratio: auto; }
       .svc-card + .svc-card { margin-left: 0; margin-top: -1px; }
+      .svc-card { aspect-ratio: 1 / 1; }
       .svc-copy { top: 28px; left: 24px; right: 24px; }
+      .svc-foot { left: 24px; right: 24px; bottom: 24px; }
     }
     @media (max-width: 560px) {
       .page { padding: 100px 20px 80px; }
@@ -336,11 +360,10 @@
         <span class="svc-copy">
           <span class="svc-num">01</span>
           <span class="svc-name">Entry</span>
-          <span class="svc-price">Starts at $500</span>
-          <span class="svc-terms">Begins with 24-hour turnarounds</span>
           <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span></span>
-          <span class="svc-go">Book &rarr;</span>
         </span>
+        <span class="svc-scrim-bottom"></span>
+        <span class="svc-foot"><span><span class="svc-price">Starts at $500</span><span class="svc-terms">Begins with 24-hour turnarounds</span></span><span class="svc-go">Book &rarr;</span></span>
       </button>
       <button class="svc-card" type="button" data-open="custom">
         <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Custom-Poster.jpg"><source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Custom.mp4" type="video/mp4"></video>
@@ -348,11 +371,10 @@
         <span class="svc-copy">
           <span class="svc-num">02</span>
           <span class="svc-name">Custom Project</span>
-          <span class="svc-price">Custom quote per project</span>
-          <span class="svc-terms">$2,000 minimum, custom timeline</span>
           <span class="svc-items"><span>Web pages</span><span>Tool kits</span><span>Brand packages</span></span>
-          <span class="svc-go">Get a quote &rarr;</span>
         </span>
+        <span class="svc-scrim-bottom"></span>
+        <span class="svc-foot"><span><span class="svc-price">Custom quote per project</span><span class="svc-terms">$2,000 minimum, custom timeline</span></span><span class="svc-go">Get a quote &rarr;</span></span>
       </button>
       <button class="svc-card" type="button" data-open="ongoing">
         <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Ongoing-Poster.jpg"><source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Ongoing.mp4" type="video/mp4"></video>
@@ -360,11 +382,10 @@
         <span class="svc-copy">
           <span class="svc-num">03</span>
           <span class="svc-name">Ongoing</span>
-          <span class="svc-price">$1,500 entry</span>
-          <span class="svc-terms">Monthly</span>
           <span class="svc-items"><span>Content feeds</span><span>Social ads</span></span>
-          <span class="svc-go">Inquire &rarr;</span>
         </span>
+        <span class="svc-scrim-bottom"></span>
+        <span class="svc-foot"><span><span class="svc-price">$1,500 entry</span><span class="svc-terms">Monthly</span></span><span class="svc-go">Inquire &rarr;</span></span>
       </button>
     </div>
   </div>
