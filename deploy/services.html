@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Services | Light Work</title>
-  <meta name="description" content="Book a $500 entry project, or ask for a quote on custom and ongoing work from Light Work.">
+  <meta name="description" content="Entry projects from $500 with 24-hour turnarounds, custom projects from $2,000, and ongoing work from $1,500 a month.">
   <!-- Not in the nav yet. Remove noindex when the page is linked. -->
   <meta name="robots" content="noindex">
   <link rel="canonical" href="https://lightwork.art/services">
@@ -19,15 +19,15 @@
     body, html {
       width: 100%;
       font-family: 'Roboto Mono', monospace;
-      background-color: #111;
+      background-color: #181818;
       color: #fff;
       overflow-x: hidden;
     }
 
     .page {
-      max-width: 1400px;
       margin: 0 auto;
-      padding: 140px 64px 100px;
+      padding: 140px 6rem 9rem;
+      max-width: 1600px;
       transition: filter 0.4s ease;
     }
     .page.lb-open { filter: blur(6px); }
@@ -40,64 +40,97 @@
       margin-bottom: 48px;
     }
 
-    /* ── Columns ── */
+    /* ── Columns: square boxes that touch, like the case study slides ── */
+    @font-face { font-family: "Bright"; src: url("/bright_ds_otf.otf") format("opentype"); font-display: swap; }
     .svc-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
     }
     .svc-card {
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
       text-align: left;
       font-family: inherit;
       color: inherit;
       cursor: pointer;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.07);
-      background: #1a1a1a;
-      padding: 28px 24px 24px;
-      min-height: 340px;
-      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1), border-color 0.2s ease;
+      background: #181818;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 0;
     }
-    .svc-card:hover {
-      transform: translateY(-4px) scale(1.01);
-      border-color: rgba(255,255,255,0.14);
+    .svc-card + .svc-card { margin-left: -1px; }
+    .svc-card video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+    }
+    .svc-card:hover video { transform: scale(1.03); }
+    /* the hero gradient, turned to sit behind the text at the top */
+    .svc-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(to bottom,
+        rgba(24,24,24,0.95) 0%,
+        rgba(24,24,24,0.9) 30%,
+        rgba(24,24,24,0.7) 50%,
+        rgba(24,24,24,0.3) 72%,
+        rgba(24,24,24,0) 92%);
+    }
+    .svc-copy {
+      position: absolute;
+      z-index: 2;
+      top: 40px;
+      left: 40px;
+      right: 40px;
+      display: flex;
+      flex-direction: column;
     }
     .svc-num {
       font-size: 10px;
       letter-spacing: 0.18em;
-      color: rgba(255,255,255,0.3);
+      color: rgba(255,255,255,0.4);
     }
     .svc-name {
-      font-size: clamp(22px, 2.4vw, 32px);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      margin-top: 18px;
+      font-family: "Bright", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(32px, 3.4vw, 52px);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-top: 20px;
     }
     .svc-price {
+      font-size: 13px;
+      color: #fff;
+      margin-top: 18px;
+    }
+    .svc-terms {
       font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ee1122;
-      margin-top: 8px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
     }
     .svc-items {
-      list-style: none;
-      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      margin-top: 24px;
       font-size: 12px;
-      line-height: 2;
-      color: rgba(255,255,255,0.6);
+      line-height: 1.9;
+      color: rgba(255,255,255,0.7);
     }
     .svc-go {
-      margin-top: auto;
-      padding-top: 32px;
+      margin-top: 24px;
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255,255,255,0.8);
+      color: #fff;
     }
-    .svc-card:hover .svc-go { color: #fff; }
+    .svc-card:hover .svc-go { color: #ee1122; }
 
     /* ── Lightbox ── */
     #lb-overlay {
@@ -269,7 +302,8 @@
 
     @media (max-width: 900px) {
       .svc-grid { grid-template-columns: 1fr; }
-      .svc-card { min-height: 0; }
+      .svc-card + .svc-card { margin-left: 0; margin-top: -1px; }
+      .svc-copy { top: 28px; left: 24px; right: 24px; }
     }
     @media (max-width: 560px) {
       .page { padding: 100px 20px 80px; }
@@ -297,25 +331,40 @@
     <h1 class="work-label">Services</h1>
     <div class="svc-grid">
       <button class="svc-card" type="button" data-open="entry">
-        <span class="svc-num">01</span>
-        <span class="svc-name">Entry</span>
-        <span class="svc-price">$500</span>
-        <ul class="svc-items"><li>Brand films</li><li>Ads</li><li>Moving logo stingers</li><li>Hero videos</li></ul>
-        <span class="svc-go">Book &rarr;</span>
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Entry-Poster.jpg"><source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Entry.mp4" type="video/mp4"></video>
+        <span class="svc-scrim"></span>
+        <span class="svc-copy">
+          <span class="svc-num">01</span>
+          <span class="svc-name">Entry</span>
+          <span class="svc-price">Starts at $500</span>
+          <span class="svc-terms">Begins with 24-hour turnarounds</span>
+          <span class="svc-items"><span>Brand films</span><span>Ads</span><span>Moving logo stingers</span><span>Hero videos</span></span>
+          <span class="svc-go">Book &rarr;</span>
+        </span>
       </button>
       <button class="svc-card" type="button" data-open="custom">
-        <span class="svc-num">02</span>
-        <span class="svc-name">Custom Project</span>
-        <span class="svc-price">Custom quote</span>
-        <ul class="svc-items"><li>Web pages</li><li>Tool kits</li><li>Brand packages</li></ul>
-        <span class="svc-go">Get a quote &rarr;</span>
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Custom-Poster.jpg"><source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Custom.mp4" type="video/mp4"></video>
+        <span class="svc-scrim"></span>
+        <span class="svc-copy">
+          <span class="svc-num">02</span>
+          <span class="svc-name">Custom Project</span>
+          <span class="svc-price">Custom quote per project</span>
+          <span class="svc-terms">$2,000 minimum, custom timeline</span>
+          <span class="svc-items"><span>Web pages</span><span>Tool kits</span><span>Brand packages</span></span>
+          <span class="svc-go">Get a quote &rarr;</span>
+        </span>
       </button>
       <button class="svc-card" type="button" data-open="ongoing">
-        <span class="svc-num">03</span>
-        <span class="svc-name">Ongoing</span>
-        <span class="svc-price">Inquiry</span>
-        <ul class="svc-items"><li>Content feeds</li><li>Social ads</li></ul>
-        <span class="svc-go">Inquire &rarr;</span>
+        <video autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Ongoing-Poster.jpg"><source src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Services/Services-Ongoing.mp4" type="video/mp4"></video>
+        <span class="svc-scrim"></span>
+        <span class="svc-copy">
+          <span class="svc-num">03</span>
+          <span class="svc-name">Ongoing</span>
+          <span class="svc-price">$1,500 entry</span>
+          <span class="svc-terms">Monthly</span>
+          <span class="svc-items"><span>Content feeds</span><span>Social ads</span></span>
+          <span class="svc-go">Inquire &rarr;</span>
+        </span>
       </button>
     </div>
   </div>
@@ -336,19 +385,19 @@
 
     var FLOWS = {
       entry: {
-        title: 'Entry / $500',
+        title: 'Entry / From $500',
         multi: false,
         choices: ['Brand film', 'Ad', 'Moving logo stinger', 'Hero video'],
         steps: ['Choose', 'Brief', 'Book and pay']
       },
       custom: {
-        title: 'Custom Project / Quote',
+        title: 'Custom Project / From $2,000',
         multi: true,
         choices: ['Web page', 'Tool kit', 'Brand package', 'Something else'],
         steps: ['Choose', 'Details', 'Send']
       },
       ongoing: {
-        title: 'Ongoing / Inquiry',
+        title: 'Ongoing / From $1,500 a month',
         multi: true,
         choices: ['Content feed', 'Social ads', 'Something else'],
         steps: ['Choose', 'Details', 'Send']
