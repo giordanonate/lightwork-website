@@ -43,10 +43,10 @@
     .page-lede { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: 560px; margin-top: 18px; }
 
     /* the $500 list inside the lightbox */
-    .pick { list-style: none; border-top: 1px solid var(--line); margin: 24px 40px 0 0; }
+    .pick { list-style: none; margin: 0; }
     .pick button {
       width: 100%; display: grid; grid-template-columns: 44px 1fr auto; align-items: baseline; gap: 12px;
-      background: none; border: none; border-bottom: 1px solid var(--line); padding: 16px 0;
+      background: none; border: none; border-bottom: 1px solid var(--line); padding: 16px 24px;
       font-family: inherit; color: inherit; text-align: left; cursor: pointer;
     }
     .pick button:hover .pick-title { color: var(--red); }
@@ -101,36 +101,44 @@
     }
     #lb-overlay.open { opacity: 1; pointer-events: all; }
     #lb-panel {
-      position: relative; width: min(980px, 94vw); height: min(800px, 88vh); overflow: hidden; display: flex; flex-direction: column; background: #181818;
-      box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06); padding: 28px 32px 32px;
+      position: relative; width: min(980px, 94vw); height: min(760px, 88vh); overflow: hidden; display: flex; flex-direction: column;
+      background: #181818; border: 1px solid var(--line); box-shadow: 0 40px 100px rgba(0,0,0,0.8);
       transform: scale(0.93) translateY(18px); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
     }
     #lb-overlay.open #lb-panel { transform: scale(1) translateY(0); }
-    #lb-close {
-      position: absolute; top: 16px; right: 16px; z-index: 3; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2);
-      color: rgba(255,255,255,0.7); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 12px; font-family: inherit;
+    /* boxed stack: bar / body boxes / foot, every box touching, no margins */
+    .lb-bar { flex: none; display: flex; border-bottom: 1px solid var(--line); }
+    .lb-step, .lb-bar-title {
+      flex: 1; background: none; border: none; border-right: 1px solid var(--line); padding: 16px 24px; text-align: left;
+      font-family: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4);
+      white-space: nowrap; box-shadow: inset 0 -2px 0 transparent;
     }
-    #lb-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
-    #lb-body { flex: 1; min-height: 0; overflow-y: auto; }
-    #lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); }
-    #lb-foot:empty { display: none; }
-    #lb-foot .lb-actions { margin-top: 0; width: 100%; }
-    .lb-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
-    .lb-steps { display: flex; gap: 24px; margin: 20px 40px 28px 0; border-bottom: 1px solid var(--line); }
-    .lb-step {
-      background: none; border: none; font-family: inherit; font-size: 12px; color: rgba(255,255,255,0.35);
-      padding: 0 0 12px; margin-bottom: -1px; border-bottom: 1px solid transparent; cursor: pointer; white-space: nowrap;
-    }
-    .lb-step:hover { color: rgba(255,255,255,0.7); }
-    .lb-step.on { color: #fff; border-bottom-color: var(--red); }
+    .lb-step { cursor: pointer; transition: color 0.15s, background 0.15s; }
+    .lb-step:hover { color: #fff; background: rgba(255,255,255,0.03); }
+    .lb-step.on { color: #fff; box-shadow: inset 0 -2px 0 var(--red); }
     .lb-step.done::after { content: ' \2713'; color: rgba(255,255,255,0.5); }
+    .lb-bar-title { color: #fff; }
+    #lb-close {
+      flex: none; width: 52px; background: none; border: none; color: rgba(255,255,255,0.6);
+      cursor: pointer; font-size: 13px; font-family: inherit; border-radius: 0;
+    }
+    #lb-close:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    #lb-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+    .box { flex: none; border-bottom: 1px solid var(--line); padding: 20px 24px; }
+    #lb-body > :last-child { border-bottom: none; }
+    #lb-foot { flex: none; border-top: 1px solid var(--line); }
+    #lb-foot:empty { display: none; }
+    #lb-foot .lb-actions { margin: 0; align-items: stretch; }
+    #lb-foot .lb-note { align-self: center; padding: 0 24px; }
+    #lb-foot .lb-btn { padding: 18px 28px; }
 
     /* item details */
-    .detail { display: block; }
-    .detail-text { margin-top: 24px; }
     .lb-btn { white-space: nowrap; }
-    .detail-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .detail .show { aspect-ratio: 2 / 1; }
+    .detail-show { flex: 1 1 auto; min-height: 160px; aspect-ratio: auto !important; border-bottom: 1px solid var(--line); }
+    .detail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+    .box.detail-cols { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; }
+    .detail-cols > div { padding: 18px 24px 20px; border-right: 1px solid var(--line); }
+    .detail-cols > div:last-child { border-right: none; }
     .show { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
     .show-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
     .show-slide.on { opacity: 1; }
@@ -139,27 +147,28 @@
     .show-dots { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; z-index: 2; }
     .show-dot { width: 18px; height: 3px; border: none; padding: 0; background: rgba(255,255,255,0.35); cursor: pointer; }
     .show-dot.on { background: #fff; }
-    .show-link { display: inline-block; margin-top: 14px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; }
+    .show-link { position: absolute; right: 16px; bottom: 10px; z-index: 2; background: rgba(0,0,0,0.55); padding: 6px 10px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff; text-decoration: none; }
     .show-link:hover { color: var(--red); }
     @media (prefers-reduced-motion: reduce) { .show-slide.on img { transform: none; } }
     .detail-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-    .detail h2 { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: 36px; line-height: 1; }
-    .detail-meta { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 10px; }
-    .detail-desc { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.8); margin-top: 16px; }
-    .detail h3 { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin: 24px 0 8px; }
-    .detail ul { list-style: none; font-size: 12px; line-height: 1.9; color: rgba(255,255,255,0.8); }
-    .detail ul li::before { content: '+ '; color: var(--red); }
-    .detail p.small { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.7); }
+    .lb-h2 { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: 30px; line-height: 1; }
+    .detail-meta { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.55); white-space: nowrap; }
+    .detail-desc { font-size: 12px; line-height: 1.5; color: rgba(255,255,255,0.7); margin-top: 8px; }
+    .detail-cols h3 { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin: 0 0 8px; }
+    .detail-cols ul { list-style: none; font-size: 12px; line-height: 1.8; color: rgba(255,255,255,0.8); }
+    .detail-cols ul li::before { content: '+ '; color: var(--red); }
+    .detail-cols p.small { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.7); }
 
     /* fields */
-    .field { display: block; margin-bottom: 22px; }
+    .field { display: block; margin-bottom: 18px; }
+    .field:last-of-type { margin-bottom: 0; }
     .field span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
     .field input, .field textarea {
       width: 100%; font-family: inherit; font-size: 15px; color: #fff; background: transparent; border: none;
       border-bottom: 1px solid rgba(255,255,255,0.15); padding: 6px 0 10px; outline: none; resize: vertical;
     }
     .field input:focus, .field textarea:focus { border-bottom-color: var(--red); }
-    .field textarea { min-height: 96px; }
+    .field textarea { min-height: 84px; }
     .hp { position: absolute; left: -9999px; }
     .lb-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
     .lb-note { font-size: 10px; color: rgba(255,255,255,0.4); }
@@ -170,8 +179,8 @@
     }
     .lb-btn:hover { opacity: 0.8; }
     .lb-btn:disabled { opacity: 0.4; cursor: default; }
-    .cal-frame { width: 100%; height: 100%; min-height: 480px; display: block; border: none; background: #111; }
-    .sent { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
+    .cal-frame { flex: 1; width: 100%; min-height: 0; display: block; border: none; background: #111; }
+    .sent { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); }
 
     @media (max-width: 1100px) { .menu { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
@@ -184,14 +193,21 @@
       .more { grid-template-columns: 1fr; }
       .more-card { border-left: none; border-right: none; min-height: 360px; padding: 28px 24px; }
       .more-card + .more-card { margin-left: 0; margin-top: -1px; }
-      .detail-cols { grid-template-columns: 1fr; gap: 0; }
-      .detail .show { aspect-ratio: 4 / 3; }
+      .box.detail-cols { grid-template-columns: 1fr; padding: 0; }
+      .detail-cols > div { border-right: none; border-bottom: 1px solid var(--line); }
+      .detail-cols > div:last-child { border-bottom: none; }
+      .detail-show { flex: none; height: 200px; min-height: 0; }
     }
     @media (max-width: 640px) {
       .menu { grid-template-columns: 1fr; }
-      #lb-panel { padding: 24px 20px; }
-      .lb-steps { gap: 14px; margin-right: 44px; overflow-x: auto; }
-      .lb-step { font-size: 11px; }
+      #lb-overlay { padding: 12px; }
+      #lb-panel { width: 100%; height: 92vh; }
+      .lb-step, .lb-bar-title { padding: 14px 10px; letter-spacing: 0.06em; }
+      #lb-close { width: 44px; }
+      .box { padding: 18px 16px; }
+      .detail-cols > div { padding: 16px; }
+      .detail-head { flex-direction: column; gap: 8px; }
+      #lb-foot .lb-note { padding: 0 16px; }
       .svc-bar button { padding: 14px 12px; font-size: 10px; text-align: center; }
       .pick button { grid-template-columns: 32px 1fr; }
       .pick-time { grid-column: 2; }
@@ -285,10 +301,8 @@ body { font-size-adjust: 0.605; }
   </div>
 
   <div id="lb-overlay">
-    <div id="lb-panel" role="dialog" aria-modal="true" aria-labelledby="lb-title">
-      <button id="lb-close" type="button" aria-label="Close">&#x2715;</button>
-      <p class="lb-title" id="lb-title"></p>
-      <div class="lb-steps" id="lb-steps"></div>
+    <div id="lb-panel" role="dialog" aria-modal="true" aria-label="Services">
+      <div class="lb-bar"><div class="lb-bar-steps" id="lb-steps" style="display:flex;flex:1"></div><button id="lb-close" type="button" aria-label="Close">&#x2715;</button></div>
       <div id="lb-body"></div>
       <div id="lb-foot"></div>
     </div>
@@ -331,7 +345,6 @@ body { font-size-adjust: 0.605; }
 
     function open(key) {
       current = key;
-      document.getElementById('lb-title').textContent = isList() ? 'The $500 Menu' : isQuote() ? QUOTES[key].title : MENU[key].n + ' / $500 / ' + MENU[key].time;
       render();
       overlay.classList.add('open');
       page.classList.add('lb-open');
@@ -353,21 +366,24 @@ body { font-size-adjust: 0.605; }
     function go(i) { saveForm(); st(current).step = i; render(); body.scrollTop = 0; }
 
     function render() {
-      if (isList()) { stepsEl.style.display = 'none'; body.innerHTML = viewList(); document.getElementById('lb-foot').innerHTML = ''; return; }
-      stepsEl.style.display = '';
+      if (isList()) { stepsEl.innerHTML = '<span class="lb-bar-title">The $500 Menu</span>'; body.innerHTML = viewList(); document.getElementById('lb-foot').innerHTML = ''; return; }
       var s = st(current), names = steps(), q = isQuote();
       stepsEl.innerHTML = names.map(function (name, i) {
         var done = q ? (i === 0 && formDone(s)) || (i === 1 && s.sent) : (i === 1 && formDone(s));
         return '<button type="button" class="lb-step' + (i === s.step ? ' on' : '') + (done ? ' done' : '') +
-          '" data-step="' + i + '">0' + (i + 1) + ' ' + name + '</button>';
+          '" data-step="' + i + '">' + (i + 1) + ': ' + name + '</button>';
       }).join('');
-      if (q) body.innerHTML = s.step === 0 ? viewForm(s, QUOTES[current].ask, 1) : viewSend(s);
+      if (q) body.innerHTML = quoteHead() + (s.step === 0 ? viewForm(s, QUOTES[current].ask, 1) : viewSend(s));
       else body.innerHTML = s.step === 0 ? viewDetail(MENU[current]) : s.step === 1 ? viewForm(s, 'Your brief', 2) : viewBook(s);
       var foot = document.getElementById('lb-foot'); foot.innerHTML = '';
       var act = body.querySelector('.lb-actions'); if (act) foot.appendChild(act);
       startShow();
     }
 
+    function quoteHead() {
+      var t = QUOTES[current].title.split(' / ');
+      return '<div class="box detail-head"><h2 class="lb-h2">' + esc(t[0]) + '</h2><span class="detail-meta">' + esc(t[1] || '') + '</span></div>';
+    }
     function viewList() {
       return '<ul class="pick">' + Object.keys(MENU).map(function (k) {
         var m = MENU[k];
@@ -379,15 +395,15 @@ body { font-size-adjust: 0.605; }
 
     function viewShow(sh) {
       var slides = (sh && sh.slides.length) ? sh.slides : [IMG + current + '.jpg'];
-      var html = '<div class="show" data-count="' + slides.length + '">' + slides.map(function (src, i) {
+      var html = '<div class="show detail-show" data-count="' + slides.length + '">' + slides.map(function (src, i) {
         var media = /\.mp4$/i.test(src)
           ? '<video src="' + encodeURI(src) + '" muted loop playsinline autoplay></video>'
           : '<img src="' + encodeURI(src) + '" alt="">';
         return '<div class="show-slide' + (i === 0 ? ' on' : '') + '">' + media + '</div>';
       }).join('') + '<div class="show-dots">' + slides.map(function (_, i) {
         return '<button type="button" class="show-dot' + (i === 0 ? ' on' : '') + '" data-slide="' + i + '" aria-label="Slide ' + (i + 1) + '"></button>';
-      }).join('') + '</div></div>';
-      if (sh && sh.link) html += '<a class="show-link" href="' + encodeURI(sh.link.href) + '" target="_blank" rel="noopener">' + esc(sh.link.label) + ' &#8599;</a>';
+      }).join('') + '</div>' +
+        (sh && sh.link ? '<a class="show-link" href="' + encodeURI(sh.link.href) + '" target="_blank" rel="noopener">' + esc(sh.link.label) + ' &#8599;</a>' : '') + '</div>';
       return html;
     }
     function goSlide(i) {
@@ -404,12 +420,12 @@ body { font-size-adjust: 0.605; }
     }
 
     function viewDetail(m) {
-      return '<div class="detail">' + viewShow(SHOW[current]) +
-        '<div class="detail-text"><h2>' + esc(m.title) + '</h2><p class="detail-meta">$500 &middot; ' + esc(m.time) + '</p>' +
-        '<p class="detail-desc">' + esc(m.desc) + '</p><div class="detail-cols">' +
+      return viewShow(SHOW[current]) +
+        '<div class="box"><div class="detail-head"><h2 class="lb-h2">' + esc(m.title) + '</h2><span class="detail-meta">$500 &middot; ' + esc(m.time) + '</span></div>' +
+        '<p class="detail-desc">' + esc(m.desc) + '</p></div><div class="box detail-cols">' +
         '<div><h3>What&rsquo;s included</h3><ul>' + m.inc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
         '<div><h3>What we&rsquo;ll need</h3><p class="small">' + esc(m.need) + '</p></div>' +
-        '<div><h3>Quoted separately</h3><p class="small">' + esc(m.sep) + '</p></div></div></div></div>' +
+        '<div><h3>Quoted separately</h3><p class="small">' + esc(m.sep) + '</p></div></div>' +
         '<div class="lb-actions"><span></span><button type="button" class="lb-btn" data-step="1">Choose a date &rarr;</button></div>';
     }
 
@@ -419,13 +435,13 @@ body { font-size-adjust: 0.605; }
       return '<label class="field"><span>' + label + '</span><input data-f="' + key + '" type="' + (type || 'text') + '" value="' + v + '"></label>';
     }
     function viewForm(s, ask, next) {
-      return field(s, 'name', 'Name') + field(s, 'email', 'Email', 'email') + field(s, 'company', 'Company') +
-        field(s, 'brief', ask, 'area') + field(s, 'link', 'Links (Drive, Figma or site)') +
+      return '<div class="box">' + field(s, 'name', 'Name') + field(s, 'email', 'Email', 'email') + field(s, 'company', 'Company') +
+        field(s, 'brief', ask, 'area') + field(s, 'link', 'Links (Drive, Figma or site)') + '</div>' +
         '<div class="lb-actions"><span class="lb-note" id="form-note"></span>' +
         '<button type="button" class="lb-btn" data-next="' + next + '">Next</button></div>';
     }
     function needMore(back) {
-      return '<p class="sent">Add your name, email and brief first.</p>' +
+      return '<div class="box"><p class="sent">Add your name, email and brief first.</p></div>' +
         '<div class="lb-actions"><span></span><button type="button" class="lb-btn" data-step="' + back + '">Back</button></div>';
     }
     function summary(s) {
@@ -440,9 +456,9 @@ body { font-size-adjust: 0.605; }
         '<div class="lb-actions"><span class="lb-note">Pick a date, then pay in the calendar.</span><button type="button" class="lb-btn" data-step="1">&larr; Back</button></div>';
     }
     function viewSend(s) {
-      if (s.sent) return '<p class="sent">Sent. We will reply by email.</p>';
+      if (s.sent) return '<div class="box"><p class="sent">Sent. We will reply by email.</p></div>';
       if (!formDone(s)) return needMore(0);
-      return '<p class="sent">' + esc(s.form.name) + ' / ' + esc(s.form.email) + '</p>' +
+      return '<div class="box"><p class="sent">' + esc(s.form.name) + ' / ' + esc(s.form.email) + '</p></div>' +
         '<input class="hp" tabindex="-1" autocomplete="off" data-f="website" aria-hidden="true">' +
         '<div class="lb-actions"><span class="lb-note" id="send-note"></span>' +
         '<button type="button" class="lb-btn" id="send-btn">Send</button></div>';
