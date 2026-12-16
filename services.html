@@ -38,9 +38,9 @@
     .svc-bar button:first-child { color: var(--red); }
 
     .svc-head { padding: 48px 40px 44px; }
-    .page-title { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(40px, 5vw, 72px); line-height: 1; }
+    .page-title { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(40px, 5vw, 72px); line-height: 1; }
     .page-title .red { color: var(--red); }
-    .page-lede { font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: 560px; margin-top: 18px; }
+    .page-lede { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: 560px; margin-top: 18px; }
 
     /* the $500 list inside the lightbox */
     .pick { list-style: none; border-top: 1px solid var(--line); margin: 24px 40px 0 0; }
@@ -51,8 +51,8 @@
     }
     .pick button:hover .pick-title { color: var(--red); }
     .pick-num { font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.35); }
-    .pick-title { font-family: var(--display); font-weight: 700; font-size: 22px; }
-    .pick-desc { display: block; font-family: var(--body); font-size: 13px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+    .pick-title { font-family: var(--display); font-size-adjust: none; font-weight: 700; font-size: 22px; }
+    .pick-desc { display: block; font-family: var(--body); font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 6px; }
     .pick-time { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); white-space: nowrap; }
 
     /* ── $500 menu: 3 x 3 cards, touching like the case study boxes ── */
@@ -70,8 +70,8 @@
     }
     .menu-text { display: block; padding: 22px 24px 28px; }
     .menu-num { display: block; font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.35); }
-    .menu-title { display: block; font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; font-size: clamp(24px, 2vw, 32px); line-height: 1.05; margin-top: 10px; }
-    .menu-desc { display: block; font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.6); margin-top: 10px; }
+    .menu-title { display: block; font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.01em; font-size: clamp(24px, 2vw, 32px); line-height: 1.05; margin-top: 10px; }
+    .menu-desc { display: block; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.6); margin-top: 10px; }
     .menu-card:hover .menu-title { color: #fff; }
 
     /* ── Custom and monthly: two blocks under the grid ── */
@@ -85,10 +85,10 @@
     .more-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0.55; }
     .more-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(24,24,24,0.95) 0%, rgba(24,24,24,0.75) 45%, rgba(24,24,24,0.9) 100%); }
     .more-card > span:not(.more-scrim) { position: relative; z-index: 2; }
-    .more-title { display: block; font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(32px, 3.2vw, 48px); line-height: 1; }
-    .more-desc { display: block; max-width: 480px; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-top: 18px; }
+    .more-title { display: block; font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(32px, 3.2vw, 48px); line-height: 1; }
+    .more-desc { display: block; max-width: 480px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-top: 18px; }
     .more-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 40px; }
-    .more-price { font-size: 15px; }
+    .more-price { font-size: 13px; }
     .go { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
     .more-card:hover .go { color: var(--red); }
 
@@ -114,7 +114,7 @@
     .lb-title { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
     .lb-steps { display: flex; gap: 24px; margin: 20px 40px 28px 0; border-bottom: 1px solid var(--line); }
     .lb-step {
-      background: none; border: none; font-family: inherit; font-size: 13px; color: rgba(255,255,255,0.35);
+      background: none; border: none; font-family: inherit; font-size: 12px; color: rgba(255,255,255,0.35);
       padding: 0 0 12px; margin-bottom: -1px; border-bottom: 1px solid transparent; cursor: pointer; white-space: nowrap;
     }
     .lb-step:hover { color: rgba(255,255,255,0.7); }
@@ -124,19 +124,19 @@
     /* item details */
     .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
     .detail-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-    .detail h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: 36px; line-height: 1; }
-    .detail-meta { font-size: 14px; color: rgba(255,255,255,0.55); margin-top: 10px; }
-    .detail-desc { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.8); margin-top: 16px; }
+    .detail h2 { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: 36px; line-height: 1; }
+    .detail-meta { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 10px; }
+    .detail-desc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.8); margin-top: 16px; }
     .detail h3 { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin: 24px 0 8px; }
-    .detail ul { list-style: none; font-size: 14px; line-height: 1.9; color: rgba(255,255,255,0.8); }
+    .detail ul { list-style: none; font-size: 12px; line-height: 1.9; color: rgba(255,255,255,0.8); }
     .detail ul li::before { content: '+ '; color: var(--red); }
-    .detail p.small { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.7); }
+    .detail p.small { font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.7); }
 
     /* fields */
     .field { display: block; margin-bottom: 22px; }
     .field span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
     .field input, .field textarea {
-      width: 100%; font-family: inherit; font-size: 15px; color: #fff; background: transparent; border: none;
+      width: 100%; font-family: inherit; font-size: 13px; color: #fff; background: transparent; border: none;
       border-bottom: 1px solid rgba(255,255,255,0.15); padding: 6px 0 10px; outline: none; resize: vertical;
     }
     .field input:focus, .field textarea:focus { border-bottom-color: var(--red); }
@@ -152,7 +152,7 @@
     .lb-btn:hover { opacity: 0.8; }
     .lb-btn:disabled { opacity: 0.4; cursor: default; }
     .cal-frame { width: 100%; height: 640px; border: none; background: #111; }
-    .sent { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
+    .sent { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
 
     @media (max-width: 1100px) { .menu { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
@@ -176,7 +176,10 @@
       .pick button { grid-template-columns: 32px 1fr; }
       .pick-time { grid-column: 2; }
     }
-  </style>
+  
+/* DM Sans renders 20% larger than its set size everywhere (x-height 0.504 x 1.2); headings opt out */
+body { font-size-adjust: 0.605; }
+</style>
 </head>
 <body>
   <div class="transition-overlay"><img class="loading-gif" alt=""></div>
