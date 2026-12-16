@@ -531,7 +531,7 @@ body, html {
 }
 
 .main-title {
-    font-family: 'Fraunces', 'DM Sans', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace; font-size-adjust: none;
     font-size: 5.2rem;
     font-weight: normal;
     line-height: 0.85;
@@ -591,7 +591,7 @@ body, html {
 }
 
 .how-title {
-    font-family: 'Fraunces', 'DM Sans', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace; font-size-adjust: none;
     font-size: 3.6rem;
     font-weight: normal;
     line-height: 1.05;
@@ -624,7 +624,7 @@ body, html {
 }
 
 .how-card-title {
-    font-family: 'Fraunces', 'DM Sans', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace; font-size-adjust: none;
     font-size: 2.4rem;
     font-weight: normal;
     line-height: 1;
@@ -646,7 +646,7 @@ body, html {
 }
 
 .how-price {
-    font-family: 'Fraunces', 'DM Sans', monospace;
+    font-family: 'Fraunces', 'DM Sans', monospace; font-size-adjust: none;
     font-size: 3.4rem;
     font-weight: normal;
     line-height: 1;
@@ -1500,3 +1500,7 @@ body, html {
     .client-index { padding: 0 1.5rem 3rem; }
     .client-index-label { min-width: 0; width: 100%; }
 }
+
+/* DM Sans renders 20% larger than its set size everywhere (x-height 0.504 x 1.2); headings opt out */
+body { font-size-adjust: 0.605; }
+button, input, textarea, select { font-size-adjust: inherit; }
