@@ -31,7 +31,7 @@
     .svc-bar { display: grid; grid-template-columns: repeat(3, 1fr); border: none !important; }
     .svc-bar button {
       background: none; border: 1px solid var(--line); margin-right: -1px; padding: 16px 24px; text-align: left;
-      font-family: inherit; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
       color: rgba(255,255,255,0.75); cursor: pointer; transition: color 0.15s, background 0.15s;
     }
     .svc-bar button:hover { color: #fff; background: rgba(255,255,255,0.03); }
@@ -40,7 +40,7 @@
     .svc-head { padding: 48px 40px 44px; }
     .page-title { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(40px, 5vw, 72px); line-height: 1; }
     .page-title .red { color: var(--red); }
-    .page-lede { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: 560px; margin-top: 18px; }
+    .page-lede { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.65); max-width: 560px; margin-top: 18px; }
 
     /* the $500 list inside the lightbox */
     .pick { list-style: none; border-top: 1px solid var(--line); margin: 24px 40px 0 0; }
@@ -52,7 +52,7 @@
     .pick button:hover .pick-title { color: var(--red); }
     .pick-num { font-size: 10px; letter-spacing: 0.18em; color: rgba(255,255,255,0.35); }
     .pick-title { font-family: var(--display); font-size-adjust: none; font-weight: 700; font-size: 22px; }
-    .pick-desc { display: block; font-family: var(--body); font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 6px; }
+    .pick-desc { display: block; font-family: var(--body); font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 6px; }
     .pick-time { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.5); white-space: nowrap; }
 
     /* ── $500 menu: 3 x 3 cards, touching like the case study boxes ── */
@@ -86,10 +86,10 @@
     .more-scrim { position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(24,24,24,0.95) 0%, rgba(24,24,24,0.75) 45%, rgba(24,24,24,0.9) 100%); }
     .more-card > span:not(.more-scrim) { position: relative; z-index: 2; }
     .more-title { display: block; font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(32px, 3.2vw, 48px); line-height: 1; }
-    .more-desc { display: block; max-width: 480px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-top: 18px; }
+    .more-desc { display: block; max-width: 480px; font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.7); margin-top: 18px; }
     .more-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 40px; }
-    .more-price { font-size: 13px; }
-    .go { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+    .more-price { font-size: 15px; }
+    .go { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
     .more-card:hover .go { color: var(--red); }
 
     /* ── Lightbox ── */
@@ -111,7 +111,7 @@
       color: rgba(255,255,255,0.7); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 12px; font-family: inherit;
     }
     #lb-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
-    .lb-title { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+    .lb-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
     .lb-steps { display: flex; gap: 24px; margin: 20px 40px 28px 0; border-bottom: 1px solid var(--line); }
     .lb-step {
       background: none; border: none; font-family: inherit; font-size: 12px; color: rgba(255,255,255,0.35);
@@ -126,7 +126,7 @@
     .detail-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
     .detail h2 { font-family: var(--display); font-size-adjust: none; font-weight: 700; letter-spacing: -0.02em; font-size: 36px; line-height: 1; }
     .detail-meta { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 10px; }
-    .detail-desc { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.8); margin-top: 16px; }
+    .detail-desc { font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.8); margin-top: 16px; }
     .detail h3 { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin: 24px 0 8px; }
     .detail ul { list-style: none; font-size: 12px; line-height: 1.9; color: rgba(255,255,255,0.8); }
     .detail ul li::before { content: '+ '; color: var(--red); }
@@ -136,23 +136,23 @@
     .field { display: block; margin-bottom: 22px; }
     .field span { display: block; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 8px; }
     .field input, .field textarea {
-      width: 100%; font-family: inherit; font-size: 13px; color: #fff; background: transparent; border: none;
+      width: 100%; font-family: inherit; font-size: 15px; color: #fff; background: transparent; border: none;
       border-bottom: 1px solid rgba(255,255,255,0.15); padding: 6px 0 10px; outline: none; resize: vertical;
     }
     .field input:focus, .field textarea:focus { border-bottom-color: var(--red); }
     .field textarea { min-height: 96px; }
     .hp { position: absolute; left: -9999px; }
     .lb-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; }
-    .lb-note { font-size: 11px; color: rgba(255,255,255,0.4); }
+    .lb-note { font-size: 10px; color: rgba(255,255,255,0.4); }
     .lb-note.err { color: var(--red); }
     .lb-btn {
-      font-family: inherit; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+      font-family: inherit; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
       background: var(--red); border: none; padding: 13px 22px; cursor: pointer; transition: opacity 0.2s;
     }
     .lb-btn:hover { opacity: 0.8; }
     .lb-btn:disabled { opacity: 0.4; cursor: default; }
     .cal-frame { width: 100%; height: 640px; border: none; background: #111; }
-    .sent { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
+    .sent { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
 
     @media (max-width: 1100px) { .menu { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 900px) {
