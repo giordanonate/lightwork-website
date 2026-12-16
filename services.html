@@ -101,7 +101,7 @@
     }
     #lb-overlay.open { opacity: 1; pointer-events: all; }
     #lb-panel {
-      position: relative; width: min(980px, 94vw); height: min(800px, 88vh); overflow-y: auto; background: #181818;
+      position: relative; width: min(980px, 94vw); height: min(800px, 88vh); overflow: hidden; display: flex; flex-direction: column; background: #181818;
       box-shadow: 0 40px 100px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.06); padding: 28px 32px 32px;
       transform: scale(0.93) translateY(18px); transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
     }
@@ -111,6 +111,10 @@
       color: rgba(255,255,255,0.7); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 12px; font-family: inherit;
     }
     #lb-close:hover { background: rgba(0,0,0,0.8); color: #fff; }
+    #lb-body { flex: 1; min-height: 0; overflow-y: auto; }
+    #lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; margin-top: 4px; border-top: 1px solid var(--line); }
+    #lb-foot:empty { display: none; }
+    #lb-foot .lb-actions { margin-top: 0; width: 100%; }
     .lb-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
     .lb-steps { display: flex; gap: 24px; margin: 20px 40px 28px 0; border-bottom: 1px solid var(--line); }
     .lb-step {
@@ -122,7 +126,11 @@
     .lb-step.done::after { content: ' \2713'; color: rgba(255,255,255,0.5); }
 
     /* item details */
-    .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .detail { display: block; }
+    .detail-text { margin-top: 24px; }
+    .lb-btn { white-space: nowrap; }
+    .detail-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .detail .show { aspect-ratio: 2 / 1; }
     .show { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #111; }
     .show-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
     .show-slide.on { opacity: 1; }
@@ -162,7 +170,7 @@
     }
     .lb-btn:hover { opacity: 0.8; }
     .lb-btn:disabled { opacity: 0.4; cursor: default; }
-    .cal-frame { width: 100%; height: 640px; border: none; background: #111; }
+    .cal-frame { width: 100%; height: 100%; min-height: 480px; display: block; border: none; background: #111; }
     .sent { font-size: 15px; line-height: 1.7; color: rgba(255,255,255,0.8); padding: 24px 0 8px; }
 
     @media (max-width: 1100px) { .menu { grid-template-columns: repeat(2, 1fr); } }
@@ -176,7 +184,8 @@
       .more { grid-template-columns: 1fr; }
       .more-card { border-left: none; border-right: none; min-height: 360px; padding: 28px 24px; }
       .more-card + .more-card { margin-left: 0; margin-top: -1px; }
-      .detail { grid-template-columns: 1fr; gap: 20px; }
+      .detail-cols { grid-template-columns: 1fr; gap: 0; }
+      .detail .show { aspect-ratio: 4 / 3; }
     }
     @media (max-width: 640px) {
       .menu { grid-template-columns: 1fr; }
@@ -281,6 +290,7 @@ body { font-size-adjust: 0.605; }
       <p class="lb-title" id="lb-title"></p>
       <div class="lb-steps" id="lb-steps"></div>
       <div id="lb-body"></div>
+      <div id="lb-foot"></div>
     </div>
   </div>
 
@@ -340,10 +350,10 @@ body { font-size-adjust: 0.605; }
       body.querySelectorAll('[data-f]').forEach(function (el) { s.form[el.dataset.f] = el.value; });
     }
     function formDone(s) { return !!(s.form.name && s.form.email && /@/.test(s.form.email) && s.form.brief); }
-    function go(i) { saveForm(); st(current).step = i; render(); document.getElementById('lb-panel').scrollTop = 0; }
+    function go(i) { saveForm(); st(current).step = i; render(); body.scrollTop = 0; }
 
     function render() {
-      if (isList()) { stepsEl.style.display = 'none'; body.innerHTML = viewList(); return; }
+      if (isList()) { stepsEl.style.display = 'none'; body.innerHTML = viewList(); document.getElementById('lb-foot').innerHTML = ''; return; }
       stepsEl.style.display = '';
       var s = st(current), names = steps(), q = isQuote();
       stepsEl.innerHTML = names.map(function (name, i) {
@@ -353,6 +363,8 @@ body { font-size-adjust: 0.605; }
       }).join('');
       if (q) body.innerHTML = s.step === 0 ? viewForm(s, QUOTES[current].ask, 1) : viewSend(s);
       else body.innerHTML = s.step === 0 ? viewDetail(MENU[current]) : s.step === 1 ? viewForm(s, 'Your brief', 2) : viewBook(s);
+      var foot = document.getElementById('lb-foot'); foot.innerHTML = '';
+      var act = body.querySelector('.lb-actions'); if (act) foot.appendChild(act);
       startShow();
     }
 
@@ -392,13 +404,13 @@ body { font-size-adjust: 0.605; }
     }
 
     function viewDetail(m) {
-      return '<div class="detail"><div>' + viewShow(SHOW[current]) + '</div>' +
-        '<div><h2>' + esc(m.title) + '</h2><p class="detail-meta">$500 &middot; ' + esc(m.time) + '</p>' +
-        '<p class="detail-desc">' + esc(m.desc) + '</p>' +
-        '<h3>What&rsquo;s included</h3><ul>' + m.inc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-        '<h3>What we&rsquo;ll need</h3><p class="small">' + esc(m.need) + '</p>' +
-        '<h3>Quoted separately</h3><p class="small">' + esc(m.sep) + '</p>' +
-        '<div class="lb-actions"><span></span><button type="button" class="lb-btn" data-step="1">Choose a date &rarr;</button></div></div></div>';
+      return '<div class="detail">' + viewShow(SHOW[current]) +
+        '<div class="detail-text"><h2>' + esc(m.title) + '</h2><p class="detail-meta">$500 &middot; ' + esc(m.time) + '</p>' +
+        '<p class="detail-desc">' + esc(m.desc) + '</p><div class="detail-cols">' +
+        '<div><h3>What&rsquo;s included</h3><ul>' + m.inc.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+        '<div><h3>What we&rsquo;ll need</h3><p class="small">' + esc(m.need) + '</p></div>' +
+        '<div><h3>Quoted separately</h3><p class="small">' + esc(m.sep) + '</p></div></div></div></div>' +
+        '<div class="lb-actions"><span></span><button type="button" class="lb-btn" data-step="1">Choose a date &rarr;</button></div>';
     }
 
     function field(s, key, label, type) {
@@ -424,7 +436,8 @@ body { font-size-adjust: 0.605; }
       if (!formDone(s)) return needMore(1);
       if (!s.sent) send(s, true);
       var q = new URLSearchParams({ embed: 'true', theme: 'dark', layout: 'month_view', name: s.form.name, email: s.form.email, notes: summary(s) });
-      return '<iframe class="cal-frame" title="Choose a date and pay" src="' + CAL_ENTRY + '?' + q.toString() + '"></iframe>';
+      return '<iframe class="cal-frame" title="Choose a date and pay" src="' + CAL_ENTRY + '?' + q.toString() + '"></iframe>' +
+        '<div class="lb-actions"><span class="lb-note">Pick a date, then pay in the calendar.</span><button type="button" class="lb-btn" data-step="1">&larr; Back</button></div>';
     }
     function viewSend(s) {
       if (s.sent) return '<p class="sent">Sent. We will reply by email.</p>';
@@ -462,7 +475,7 @@ body { font-size-adjust: 0.605; }
       var t = e.target.closest('button');
       if (!t || t.id === 'lb-close') return;
       if (t.dataset.slide) { goSlide(+t.dataset.slide); startShow(); return; }
-      if (t.dataset.pick) { open(t.dataset.pick); document.getElementById('lb-panel').scrollTop = 0; return; }
+      if (t.dataset.pick) { open(t.dataset.pick); body.scrollTop = 0; return; }
       var s = st(current);
       if (t.dataset.next) {
         saveForm();
