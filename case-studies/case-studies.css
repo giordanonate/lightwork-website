@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --ink:#181818;
-  --mono:"DM Sans",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --display:"Fraunces",Georgia,"Times New Roman",serif;
   --line:rgba(255,255,255,.08);
   --muted:rgba(255,255,255,.45);
