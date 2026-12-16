@@ -179,7 +179,11 @@ a{color:inherit}
   .study-head,.back,.hero-caption,.next-study{padding-left:3rem;padding-right:3rem}
 }
 @media (max-width:768px){
-  #deck,.page-head,.hero-media{padding-left:1.5rem;padding-right:1.5rem}
+  /* phones: boxes run edge to edge, no side margins */
+  #deck,.study{padding-left:0;padding-right:0}
+  .slide,.study > *{border-left:none;border-right:none}
+  .page-head{padding-left:1.5rem;padding-right:1.5rem}
+  .hero-media{padding-left:0;padding-right:0}
   .copy{left:24px;right:24px}
   .slide{height:56vh}
   .band{padding:2.5rem 1.5rem}
@@ -188,7 +192,7 @@ a{color:inherit}
   .study-head,.next-study,.hero-caption{padding-left:1.5rem;padding-right:1.5rem}
 }
 @media (max-width:480px){
-  #deck,.page-head,.hero-media{padding-left:1rem;padding-right:1rem}
+  .page-head{padding-left:1rem;padding-right:1rem}
   .copy{left:16px;right:16px}
   .band{padding:2rem 1rem}
   .strip-item{height:200px}
