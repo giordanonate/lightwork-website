@@ -5,14 +5,14 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --ink:#181818;
-  --mono:"Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
-  --display:"Bright",Georgia,"Times New Roman",serif;
+  --mono:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
   --line:rgba(255,255,255,.08);
   --muted:rgba(255,255,255,.45);
   --body:rgba(255,255,255,.76);
 }
 @font-face{
-  font-family:"Bright";
+  font-family:'Bright';
   src:url("/bright_ds_otf.otf") format("opentype");
   font-weight:normal;font-display:swap;
 }
@@ -25,7 +25,7 @@ a{color:inherit}
   padding:140px 6rem 24px;
   max-width:1600px;margin:0 auto;
 }
-.lockup{font-size:13px;line-height:1.15;letter-spacing:.01em;text-decoration:none}
+.lockup{font-size:12px;line-height:1.15;letter-spacing:.01em;text-decoration:none}
 /* breathing room under the last block. no rule, no content. */
 .page-foot{height:9rem}
 
@@ -50,8 +50,8 @@ a{color:inherit}
 .copy{position:absolute;z-index:3;left:48px;right:48px;bottom:72px}
 .client-logo{display:block;height:20px;width:auto;margin-bottom:14px;filter:brightness(0) invert(1);opacity:.92}
 .client-logo.stacked{height:42px}
-.slide h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.01em;margin-bottom:14px}
-.slide p{font-size:13px;line-height:1.65;color:var(--body);max-width:600px;font-weight:300}
+.slide h2{font-family:var(--display); font-size-adjust: none;font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;letter-spacing:-.01em;margin-bottom:14px}
+.slide p{font-size:12px;line-height:1.65;color:var(--body);max-width:600px;font-weight:300}
 /* ---------- study page ---------- */
 /* Every section is its own outlined box, stacked flush the way the index
    slides are, so the page reads as one column of containers. */
@@ -62,7 +62,7 @@ a{color:inherit}
 .study-head{padding:5rem 4rem}
 .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
 .study-head h1{
-  font-family:var(--display);font-weight:400;
+  font-family:var(--display); font-size-adjust: none;font-weight:400;
   font-size:clamp(44px,7vw,104px);line-height:.98;letter-spacing:-.015em;margin-bottom:34px;
 }
 .intro{font-size:15px;line-height:1.75;color:var(--body);font-weight:300;max-width:720px}
@@ -78,7 +78,7 @@ a{color:inherit}
   display:grid;grid-template-columns:240px minmax(0,1000px);
   column-gap:72px;padding:4.5rem 4rem;
 }
-.band h2{font-size:11px;letter-spacing:.2em;text-transform:lowercase;color:var(--muted);font-weight:400}
+.band h2{font-size:10px;letter-spacing:.2em;text-transform:lowercase;color:var(--muted);font-weight:400}
 .band ul{list-style:none}
 .band ul li{
   font-size:15px;line-height:1.7;color:var(--body);font-weight:300;
@@ -96,7 +96,7 @@ a{color:inherit}
 /* the longer studies run two rows of three */
 .figures-6{row-gap:56px}
 .figure .value{
-  font-family:var(--display);font-weight:400;
+  font-family:var(--display); font-size-adjust: none;font-weight:400;
   font-size:clamp(34px,4vw,56px);line-height:1;margin-bottom:14px;
 }
 .figure .figure-caption{font-size:12px;line-height:1.6;color:var(--muted);font-weight:300}
@@ -104,7 +104,7 @@ a{color:inherit}
 /* sources: citations, so the url is the link text and stays selectable */
 .sources ol{list-style:none}
 .sources li + li{margin-top:22px}
-.sources .src-label{font-size:13px;line-height:1.6;color:var(--body);font-weight:300;margin-bottom:8px}
+.sources .src-label{font-size:12px;line-height:1.6;color:var(--body);font-weight:300;margin-bottom:8px}
 .sources a{
   display:block;font-size:11px;line-height:1.75;letter-spacing:.01em;
   color:var(--muted);text-decoration:none;word-break:break-all;
@@ -113,7 +113,7 @@ a{color:inherit}
 @media (hover: hover) and (pointer: fine){
   .sources a:hover{color:#fff;border-bottom-color:rgba(255,255,255,.4)}
 }
-.sources .pending{font-size:11px;line-height:1.75;color:rgba(255,255,255,.3)}
+.sources .pending{font-size:10px;line-height:1.75;color:rgba(255,255,255,.3)}
 
 /* ---------- image strip ----------
    Native aspect ratios at one fixed height, so widths vary and the row runs
@@ -165,8 +165,8 @@ a{color:inherit}
   padding:4rem;text-decoration:none;
 }
 .next-study .next-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:16px}
-.next-study h3{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,54px);line-height:1}
-.next-study .read{font-size:11px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.next-study h3{font-family:var(--display); font-size-adjust: none;font-weight:400;font-size:clamp(30px,4vw,54px);line-height:1}
+.next-study .read{font-size:10px;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
 
 /* a field the Figma copy has not been pasted into yet */
 .todo{display:block;color:rgba(255,180,90,.75);font-style:normal}
@@ -194,3 +194,7 @@ a{color:inherit}
   .strip-item{height:200px}
   .study-head,.next-study,.hero-caption{padding-left:1rem;padding-right:1rem}
 }
+
+/* DM Sans renders 20% larger than its set size everywhere (x-height 0.504 x 1.2); headings opt out */
+body { font-size-adjust: 0.605; }
+button, input, textarea, select { font-size-adjust: inherit; }

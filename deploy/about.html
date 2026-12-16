@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="favicon4.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=128">
   <style>
     @font-face {
@@ -20,7 +20,7 @@
 
     body, html {
       width: 100%;
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'DM Sans', sans-serif;
       background-color: #181818;
       color: #ffffff;
       overflow-x: hidden;
@@ -28,10 +28,15 @@
 
     /* ── Page ── */
     .page {
-      max-width: 1400px;
+      max-width: 1600px;
       margin: 0 auto;
-      padding: 140px 64px 80px;
+      padding: 140px 6rem 80px;
     }
+    /* same frame as the case studies: 1600px max, 6rem sides, stepping down */
+    @media (max-width: 980px) { .page { padding-left: 3rem; padding-right: 3rem; } }
+    @media (max-width: 768px) { .page { padding-left: 1.5rem; padding-right: 1.5rem; } }
+    @media (max-width: 480px) { .page { padding-left: 1rem; padding-right: 1rem; } }
+
 
     /* ── About ── */
     /* Two columns: the copy keeps its 560px measure on the left, the portrait
@@ -73,15 +78,15 @@
     }
 
     .about-label {
-      font-size: 11px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.35);
-      margin-bottom: 20px;
+      font-size: 12px;
+      line-height: 1.15;
+      letter-spacing: .01em;
+      color: #fff;
+      margin-bottom: 24px;
     }
 
     .about-title {
-      font-family: 'Bright', sans-serif;
+      font-family: 'Fraunces', sans-serif; font-size-adjust: none;
       font-size: clamp(36px, 6vw, 64px);
       line-height: 1.05;
       letter-spacing: -0.01em;
@@ -90,8 +95,8 @@
     }
 
     .about-sub {
-      font-family: 'Roboto Mono', monospace;
-      font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -102,7 +107,7 @@
     .about-body + .about-body { margin-top: 1.6rem; }
 
     .about-body {
-      font-size: 14px;
+      font-size: 15px;
       line-height: 1.8;
       color: #ffffff;
       max-width: 560px;
@@ -119,7 +124,7 @@
 
     /* ── Experiments ── */
     .experiments-label {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(0,0,0,0.35);
@@ -183,7 +188,7 @@
     }
 
     .experiment-name {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       color: #181818;
       margin-bottom: 6px;
@@ -191,7 +196,7 @@
     }
 
     .experiment-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(0,0,0,0.45);
       line-height: 1.6;
     }
@@ -245,7 +250,7 @@
     }
 
     @media (max-width: 768px) {
-      .page { padding: 100px 24px 60px; }
+      .page { padding-top: 100px; padding-bottom: 60px; }
       .about-title { font-size: 5rem; }
       .experiments-grid { grid-template-columns: 1fr; }
     }
@@ -345,7 +350,7 @@
 
     /* ── Project cards (above experiments) ── */
     .projects-label {
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(0,0,0,0.35);
@@ -392,7 +397,7 @@
 
     .project-thumb-name {
       position: relative;
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', serif; font-size-adjust: none;
       font-size: clamp(28px, 4vw, 42px);
       font-weight: 900;
       line-height: 1.0;
@@ -418,19 +423,19 @@
     }
 
     .project-name {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
       color: #181818;
       margin-bottom: 4px;
       letter-spacing: 0.02em;
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'DM Sans', sans-serif;
     }
 
     .project-desc {
-      font-size: 11px;
+      font-size: 12px;
       color: rgba(0,0,0,0.45);
       line-height: 1.5;
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'DM Sans', sans-serif;
     }
 
     .project-year {
@@ -443,7 +448,7 @@
       border: 1px solid rgba(0,0,0,0.12);
       border-radius: 4px;
       padding: 3px 8px;
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'DM Sans', sans-serif;
     }
 
     /* ── Page blur when deck is open ── */
@@ -559,11 +564,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: rgba(255,255,255,0.25);
-      font-family: 'Roboto Mono', monospace;
+      font-family: 'DM Sans', sans-serif;
       animation: pulse 1.4s ease-in-out infinite;
     }
     @keyframes pulse {
@@ -615,7 +620,7 @@
       padding: 10% 8%;
     }
     .s-title .s-name {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Fraunces', serif; font-size-adjust: none;
       font-size: clamp(36px, 5vw, 80px);
       font-weight: 900;
       letter-spacing: -0.02em;
@@ -634,7 +639,7 @@
     .s-title.s-faded .s-sub { color: rgba(255,255,255,0.8); }
     .s-title .s-year {
       font-family: 'DM Mono', monospace;
-      font-size: 11px;
+      font-size: 10px;
       color: rgba(255,255,255,0.35);
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -721,7 +726,6 @@
   <div class="page">
 
     <div class="about-header">
-      <p class="about-label">About</p>
       <figure class="about-portrait">
         <img src="https://pub-456f19304a5c430d8c184ecc68198a3c.r2.dev/Hero/Light%20Work/nate-portrait.jpg" alt="Nate Giordano, founder of Light Work" width="1000" height="1520">
       </figure>
