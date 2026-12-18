@@ -1418,7 +1418,9 @@ body, html {
         display: block;
         border-radius: 6px;
         object-fit: contain;
-        pointer-events: none;
+        /* Hittable on purpose. With pointer-events:none the right-click target was
+           the backdrop, so the menu had no "Copy image" or "Save image as" on it.
+           Closing does not need it: the click handler is on #lb and clicks bubble. */
         transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         transform: scale(0.96);
     }
