@@ -43,7 +43,7 @@ Mango Markets, Degen Legends, Bothead, Riddle, Thunk, G Money.
 
 - Magic Eden: brand films, 3D identity systems, UI motion, Runes and seasonal campaigns
 - Metaplex: style guide, launch videos, event booths, and the Vantage trading platform identity
-- Liberate: art direction for the rebrand of an AI insurance company, illustration style and motion system
+- Liberate: art direction for the rebrand of an AI insurance company, illustration style and motion system; the intro film was built entirely in code by an agent
 - Zo: icon systems, product UI motion, brand identity, Zo Computer launch
 - Windfal: launch film and brand motion
 - Silicon Mania: intro film and brand identity
