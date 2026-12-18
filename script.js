@@ -421,9 +421,8 @@ const CLIENT_HERO = {
         copy: "Three years of brand and motion for the largest NFT marketplace on Solana. Daily work as their art director across campaign films, product launches, and the visual language the platform ran on."
     },
     "metaplex": {
-        desktop: R2_BASE_URL + "/Hero/Metaplex/Metaplex-Hero-web.mp4",
-        mobile:  R2_BASE_URL + "/Hero/Metaplex/Metaplex-Hero-web.mp4",
-        poster:  R2_BASE_URL + "/Hero/Metaplex/Metaplex-Poster.jpg",
+        // still hero: Vantage on a laptop over the earth (served from the site, not R2)
+        poster:  "/img/metaplex-vantage-earth.jpg",
         film: { label: "Watch the Vantage Launch Film",
                 url: R2_BASE_URL + "/Hero/Metaplex/Metaplex-Hero-web.mp4" },
         copy: "Brand work spanning a style guide, launch videos, and event booths, with a distinct identity for Vantage, the company’s trading platform."
