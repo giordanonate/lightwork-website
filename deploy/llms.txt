@@ -81,7 +81,7 @@ shipped, what happened after, and the sources for every figure.
   Launched april 2026, monetized by october 2026. 4m 21s average view duration
   across 78,505 views, 50 episodes.
   https://lightwork.art/case-studies/the-mossy-kingdom
-- Six Days, "Company": the studio's first generative short film, made by
+- Keyframe First, "Company": the studio's first generative short film, made by
   one person in six days. 47 shots in 1:29,
   2,088 generations, 13 models, 8,172 credits.
   https://lightwork.art/case-studies/company

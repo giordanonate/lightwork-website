@@ -522,7 +522,7 @@ const CLIENT_HERO = {
         mobile:  R2_BASE_URL + "/Hero/Company/Company-Teaser.mp4",
         poster:  R2_BASE_URL + "/Hero/Company/Company-Poster.jpg",
         link: { label: "Read the case study", href: "/case-studies/company" },
-        copy: "The studio’s first generative short film, made for the Higgsfield RUN:TIME hackathon. One person, six days, forty-seven shots."
+        copy: "The studio’s first generative short film. One person, six days, 2,088 generations."
     },
     "the-mossy-kingdom": {
         // MK-Hero.mp4 is a web cut of Something-New.mp4: the first 43.9s, ending on
